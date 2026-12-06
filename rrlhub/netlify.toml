@@ -1,0 +1,5 @@
+# Same rule as the repo-root netlify.toml, for the case where Netlify's
+# base directory is rrlhub/ itself: only build when files under this
+# folder changed. Paths here are relative to this folder.
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."

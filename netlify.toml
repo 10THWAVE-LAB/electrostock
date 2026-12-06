@@ -1,0 +1,7 @@
+# RRL Hub lives in rrlhub/ — skip the Netlify build when a push does not
+# touch it. This repo also holds the Blocky videos, APKs and other sites,
+# and every push used to trigger a production deploy (15 credits each).
+# Free plan is 300 credits/month, hard limit; at 0 credits Netlify pauses
+# the site. Video-only pushes must not burn credits.
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- rrlhub/"
