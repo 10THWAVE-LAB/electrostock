@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>JUST LEARN — Free AI Tools Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F6F1; --surface:#FFFFFF; --surface-2:#EAF0E7; --ink:#101613; --ink-2:#3D4A42; --muted:#68766D;
+    --line:#D9E2D8; --green:#0B8A4B; --green-dark:#076B39; --yellow:#FFCE1F; --yellow-soft:#FFF3B0;
+    --shadow:0 10px 30px rgba(16,40,24,.08);
+    --c-coding:#0B8A4B; --c-image:#E0521F; --c-video:#C92432; --c-voice:#0E7C86; --c-research:#1D5FD1; --c-automation:#9A6B00;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D110E; --surface:#161B17; --surface-2:#1E2620; --ink:#EEF4EE; --ink-2:#C4D0C6; --muted:#93A397;
+      --line:#2A342C; --green:#2FBF71; --green-dark:#2FBF71; --yellow:#FFCE1F; --yellow-soft:#3A3310;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --c-coding:#2FBF71; --c-image:#FF7A4D; --c-video:#FF5A68; --c-voice:#39B8C4; --c-research:#6EA8FF; --c-automation:#E3B341;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+
+  /* ---------- FLOATING LOGOS BACKGROUND ---------- */
+  .logo-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .flogo{position:absolute;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(16,40,24,.10);opacity:.5;overflow:hidden;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;will-change:transform;animation:floaty var(--dur,26s) ease-in-out var(--delay,0s) infinite alternate}
+  .flogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:16%;background:#fff}
+  @keyframes floaty{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(var(--dx,18px),var(--dy,-26px)) rotate(var(--rot,5deg))}}
+  @media (prefers-color-scheme: dark){
+    .flogo{opacity:.3;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  }
+  @media(max-width:640px){
+    .flogo{opacity:.38}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flogo{animation:none}
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO (dark stage over the floating logos) ---------- */
+  .hero-stage{position:relative;color:#fff;background:linear-gradient(180deg, rgba(8,7,15,.5), rgba(8,7,15,.74));border-bottom:1px solid rgba(255,255,255,.1);padding:16px 0 52px}
+  .topnav{display:flex;align-items:center;gap:26px;background:rgba(15,13,26,.45);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.05em;font-size:1.02rem;color:#fff;white-space:nowrap}
+  .brand svg{color:#FF9A3D;flex:none}
+  .nav-links{display:flex;align-items:center;gap:26px;margin-left:auto}
+  .nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+  .nav-links a:hover{color:#fff}
+  .signin-btn{flex:none;background:transparent;border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:10px;padding:8px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+  .signin-btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  #signinBtn{background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);border:1px solid rgba(160,62,0,.55);color:#fff;text-shadow:0 1px 1px rgba(120,45,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -2px 3px rgba(160,62,0,.28),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 5px 12px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.14);transition:box-shadow .15s ease,transform .1s ease,filter .15s ease}
+  #signinBtn:hover{filter:brightness(1.05);background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);border-color:rgba(160,62,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(160,62,0,.28),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 7px 16px rgba(0,0,0,.42),0 3px 6px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.14)}
+  #signinBtn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 2px 5px rgba(120,45,0,.28),inset 0 -1px 0 rgba(255,255,255,.18),0 2px 5px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.1)}
+  .hero{padding:54px 0 0;text-align:center}
+  .hero-title{font-family:"Alex Brush",cursive;font-weight:400;font-size:clamp(4.4rem,14vw,9rem);line-height:1.08;letter-spacing:0;margin:0;color:#fff;padding:.08em .1em 0}
+  .hero-sub{font-size:clamp(1.02rem,2.4vw,1.28rem);color:rgba(255,255,255,.88);max-width:660px;margin:18px auto 0;font-weight:500}
+  .hero-sub strong{color:#fff}
+  .hero-search{display:flex;align-items:center;gap:6px;max-width:660px;margin:30px auto 0;background:rgba(13,11,24,.55);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left}
+  .hero-searchbox{flex:1;display:flex;align-items:center;gap:10px;padding:0 4px 0 12px;min-width:0}
+  .hero-searchbox svg{flex:none;color:rgba(255,255,255,.55)}
+  .hero-searchbox input{flex:1;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:1rem;font-weight:500;padding:10px 0;min-width:0}
+  .hero-searchbox input::placeholder{color:rgba(255,255,255,.52);font-weight:500}
+  .hero-search-btn{flex:none;background:#FF7A1F;color:#fff;border:0;border-radius:10px;padding:12px 28px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  .hero-search-btn:hover{background:#F96D0C}
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px auto 0;max-width:1080px;text-align:left}
+  .feat-card{background:rgba(17,15,29,.52);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px;color:#fff;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .15s ease,transform .15s ease}
+  .feat-card:hover{border-color:rgba(255,255,255,.42);transform:translateY(-2px)}
+  .feat-card:focus-visible{outline:3px solid #FF9A3D;outline-offset:2px}
+  .feat-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+  .fi-orange{background:linear-gradient(135deg,#FF9A3D,#FF6200)}
+  .fi-violet{background:linear-gradient(135deg,#A855F7,#6D28D9)}
+  .fi-purple{background:linear-gradient(135deg,#8B5CF6,#5B21B6)}
+  .fi-indigo{background:linear-gradient(135deg,#7C3AED,#4C1D95)}
+  .feat-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.12rem;line-height:1.2}
+  .feat-desc{color:rgba(255,255,255,.72);font-size:.9rem;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .feat-free{border:1px solid rgba(255,154,61,.75);color:#FFB066;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px}
+  .popular{margin:30px auto 0;color:rgba(255,255,255,.62);font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+  .pop-item{background:none;border:0;color:rgba(255,255,255,.88);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;padding:2px 4px;min-height:0}
+  .pop-item:hover{color:#FFB066;text-decoration:underline}
+  .pop-dot{opacity:.45}
+  .ghost-btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;background:transparent;border:1.5px solid var(--line);color:var(--ink);font:inherit;font-weight:700;padding:13px 20px;border-radius:14px;cursor:pointer;min-height:3.25rem}
+  .ghost-btn:hover{border-color:var(--ink)}
+
+  /* ---------- AUTH + FAVORITES ---------- */
+  #appContent.locked{display:none}
+  .user-area{display:none;align-items:center;gap:10px;flex:none}
+  .user-area.show{display:flex}
+  .user-name{color:#fff;font-weight:700;font-size:.95rem;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .field{margin-top:16px}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  .field input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;padding:12px 14px;min-height:3rem}
+  .field input:focus{outline:3px solid var(--green);outline-offset:1px;border-color:var(--green)}
+  .auth-err{display:none;margin:14px 0 0;color:#C92432;font-weight:600;font-size:.92rem}
+  .auth-err.show{display:block}
+  @media (prefers-color-scheme: dark){ .auth-err{color:#FF5A68} }
+  button.visit.auth-submit{border:0;width:100%;cursor:pointer;font:inherit;font-weight:800;margin-top:20px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ----- Sliding-panel auth card (dark navy + orange) ----- */
+  .overlay.auth-overlay{flex-direction:column;align-items:center;justify-content:flex-start;padding:18px;overflow-y:auto}
+  .auth-card{position:relative;width:min(880px,100%);height:600px;flex:none;margin:auto auto 14px;background:#141126;border:1px solid rgba(255,255,255,.13);border-radius:24px;overflow:hidden;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:authIn .3s ease}
+  @keyframes authIn{from{transform:translateY(16px) scale(.98);opacity:.4}to{transform:none;opacity:1}}
+  .auth-pane{position:absolute;top:0;width:50%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:34px 44px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  .pane-signin{left:0}
+  .pane-signup{left:50%}
+  .auth-card:not(.show-signup) .pane-signin{opacity:1;visibility:visible;transition:opacity .35s ease .18s,visibility 0s}
+  .auth-card.show-signup .pane-signup{opacity:1;visibility:visible;transition:opacity .35s ease .18s,visibility 0s}
+  .auth-h{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;margin:0;line-height:1.05}
+  .auth-sub{margin:8px 0 2px;color:rgba(255,255,255,.66);font-size:.95rem}
+  .auth-card .field label{color:rgba(255,255,255,.88)}
+  .auth-card .field input{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18);color:#fff}
+  .auth-card .field input::placeholder{color:rgba(255,255,255,.38)}
+  .auth-card .field input:focus{outline:3px solid rgba(255,154,61,.4);border-color:#FF9A3D}
+  .auth-card .auth-err{color:#FF8A94}
+  .auth-card button.visit.auth-submit{background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);color:#fff;border:1px solid rgba(160,62,0,.55);text-shadow:0 1px 1px rgba(120,45,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -2px 4px rgba(160,62,0,.3),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 6px 16px rgba(0,0,0,.42),0 2px 5px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.12);transition:box-shadow .15s ease,transform .1s ease,filter .15s ease}
+  .auth-card button.visit.auth-submit:hover{filter:brightness(1.05);background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 4px rgba(160,62,0,.3),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 8px 20px rgba(0,0,0,.46),0 3px 7px rgba(0,0,0,.26),0 1px 0 rgba(255,255,255,.12)}
+  .auth-card button.visit.auth-submit:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 2px 6px rgba(120,45,0,.3),inset 0 -1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.08)}
+  .auth-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .keep{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.82);cursor:pointer}
+  .keep input{width:18px;height:18px;accent-color:#FF7A1F;margin:0;flex:none}
+  .forgot-link{background:none;border:0;color:#FFB066;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;padding:2px;min-height:0}
+  .forgot-link:hover{text-decoration:underline}
+  .forgot-box{margin-top:14px;background:rgba(255,122,31,.09);border:1px solid rgba(255,154,61,.35);border-radius:12px;padding:12px 14px}
+  .forgot-box p{margin:0;font-size:.87rem;color:rgba(255,255,255,.78)}
+  .forgot-reset{margin-top:10px;background:transparent;border:1.5px solid rgba(255,154,61,.7);color:#FFB066;border-radius:9px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:0}
+  .forgot-reset:hover{background:rgba(255,122,31,.16)}
+  .forgot-reset.armed{background:#C92432;border-color:#C92432;color:#fff}
+  .auth-close{position:absolute;top:14px;right:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:rgba(10,8,20,.35);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .auth-close:hover{border-color:#FF9A3D;color:#FFB066}
+  .auth-blade{position:absolute;top:0;left:0;width:50%;height:100%;z-index:3;background:radial-gradient(420px 300px at 50% -60px,rgba(255,122,31,.4),transparent 65%),linear-gradient(160deg,#241D47 0%,#141126 58%,#0B0916 100%);transform:translateX(100%);transition:transform .65s cubic-bezier(.75,0,.2,1)}
+  .auth-card.show-signup .auth-blade{transform:translateX(0)}
+  .blade-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 40px;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .3s ease,transform .45s ease,visibility 0s linear .3s}
+  .blade-face .b-logo{color:#FF9A3D;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(255,154,61,.12);border:1px solid rgba(255,154,61,.35)}
+  .blade-face .b-brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.06em;margin-top:14px;font-size:.95rem}
+  .blade-face h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.7rem;margin:20px 0 8px;line-height:1.1}
+  .blade-face p{margin:0;color:rgba(255,255,255,.7);font-size:.95rem;max-width:280px}
+  .blade-btn{margin-top:24px;background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:12px 26px;font:inherit;font-weight:800;cursor:pointer}
+  .blade-btn:hover{border-color:#FF9A3D;color:#FFB066;background:rgba(255,122,31,.1)}
+  .auth-card:not(.show-signup) .face-to-signup{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .25s,transform .5s ease .25s,visibility 0s}
+  .auth-card.show-signup .face-to-signin{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .25s,transform .5s ease .25s,visibility 0s}
+  .auth-card.show-signup .face-to-signup{transform:translateX(-26px)}
+  .auth-note{color:rgba(255,255,255,.75);font-size:.88rem;text-align:center;margin:0 auto auto;max-width:520px}
+  @media (prefers-reduced-motion: reduce){ .auth-blade,.blade-face,.auth-pane{transition:none} .auth-card{animation:none} }
+  @media(max-width:699px){
+    .auth-card{height:auto;display:flex;flex-direction:column}
+    .auth-blade{position:relative;width:100%;height:auto;transform:none;order:-1}
+    .blade-face{position:relative;inset:auto;padding:24px 22px;display:none;transform:none}
+    .auth-card:not(.show-signup) .face-to-signup{display:flex}
+    .auth-card.show-signup .face-to-signin{display:flex}
+    .blade-face h3{font-size:1.35rem;margin:12px 0 6px}
+    .blade-face .b-logo{width:48px;height:48px;border-radius:14px}
+    .blade-btn{margin-top:16px;padding:10px 22px}
+    .auth-pane{position:relative;width:100%;height:auto;left:auto;padding:26px 22px 30px;display:none}
+    .auth-card:not(.show-signup) .pane-signin{display:flex;opacity:1;visibility:visible}
+    .auth-card.show-signup .pane-signup{display:flex;opacity:1;visibility:visible}
+    .auth-close{top:10px;right:10px}
+  }
+  .head-right{display:inline-flex;align-items:center;gap:8px}
+  .fav-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--muted);cursor:pointer;flex:none}
+  .fav-btn:hover{color:#C92432;background:var(--surface-2)}
+  .fav-btn svg{fill:none;stroke:currentColor}
+  .fav-btn.on{color:#C92432}
+  .fav-btn.on svg{fill:currentColor}
+  #sFav{margin-top:22px;gap:8px}
+  #sFav svg{fill:none;stroke:currentColor;flex:none}
+  #sFav.on{border-color:#C92432;color:#C92432}
+  #sFav.on svg{fill:currentColor}
+  @media(max-width:680px){ .user-name{max-width:84px} }
+  #library,#browse,#guide{scroll-margin-top:84px}
+  @media(max-width:900px){ .feat-grid{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:680px){
+    .topnav{gap:14px;padding:10px 14px}
+    .nav-links{gap:16px}
+    .nav-links a:nth-child(n+3){display:none}
+    .hero{padding-top:38px}
+  }
+  @media(max-width:560px){ .feat-grid{grid-template-columns:1fr} }
+
+  /* ---------- SEARCH + FILTERS ---------- */
+  .toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:20px 0 14px;margin-top:26px;border-bottom:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:2.5rem}
+  .chip .cic{display:inline-flex;color:var(--cc,var(--ink-2));flex:none}
+  .chip:hover{border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chip[aria-pressed="true"] .count{color:var(--bg);opacity:.75}
+  .chip .count{font-size:.78rem;color:var(--muted);font-weight:800}
+  .toggle-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .toggle{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink-2);min-height:2.5rem}
+  .toggle input{width:20px;height:20px;accent-color:var(--green);flex:none;margin:0}
+  .toggle svg{color:var(--muted);flex:none}
+  .result-count{font-size:.9rem;color:var(--muted);font-weight:600}
+
+  /* ---------- BEFORE YOU USE IT ---------- */
+  .before{margin:34px 0 6px;background:var(--ink);color:var(--bg);border-radius:20px;padding:28px}
+  .before h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.5rem,4vw,2rem);margin:0 0 6px;line-height:1.1}
+  .before p.lead{margin:0;color:var(--bg);opacity:.82;max-width:620px}
+  .before-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .before-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px}
+  @media (prefers-color-scheme: dark){ .before-item{background:rgba(255,255,255,.04)} }
+  .before-item .ic{width:40px;height:40px;border-radius:10px;background:var(--yellow);color:#101613;display:grid;place-items:center;margin-bottom:12px}
+  .before-item h3{margin:0 0 4px;font-size:1rem}
+  .before-item p{margin:0;font-size:.9rem;opacity:.8}
+
+  /* ---------- GRID ---------- */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:38px 0 16px;flex-wrap:wrap}
+  .section-head h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.6rem,4.5vw,2.2rem);margin:0;line-height:1.05}
+  .section-head p{margin:0;color:var(--muted);font-weight:600;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--ink)}
+  .card:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .tool-tile{width:48px;height:48px;border-radius:13px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.02em;color:var(--cc);background:#fff;border:1.5px solid color-mix(in srgb, var(--cc) 32%, var(--surface))}
+  .tool-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
+  .cat-tag{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cc)}
+  .cat-tag svg{flex:none}
+  .free-tag{background:var(--yellow);color:#101613;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;margin:0;line-height:1.15}
+  .card .desc{margin:0;color:var(--ink-2);font-size:.93rem;flex:1}
+  .meta{display:grid;gap:7px;border-top:1px dashed var(--line);padding-top:12px}
+  .meta-row{display:flex;gap:8px;font-size:.85rem;align-items:flex-start}
+  .meta-row svg{flex:none;margin-top:2px;color:var(--muted)}
+  .meta-row b{font-weight:800;white-space:nowrap}
+  .meta-row span{color:var(--ink-2)}
+  .card .open-hint{font-weight:800;font-size:.88rem;color:var(--green-dark);display:inline-flex;align-items:center;gap:6px}
+  .empty{display:none;text-align:center;padding:56px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:18px}
+  .empty .eic{width:52px;height:52px;border-radius:14px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center;margin:0 auto 14px}
+  .empty h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.4rem;margin:0 0 6px}
+  .empty p{color:var(--muted);margin:0 auto;max-width:420px}
+  .empty button{margin-top:16px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer}
+
+  /* ---------- TIPS ---------- */
+  .tips{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin:44px 0 10px}
+  .tips-main{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .tips-main h2,.tips-side h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;margin:0 0 14px;line-height:1.1;display:flex;align-items:center;gap:10px}
+  .tips-main h2 svg,.tips-side h2 svg{color:var(--green);flex:none}
+  .tips-main ol{margin:0;padding-left:22px;display:grid;gap:12px;color:var(--ink-2)}
+  .tips-main ol b{color:var(--ink)}
+  .tips-side{background:var(--yellow-soft);border:1px solid var(--line);border-radius:20px;padding:28px;color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .tips-side{color:var(--ink)} }
+  .tips-side p{color:var(--ink-2);margin:0 0 12px}
+  .tips-side ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-2)}
+  .tips-side ul b{color:var(--ink)}
+
+  footer{margin:48px 0 0;border-top:1px solid var(--line);padding:26px 0 44px}
+  footer .f-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;text-transform:uppercase}
+  footer p{color:var(--muted);font-size:.92rem;max-width:640px;margin:8px 0 0}
+
+  /* ---------- MODAL ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(8,12,9,.6);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+  .overlay.open{display:flex}
+  .sheet{background:var(--surface);color:var(--ink);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:26px 24px 34px;animation:up .22s ease}
+  @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion: reduce){ .sheet{animation:none} .card{transition:none} html{scroll-behavior:auto} }
+  @media(min-width:700px){ .overlay{align-items:center;padding:20px} .sheet{border-radius:22px} }
+  .sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .sheet-id{display:flex;align-items:center;gap:14px}
+  .sheet .tool-tile{width:56px;height:56px;border-radius:15px;font-size:1.2rem}
+  .sheet h2{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;margin:6px 0 4px;line-height:1.05}
+  .sheet .s-desc{color:var(--ink-2);margin:0}
+  .close-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .close-btn:hover{border-color:var(--ink)}
+  .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+  .fact{background:var(--surface-2);border-radius:12px;padding:14px}
+  .fact .k{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:flex;gap:6px;align-items:center}
+  .fact .k svg{flex:none}
+  .fact .v{font-weight:700;margin-top:5px;font-size:.95rem}
+  .fact.full{grid-column:1/-1}
+  .sheet h3.sec{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  .sheet h3.sec svg{color:var(--green);flex:none}
+  .steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:st}
+  .steps li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
+  .steps li::before{counter-increment:st;content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:.85rem;display:grid;place-items:center;margin-top:1px}
+  .visit{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:26px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:1.02rem;padding:15px 20px;border-radius:14px;min-height:3.25rem}
+  .visit:hover{background:var(--green-dark)}
+  @media (prefers-color-scheme: dark){ .visit{color:#0D110E} }
+  .sheet .note{font-size:.85rem;color:var(--muted);margin-top:12px;text-align:center}
+
+  @media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .before-grid{grid-template-columns:1fr} .tips{grid-template-columns:1fr} }
+  @media(max-width:580px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding-top:30px}
+    .hero-search{flex-direction:column;align-items:stretch}
+    .hero-search-btn{width:100%}
+    .fact-grid{grid-template-columns:1fr}
+    .before{padding:22px}
+    .wrap{padding:0 16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="logo-bg" id="logoBg" aria-hidden="true"></div>
+
+<div class="hero-stage">
+  <div class="wrap">
+    <nav class="topnav" aria-label="Main">
+      <span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="8.5" fill="#FF9A3D" opacity=".18"/><path fill="#FF9A3D" d="M12 2.5a7 7 0 0 0-3.9 12.8c.6.5.9 1.2.9 2h6c0-.8.3-1.5.9-2A7 7 0 0 0 12 2.5Z"/><path fill="#FF9A3D" d="M9.2 18.6h5.6a.9.9 0 0 1 0 1.8H9.2a.9.9 0 0 1 0-1.8ZM10 21.2h4a.8.8 0 0 1 0 1.6h-4a.8.8 0 0 1 0-1.6Z"/><path fill="#fff" d="M12 6.4l.95 2.55L15.5 9.9l-2.55.95L12 13.4l-.95-2.55L8.5 9.9l2.55-.95z"/></svg>JUST LEARN</span>
+      <div class="nav-links">
+        <a href="#library">Explore</a>
+        <a href="#browse">Categories</a>
+        <a href="#library" id="favLink">Favorites</a>
+        <a href="#guide">Docs</a>
+      </div>
+      <button type="button" class="signin-btn" id="signinBtn">Sign in</button>
+      <div class="user-area" id="userArea">
+        <span class="user-name" id="userName"></span>
+        <button type="button" class="signin-btn" id="signoutBtn">Sign out</button>
+      </div>
+    </nav>
+    <!-- HERO -->
+    <header class="hero">
+      <h1 class="hero-title">Just Learn</h1>
+      <p class="hero-sub">Discover <strong>36 free AI tools</strong>. Learn, build, and experiment.</p>
+      <div class="hero-search">
+        <label class="hero-searchbox">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="searchInput" type="search" placeholder="Search free AI tools… e.g. video, logo, voice, research" aria-label="Search for a tool" />
+        </label>
+        <button type="button" class="hero-search-btn" id="searchBtn">Search</button>
+      </div>
+      <div class="feat-grid">
+        <button type="button" class="feat-card" data-cat-link="image">
+          <span class="feat-ic fi-orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
+          <span class="feat-name">Image Generator</span>
+          <span class="feat-desc">Create images <span class="feat-free">Free</span></span>
+        </button>
+        <button type="button" class="feat-card" data-cat-link="coding">
+          <span class="feat-ic fi-violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+          <span class="feat-name">Code Assistant</span>
+          <span class="feat-desc">Debug &amp; write code <span class="feat-free">Free</span></span>
+        </button>
+        <button type="button" class="feat-card" data-search-link="summar">
+          <span class="feat-ic fi-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+          <span class="feat-name">Text Summarizer</span>
+          <span class="feat-desc">Summarize articles <span class="feat-free">Free</span></span>
+        </button>
+        <button type="button" class="feat-card" data-search-link="PDF">
+          <span class="feat-ic fi-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5 6.2 16.8M12 7.5l5.8 9.3M7.5 19h9"/></svg></span>
+          <span class="feat-name">PDF to Mindmap</span>
+          <span class="feat-desc">Turn PDFs into maps <span class="feat-free">Free</span></span>
+        </button>
+      </div>
+      <p class="popular"><span>Popular:</span>
+        <button type="button" class="pop-item" data-search-link="chat">Chatbot</button><span class="pop-dot" aria-hidden="true">•</span>
+        <button type="button" class="pop-item" data-search-link="logo">Logo Maker</button><span class="pop-dot" aria-hidden="true">•</span>
+        <button type="button" class="pop-item" data-cat-link="voice">Voice Generator</button><span class="pop-dot" aria-hidden="true">•</span>
+        <button type="button" class="pop-item" data-search-link="data">Data Analysis</button>
+      </p>
+    </header>
+  </div>
+</div>
+
+<div class="wrap locked" id="appContent">
+
+  <!-- BEFORE YOU USE IT -->
+  <section class="before" aria-labelledby="beforeTitle">
+    <h2 id="beforeTitle">Before you use a tool, read this first</h2>
+    <p class="lead">Every tool in this library comes with these three details, so you won't be surprised when you use it. Just click a tool's card to see the full details.</p>
+    <div class="before-grid">
+      <div class="before-item">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+        <h3>Limitations</h3>
+        <p>What the free version's limit is — how many uses per day or month, whether there's a watermark, and what's missing compared to the paid plan.</p>
+      </div>
+      <div class="before-item">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+        <h3>Do you need an account?</h3>
+        <p>You'll know ahead of time whether you need to sign up, or whether you can use the tool right away with no account.</p>
+      </div>
+      <div class="before-item">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5a5.5 5.5 0 1 1 6.4 5.4L12 21l-1.2-3.4A5.5 5.5 0 0 1 9 11.5Z"/><path d="M12 2v3M4.9 4.9l2.2 2.2M19.1 4.9l-2.2 2.2"/></svg></div>
+        <h3>How to use them</h3>
+        <p>Simple step-by-step instructions so you can get started right away — even if it's your first time using the tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar" id="browse">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="noAcctToggle" /><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> No account needed only</label>
+      <label class="toggle"><input type="checkbox" id="dailyToggle" /><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg> Free every day</label>
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="section-head" id="library">
+    <h2>The Library</h2>
+    <p>Click a tool for the full details</p>
+  </div>
+  <main>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState">
+      <div class="eic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div>
+      <h3>No tool found</h3>
+      <p>Try a different search word, or clear the filters to see all 36 tools again.</p>
+      <button type="button" id="resetBtn">Show all tools</button>
+    </div>
+  </main>
+
+  <!-- TIPS -->
+  <section class="tips" id="guide">
+    <div class="tips-main">
+      <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 10.5 16M16 7.5 13.5 16M8.5 6h7"/></svg>How to use this library</h2>
+      <ol>
+        <li><b>Pick a category first</b> — whatever you need: write code, make a picture, edit a video, create a voiceover, do research, or automate work.</li>
+        <li><b>Read the “Before you use it” info on the card</b> — check the limit and whether an account is needed, so you don't get stuck in the middle of your project.</li>
+        <li><b>Click “Visit the tool”</b> — you'll go straight to the tool's official website. Sign up there if needed.</li>
+        <li><b>Combine tools</b> — for example: research on Perplexity, a picture on Leonardo, a voiceover on ElevenLabs, then assemble it all in CapCut. All free.</li>
+      </ol>
+    </div>
+    <aside class="tips-side">
+      <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg>Good to know</h2>
+      <p>Most AI tools' “free” plans still come with limits. Watch out for these:</p>
+      <ul>
+        <li><b>Daily credits</b> — some tools reset every day, so just come back tomorrow if you run out.</li>
+        <li><b>Watermarks</b> — free video and image tools usually leave a mark; check first before using them for client work.</li>
+        <li><b>Personal use only</b> — some free plans don't allow commercial use. Check the tool's terms if it's for business.</li>
+        <li><b>Limits can change</b> — companies can change their free plans anytime. This library is updated whenever new tools are discovered.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <footer>
+    <div class="f-title">Just Learn</div>
+    <p>A free library of free AI tools — for students, creators, and anyone who wants to learn AI without paying. Last updated: December 7, 2026. The free limits written here are based on each tool's free plan as of that date; companies may change them.</p>
+  </footer>
+</div>
+
+<!-- SIGN IN / SIGN UP — sliding panel card -->
+<div class="overlay auth-overlay" id="signinOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card" id="authCard">
+    <h2 id="authTitle" class="sr-only">Sign in</h2>
+    <button class="auth-close" id="signinClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <section class="auth-pane pane-signin" aria-label="Sign in">
+      <h3 class="auth-h">Welcome back.</h3>
+      <p class="auth-sub">Sign in to open your library of free AI tools.</p>
+      <form id="signinForm" novalidate>
+        <div class="field">
+          <label for="siEmail">Email</label>
+          <input id="siEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="siPass">Password</label>
+          <input id="siPass" type="password" autocomplete="current-password" placeholder="Your password" />
+        </div>
+        <div class="auth-row">
+          <label class="keep"><input type="checkbox" id="siKeep" checked /> Keep me signed in</label>
+          <button type="button" class="forgot-link" id="forgotBtn">Forgot password?</button>
+        </div>
+        <div class="forgot-box" id="forgotBox" hidden>
+          <p>Accounts are saved only in this browser, so there's no email reset. If you can't remember your password, you can delete the account for the email above and create a new one.</p>
+          <button type="button" class="forgot-reset" id="forgotReset">Delete this account</button>
+        </div>
+        <p class="auth-err" id="siErr" role="alert"></p>
+        <button type="submit" class="visit auth-submit">Sign in</button>
+      </form>
+    </section>
+
+    <section class="auth-pane pane-signup" aria-label="Create account">
+      <h3 class="auth-h">Start learning.</h3>
+      <p class="auth-sub">Create a free account to explore all 36 tools and save your favorites.</p>
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="suName">Name</label>
+          <input id="suName" type="text" autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="suEmail">Email</label>
+          <input id="suEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="suPass">Password</label>
+          <input id="suPass" type="password" autocomplete="new-password" placeholder="At least 6 characters" />
+        </div>
+        <p class="auth-err" id="suErr" role="alert"></p>
+        <button type="submit" class="visit auth-submit">Create account</button>
+      </form>
+    </section>
+
+    <div class="auth-blade" aria-hidden="false">
+      <div class="blade-face face-to-signup">
+        <span class="b-logo"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF9A3D" d="M12 2.5a7 7 0 0 0-3.9 12.8c.6.5.9 1.2.9 2h6c0-.8.3-1.5.9-2A7 7 0 0 0 12 2.5Z"/><path fill="#FF9A3D" d="M9.2 18.6h5.6a.9.9 0 0 1 0 1.8H9.2a.9.9 0 0 1 0-1.8ZM10 21.2h4a.8.8 0 0 1 0 1.6h-4a.8.8 0 0 1 0-1.6Z"/><path fill="#fff" d="M12 6.4l.95 2.55L15.5 9.9l-2.55.95L12 13.4l-.95-2.55L8.5 9.9l2.55-.95z"/></svg></span>
+        <span class="b-brand">JUST LEARN</span>
+        <h3>New here?</h3>
+        <p>Create a free account and start learning with 36 free AI tools.</p>
+        <button type="button" class="blade-btn" id="toSignup">Create account</button>
+      </div>
+      <div class="blade-face face-to-signin">
+        <span class="b-logo"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF9A3D" d="M12 2.5a7 7 0 0 0-3.9 12.8c.6.5.9 1.2.9 2h6c0-.8.3-1.5.9-2A7 7 0 0 0 12 2.5Z"/><path fill="#FF9A3D" d="M9.2 18.6h5.6a.9.9 0 0 1 0 1.8H9.2a.9.9 0 0 1 0-1.8ZM10 21.2h4a.8.8 0 0 1 0 1.6h-4a.8.8 0 0 1 0-1.6Z"/><path fill="#fff" d="M12 6.4l.95 2.55L15.5 9.9l-2.55.95L12 13.4l-.95-2.55L8.5 9.9l2.55-.95z"/></svg></span>
+        <span class="b-brand">JUST LEARN</span>
+        <h3>Already learning?</h3>
+        <p>Sign in to pick up where you left off and see your saved favorites.</p>
+        <button type="button" class="blade-btn" id="toSignin">Sign in</button>
+      </div>
+    </div>
+  </div>
+  <p class="auth-note">Your account is saved in this browser — sign in again from the same browser.</p>
+</div>
+
+<!-- DETAIL SHEET -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet">
+    <div class="sheet-top">
+      <div class="sheet-id">
+        <span class="tool-tile" id="sTile" aria-hidden="true"></span>
+        <div>
+          <span class="cat-tag" id="sCat"></span>
+          <h2 id="sheetTitle"></h2>
+          <p class="s-desc" id="sDesc"></p>
+        </div>
+      </div>
+      <button class="close-btn" id="closeBtn" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fact-grid">
+      <div class="fact">
+        <div class="k"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Do you need an account?</div>
+        <div class="v" id="sAccount"></div>
+      </div>
+      <div class="fact">
+        <div class="k"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M15 6.5 20 5l-1.5 5"/><path d="M4 10v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10"/><path d="M2 6h20v4H2z"/></svg>Free plan</div>
+        <div class="v" id="sFree"></div>
+      </div>
+      <div class="fact full">
+        <div class="k"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Limitations — before you use it</div>
+        <div class="v" id="sLimit" style="font-weight:600"></div>
+      </div>
+      <div class="fact full">
+        <div class="k"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Best for</div>
+        <div class="v" id="sBest" style="font-weight:600"></div>
+      </div>
+    </div>
+    <h3 class="sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>How to use it</h3>
+    <ol class="steps" id="sSteps"></ol>
+    <button type="button" class="ghost-btn" id="sFav"></button>
+    <a class="visit" id="sVisit" href="#" target="_blank" rel="noopener">Visit the tool
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <p class="note">You'll go to the tool's official website. Sign-up and use happen there.</p>
+  </div>
+</div>
+
+<script>
+var ICON_PATHS = {
+  all: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  coding: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>',
+  video: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
+  voice: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  research: '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+  automation: '<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>'
+};
+function catIcon(cat, size){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON_PATHS[cat]+'</svg>';
+}
+function initials(name){
+  var words = name.replace(/[()]/g,'').split(/\s+/).filter(Boolean);
+  var a = words[0] ? words[0].charAt(0) : '';
+  var b = words[1] ? words[1].charAt(0) : '';
+  return (a + b).toUpperCase();
+}
+
+var CATS = {
+  coding:     { label:"Coding",          color:"var(--c-coding)" },
+  image:      { label:"Image Generation", color:"var(--c-image)" },
+  video:      { label:"Video Editing",    color:"var(--c-video)" },
+  voice:      { label:"Voice Generation", color:"var(--c-voice)" },
+  research:   { label:"Research",         color:"var(--c-research)" },
+  automation: { label:"AI Automation",    color:"var(--c-automation)" }
+};
+
+var TOOLS = [
+/* ---------------- CODING ---------------- */
+{ name:"GitHub Copilot Free", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAb1BMVEX///8kKS74+PgsMTY+Q0f8/Pzw8PGRk5ZNUVXr6+xDSEzCxMUpLjLV1tYuMzc/Q0i3ubuUl5lbX2NTV1uLjpFKTlKxs7Xh4uOFh4rn5+h3en1vcnZ9gIPc3d6/wcJzd3o3PECmqKpjZ2rOz9CfoaRP5W5KAAABU0lEQVQ4jW1T7aKCIAzdEEUTSUuzLMtuvf8zXtiQVDx/lJ3DvgEIEPU9l1rL/F4LiFEMCQYkj2JDC6VxhaRJl3x2xgin7MePMuYRD7cQftrjrcL7ELk9nNt8yXXtyRm5mquzXADKA6LpzgZRlgBPZ1WO7yn/yrmqyGdGn95Zjav2hbNghZHMV3uNG3DZCigEmhRq+pmyrUAcifj4CO+49xciWqAe6p3pCJrNH1ATp5gH6KghQLrDnoB8GxaYPYFkhpONipjrl+wI61hQ8tB5EvYb4eTL5Ebhd8u/2f4EYfhvvWJpw9ZJ0LQfb5uxbMKi3pp5xVp30miexZHbRriHvUnojrKt7isXqWRBFQQNF2w3aYCPUl8/EREWzxtuE+pVI/wbkSGp0a51Nyg1F+L5/nel56xXgt+zcMgeC0FK27gdTzVoPXtI9DBuO2tRhJj94m3/A1GiDZXoM3d5AAAAAElFTkSuQmCC", cat:"coding", url:"https://github.com/features/copilot",
+  desc:"An AI that completes your code and answers coding questions, right inside VS Code.",
+  account:"Yes — GitHub account", accountNeeded:true, free:"Free in VS Code", daily:false,
+  limit:"2,000 code completions and 50 chat requests per month. The more powerful AI models are for paid plans only.",
+  best:"Students and beginners coding in VS Code.",
+  how:["Sign in to your GitHub account in VS Code.","Install the GitHub Copilot extension from the Extensions tab.","Activate the Copilot Free plan when setup asks.","Start typing code — it will suggest completions; press Tab to accept.","Use Copilot Chat (Ctrl+I) to ask questions or have code explained."] },
+{ name:"Windsurf", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAALVBMVEVHcEwOEBUOEBUOEBUOEBUOEBX///8AAQRHSEvm5uegoaKGh4nGxsf19fZnaGq7nnquAAAABXRSTlMA4SpinUAHBQYAAAMpSURBVHic7Ztrd4MgDIZrrUZu/v+fO7A6UJGGEUnPDu+HfejplmchhHDJ4xHT8/nsBlJ19k9GTcXUv4itrwyvHmW+u8X6ytB9/ufvs/5W2g393eadrgmeNcw7XYQjdeBfq4sSVDO/IDDbt7HIbP/kg2rx57WLg3rx57WLxPrmnbz9KvnnrJ7Zvie4Pf9f6cUaAU5MKcCr+woAthC0gp4zBJ1ePEnQy6ZDhlUg1BcAsI6Amwe89m0uagANIPs3gBUAYJiAFCEPACY5jnqmRMgBAFBitDJyoiPAA1jnL+YXBEUWCmgAmPQYSFCNAxIAQIpxJ6NpohEFAIMy41kkoYABOHg/GAdVToAAgEnE7dtxmIsJygDGchdghoAboHmgeeCrPSC5PaD3AADZ60OhB0S4HADMOnuhLvRAOAZ2yXBLVmbBVOiBcVzN2Z/bgm30kIFQ6oFlUXYjr4Iv5dRsKA/EioEgDrSU+sCoFdYJqHrgohwIdWIUMy4aUQCgkoMQJ3I1GxGAq8lkNsFhjpYBRMoyIZWSH8YGkyfxZfluHIx6x/6cniCUAC7NbghGbikXIEVACzCsW8Ml1/mP5sQcJQdYsv1hfqXmKD1AZL0DVRfgTJTIk/8S4DwEiSi8AcCuenK/K4ZEjqSfhksmMHIIqxBctUIBAL/p2J9OQHKlJM6EU+BsV3c5XW3c6QGOS7LRaprm47HJbQDxVSddKCFPD3BHNGlPX0igTi9QFVH0hOiTFK4wRVXFaftGaK0PX3FTFVeVlpflena2Zrn/DL0zKAaQ28bEx0nWIWbpzsjvTm2tIDbvo80Xe8DsNqeTjdbcA9RCD+y358507v680ANVDijaGVHzQPNA88BwfUBSnoewFVG0+NflFzbomjBSlAn0QRgBQKQqprq+zbm6lb7uIrq1zAL4PQymvT/P3Bu6oofw5joXYEGgib2/AuRXPOQA1GoADYD/OR/7g0Z+AO5HrezPelkfNr/f13M/7eYHYH/ez9/gwN7iwd7kwt/mw9/oxN7qxd/sVp2Au+Ew2n3L3fLJ3/T6YG/7ffA3Pi/ByNr6vbqBtfndqWL7/w+aD0D9fIRPcAAAAABJRU5ErkJggg==", cat:"coding", url:"https://windsurf.com",
+  desc:"An AI code editor (formerly Codeium) that understands your whole project and can edit many files at once.",
+  account:"Yes — free account", accountNeeded:true, free:"Free plan", daily:false,
+  limit:"The free plan has limited premium model credits each week. Basic autocomplete stays free.",
+  best:"Anyone who wants to try an AI editor without paying for Cursor.",
+  how:["Download Windsurf from the official site and install it.","Sign up for a free account when you open it.","Open your project folder.","Open the Cascade panel on the right and write what you want built, e.g. “make a login page”.","Review the changes, then click Accept if they look good."] },
+{ name:"Cursor", logo:"data:image/png;base64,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", cat:"coding", url:"https://www.cursor.com",
+  desc:"A popular AI code editor — it can build features from a simple instruction you type.",
+  account:"Yes — free account", accountNeeded:true, free:"Hobby (free) plan", daily:false,
+  limit:"You get a 2-week Pro trial when you sign up. After that, the free Hobby plan includes about 2,000 completions and slower premium requests.",
+  best:"People seriously learning programming with AI.",
+  how:["Download and install Cursor.","Sign up — your free Pro trial starts.","Open your project.","Press Ctrl+K to edit code with an instruction, or Ctrl+L for chat.","When the trial ends, you stay on the free Hobby plan — you won't be charged if you never entered a card."] },
+{ name:"Replit", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAGFBMVEVHcEz/PAD/PAD/PAD/PAD/PAD/PAD/PAB1uQK8AAAAB3RSTlMAUKEb5jzRvP2zuAAAATFJREFUeJztmksOwjAMBUlcp/e/MaJIsEn7uuDFEpq5gEepE/nTxwMAAAAA7hB97FO20WJB/Nzm4d8OfoO4CL/EoF8L7N0c//IDHEfgFhDx990s0KSAOQkQQAABBBBAAAEEygV0SVYukF6BUFWxvS5XfYG/NTlpDL8Ms0DIM+juM4jWp4zP4fQ2JdOt1sT32Yb5jtzIEPcl0de0mQ3kWz3ceaAENncayG9QLuBOAgQQQAABBBBAAIHyikjFdwvI/t1dFevOsTi+uXde0zlHZk6730/4MW+f+292y22om+bdYesZjTP6nTGZ96WL6gGAXF67n/rySWn5rBgBBBBAAAEEEECgXKD8f0JdlJoFZFnuXsvJJLBvJkVr5h4AvcjT5nTBZvYgTrrzXBMeAAAA4K95An9kUcHVaA54AAAAAElFTkSuQmCC", cat:"coding", url:"https://replit.com",
+  desc:"Code right in your browser — nothing to install. It also has an AI that helps build and fix apps.",
+  account:"Yes — free account", accountNeeded:true, free:"Starter (free) plan", daily:false,
+  limit:"Free Starter: limited compute time and storage, and your projects are public. Replit AI Agent credits are paid only.",
+  best:"Beginners and students with no setup of their own, or who want to code on a phone or browser.",
+  how:["Sign up for a free account at replit.com.","Click “Create” and pick a language, e.g. Python.","Write code in the editor and press Run.","Use the AI Assistant tab to ask questions or generate code.","Share your project's link if you want to show it off."] },
+{ name:"Blackbox AI", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAOVBMVEVHcEwAAADn5+e+vr4AAAAAAAD///8AAAAAAAAAAACQkJD09PQ9PT1TU1OqqqrR0dFvb28pKSkVFRXLFQrdAAAACnRSTlMA/////Bj/n9xTS/cutQAAA35JREFUeJztm+mWqyAMgN2KVVzQ93/Yqe3YqxLIQgt3ziH/23whIWASimKTW9femzKiNPe2uxVv6e4xle9y73b9bQr1m7SJ9TfNk6CL6vwLwsMLtyT+3+V+K7qU+suySxcBL2mLpB54+KBIGIKbNEVa/WWZATLAXwdYp3pJCWC0UqpfUwEsk3rKbNIAjFr9ip7kfhADDLU6iBb7QQpgKnWWeYwKUCtbpiEiwAgRVH08AMAHQj8E7IIeQmD7ISQPwH5gJgUmwFip/rDnhznYDzyAfss9p8QHhQIrL3EAhsq2cV0mbSMw/MAAOGo6xhoYCjXVD2SAi7uPe341wCJoYlIgAqy9beMx+0NbUhvK+UADGO1ovwQa7AdCUqAAAOYDUTZCi9Cj+4EAAJgP38MgP6D7AQfo7QhzHf7DBCxC7Y8EDADIdbNnWcHU6PUDAgCsKnL3gVKj79LoBYDMRxPMAvjMsx98APY/6QlT/+QGtqTz0ugGAP5GE1P8Cm3JCl4EJ4C991VNU//6uY0A/9wBsACryLtp2AvIATC2+pl9572GMAfAoqeebWc5+yEEQPrVcbqtyAFom8+B8AEA7j33LFUwAHKYfB0gyPwPAFSB+jNABsgAGSADZIAMkAEyQAY4AMBfF9EAXFWSSACzs2gZA0D7Pi0jANTeb5uvA0zIh/XXATCJCACXK6MBmHpOCTDOOlUmLLey4ZwwFT8Wfw4/C1b5fIB5F+tCAIZKNh+wmkOtUFao3AFElTpzKlWySrXvKucbgN2XXq6dAxbAu1F1AODNB/RWr4EHsHfBjgD0gvEK9a+4AK9e7RkA6f/8ygJOFggAtjmlK4Cq0GCE1bu6HUjTqrYAkL70AHWMfPGDte2MDeCp3S8TbH3l9hytdzxc/hf2AzhKoJApJxkAlBQGh3okiUoBrkX81bH4qkd2LnF+AIrsQ3Iegabxy3r0n6kTFNB8wN5JcS4+JXnTZ0jAZqTZ+nOO0KPN0jCGWFawKexafOooD2uOCBhlcAj2NSAEcIywia0XADwOGky9plsvAcD8wB4vlUzTuf2g+VOVonE+aFhlE/L8VigA6AdNGVv6GICdFCTWhwCcD1+h9WEA/679Wmp9KMCvH0LUB4/3L3WY+r//wCEDZIAPACR/7Jb8uV/yB4/Jn3wmf/SadAmaLunD5+RPr5v2f3n8nvT5/w8lFH0teUmJ8wAAAABJRU5ErkJggg==", cat:"coding", url:"https://www.blackbox.ai",
+  desc:"An AI chat for coding — it generates, explains, and debugs code in many languages.",
+  account:"Optional — you can try it without signing up", accountNeeded:false, free:"Free chat", daily:true,
+  limit:"The free chat has a daily limit and can be slow when many users are online. Image-to-code and other advanced features are limited on free.",
+  best:"Quick help with assignments and debugging errors.",
+  how:["Open blackbox.ai in your browser.","Type your question, e.g. “Python function that sorts a list”.","Copy the generated code into your editor.","If there's an error, paste the error message back into the chat to get it fixed.","Sign up only if you want to save your chats."] },
+{ name:"Phind", logo:"data:image/png;base64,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", cat:"coding", url:"https://www.phind.com",
+  desc:"An AI search engine for programmers — it answers coding questions with source links and example code.",
+  account:"No — use it right away", accountNeeded:false, free:"100% free search", daily:true,
+  limit:"Basic answers are free and unlimited. The more powerful Phind model has a daily limit for free users.",
+  best:"Finding answers to errors and syntax faster than Googling.",
+  how:["Open phind.com.","Type your coding question the way you'd Google it.","Read the answer, which comes with code examples and sources.","Ask a follow-up if something isn't clear.","Still check the official documentation for important projects."] },
+
+/* ---------------- IMAGE ---------------- */
+{ name:"Leonardo AI", logo:"data:image/png;base64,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", cat:"image", url:"https://leonardo.ai",
+  desc:"One of the best free image generators — for posters, game art, logos, and illustrations.",
+  account:"Yes — free account", accountNeeded:true, free:"150 tokens per day", daily:true,
+  limit:"150 free tokens that reset daily. Some models cost more tokens. Free images come with a personal license only.",
+  best:"Posters, tarpaulin backgrounds, thumbnails, and game assets.",
+  how:["Sign up for a free account at leonardo.ai.","Choose “Image Generation” on the dashboard.","Write your prompt — be detailed: subject, style, colors, lighting.","Pick the size and model, then press Generate (this uses tokens).","Download the best result. If you run out of tokens, come back tomorrow."] },
+{ name:"Microsoft Image Creator", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABuklEQVRYhe2WsXXCMBCG/xMNpbIBmSB0aa0wQDJBkgmINrDZwDgLQCZIBuDJKdN5gzCCShrrUhiwCNiI95wq/quz/XP3cZLOBnr1+u+iUKPUJoIrHwBxD2C0vV2AuACJmU3V+k8ApDYSjBjMuj0Tp1sQ2xmA1EbCuRygm8B8BQSpSyBE61NGfFCckUOQgqArm90RBCkAS+8XY7CLQ4sDLR2Q2ozg+Nujmdlskpz0TlcJQHXhqgt5CEBzB1xZFyNaNBUHAJtNEjDqgs49hBRvB4CoW08HbT6tAc3qC7rvAADjXRDYzsKLR10A7CW1kec8lx6/EIC1F4+bTDtJbSLvsmjyXQDAH/uw5PNHy5XP+5ioAwAh3uuEiOTUNEJUz8ST5581eX+rfRJOVylAL7WbFyCxtKnKt/tijJJjEKK9h5Hb1zvVDYA2Eo4NAvbAr7SJzVRQF1pPgU2VrcYtz89m8gcROGlbsmCAHYTNJhqCrlHNfX+DrQGeQ5Cq2s7evw6DCP4eCNXRe+HMcgy6Bth8veXD20cCKNreioa3z9h8LT9P+YMm4aWqXlyHy9Hk/ROAYwgOngu9ev0//QDmCZ48wX3K8AAAAABJRU5ErkJggg==", cat:"image", url:"https://www.bing.com/images/create",
+  desc:"Bing's free image generator powered by DALL·E — simple to use, great quality.",
+  account:"Yes — Microsoft account (free)", accountNeeded:true, free:"Boosts every day", daily:true,
+  limit:"You get boosts each day for fast generation; when they run out, it still generates but slower. A Microsoft account is required.",
+  best:"Quick images for school projects and social media posts.",
+  how:["Open bing.com/images/create.","Sign in with a Microsoft account (free to create).","Describe the picture you want.","Press Create and wait for the 4 results.","Click a picture and download it."] },
+{ name:"Ideogram", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAkFBMVEUjJCb//vggISP//folJSccHR8dHiAuLjAgICL++fN9fHr++fUpKSn38u4QERP79vKloZ4UFRfAvLkzMzU+Pj5qaWeyrqvp5OA4ODhERES4tLF5eHbZ1NCJiIYFBgjh3NjPzMdVVVWOjYvGwb6alpNxcG6Pi4qfnppfXlxKSkoiIydYWFY7Oz2CgX3v6uZRT1CLrXRUAAADDElEQVRIie1U25KbOBClJbUEQhIXcb8b5LGdscn//13kSmrXHs/u5DEP6SoKAX1Q9zlHHQR/488MwotDEbIg9DfOfwNQ5EChR5RAadd+nc+qSx9FcdFEUSQvFfsSkG5TsAKUJVDHpvz0P7WzgCOXlKaFqoaiGCpVVACScwwY+WQnlanv69LdZLp3hQlD01R12t+6ZT34T6+AEPs5ATdlhtQAIyEjQI0mmxzEQ4/hC0BslCYgiRIDJBoOB9ARnYUiEhIKm3hmxl8VxFTTFNFt1bxD38M+V5tDTKmGCDr2M+1XOcL0G7/5UnLSDlmWFUdrj1e/mFuSA8wSc2lE+AjIS4OiLJHcIlSXwhBiiovC5EZIWQo0ZW4E+ZdRkW2rsaGSUqSwdW8wcr7C2G1wElKq0Jq3PHsAhGKqFmZPUQLr++CshJyxHG7CDQcHSeKubEinB0DAsIW9Br1DhWby/Q9MDTFUk8EKdg21jlp8kOKbr+o9Ah9zw+wM2jfvm9W0tuw639/rd/5BOkZseevPyiu+xHHXkKDp4nhRAVHnfiwtYSxgz4BCntyxIcTXEi0t8fzG0SwIsUd36q/hBwAjJfhjALpVYvElLYQsXrBFqFb7c0GhfLIfUdmB1t4SNXSIk6MwKDVQ7yzEDuoEhhkuqB5pNdVC7G2PYCzrtOkhDzytfVvV5xHifbThUj0Jp7Jt9MKF55Kl0FVrLDnKeO06SIPz+Rv/KBy5W2NC20tBpDa8Yd4ak2rQaEm81EX2Yg1TLtbtd/NdhwCDw625jgeCZCju5tOr2I6PgLtzU4g9OyfEtyX32np76z1fRsSTFzCmlc95lk51/k+050ot3j1w+Q46udPK/QEC6FTwMUhWLhpSYyZT06jkWFK6+weTgt7OGXkBMJGRts835/I5tRkJM+Hq3Lllky3PxOsQ8JNEhTzz42i1Kq/bts6VdRAdEb0tPhszv+Jtm9iJ3gcZnPwgc/+Z+E8vaekAosZqb41z+mV+ENgqSvQZ+VkncfpJ7a9boG0tZ4zbi8BXcv7GnxE/ABQvPEqGT0EMAAAAAElFTkSuQmCC", cat:"image", url:"https://ideogram.ai",
+  desc:"An image generator that's excellent at text inside pictures — perfect for posters and logos with words.",
+  account:"Yes — free account", accountNeeded:true, free:"Free prompts every day", daily:true,
+  limit:"About 10 prompts per day on free, a slow queue, and your generations are public. Private generations are paid only.",
+  best:"Posters, logos, and designs that need correctly spelled text.",
+  how:["Sign up at ideogram.ai.","Write your prompt and put the picture's text in quotation marks, e.g. a poster with the text “SALE”.","Pick the aspect ratio and style.","Press Generate and wait in the queue.","Download the result, or Remix it if you want changes."] },
+{ name:"Playground AI", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAIF0lEQVRogb2afWhd9RnHP9/fufemJi5Ns76kqW6xueZWyUvT4KZbV9MJTnH/yBjIoHOMMUQRpkNEJq44NyaCTp2C25Cpwwn7byBjjmkc4jpZ2iQtaRJva9hsTNIX22pieu89v2d/3NuSl3vPfWmzL9w/7jnP6+/3nOf3nOc54iLQ398fe396em0sjG10Tp2B3A6TeoS1Ay3A5YBAn4DNYqSBodD8ftBIRpkTLQ0NZwcHB7O12qBamNra2tYkEk1dFrDbZDuBXoz1QAJwZdg9kMk75IbA75PjzbnT8YNTU4Pz1dpSrQNKJnuvIW73GHab8qucqEHOeRiQAc2AfyP0/tkPxg8dLFyvzKAK6VxHR89m7+xOSXcbtFbBWwVs2nBPEuReO3Lo0DHyuxWJoLzQ/lh7qvFGC/QLSd8DmilvvAGzGO9KHAUaCr8yfLpcsEteXes+v2nq45Mz/6HMbkQKTCaTdcTr9xg8IrSF8vF93vxjmL+PMDYA4OJ+p4engSsr4gePmMJs79r6+MtRD3nJHeju7m7IWOJupMeENlFNyEgvpseanzl1at+np05Nz588MTOxbsOmFqGvVioBaDT0tYWMz1zZumlkZmamqBNFV7Svry8+l9FdEg8Kmio2vABveg8GcksumRuqVo5gncSDcxndlUwm64rRFHMgODOf/S7iJ8CGapUCOHO5ldeCWnP9BsTDxOv3QH9shdzl/9tT3Tci7RWsq1HhJYegyeCR9tSpXSyzecmf9s7OLRIPYLRWKDsDnKWCdLcCRgjMAOcqIRfagtP9HR09mxdfd0towtgdSLspn20MOIbxkMETwGdVmH5e22dITyP9EnSyAg4nuMk7u5NFCeWCoVelOruEvx8o+rAswjnQnxHfSI8N/8rMjgBh1Q5AaGZH06NDPwP/TYwBoNxzskbS3clk7zVLHGht7asPnLsX1FJGQNa8vRIzfpQeHR4FzDmXo4qjfzGcWQ7w6cMj/wrM7hL2KvmwLAmDVuJ2T1tb25oLDjQ0ZbvA3RytTiHGHwJbeGhsbGiyYLSZka3RAb+I18bHRybmLfNjwYtE74QMuy2RaOoCcH19fXHzfB1sUwSTAe/l0KMTExMnllrhQ6vBAQNCLeGzY2NjJ2NkHgX+SkRiELRYwO7+/v6Ym56bawR3PfmqshTLJ5L9dnLs6v8uv+McWaGqs5CQdy5YcV4cPnx4GuPXwHQEe8JkO9+fnl7rEpZYj/x2IkoFYSNZsn+BP614WJ1ZzsxqSKPmC8/AijsLn9b/A7OBCG7h6Y2FsY0OrBu0MYLYG/b7ydHRqBWpGvnYCYuG3ocf/vMzCH5DVHoW651TpwvkdhAZPnzklfvbRdhaEwKb3w+MRpAkArkdDthO1MEl9h8dHT12ie0ri/Hx8U/MeDeCxJnU4xDJSEle+6jtoLpoSDZMRIYT1u6i4t/AC//BqlhXCYxZog+2Fgf2uQiCBTk7fYnNqhjOB/OgqGLvckfUFhlZEa+oWlwNSDLMog5JOeDTMhJWoftQGbLOrzEp8oB1RJ54Vud9WH/JLasUprXC1kRQzDpDRyII6hBRh9yqIoaliGommKWdzIaJKpxM162CbRWgP+bFlyIIPDDk8o3W0qnK4Pr1qVRUploVXHXNmS35MqckMqH5/c57O4Q4UZJMbFtL3f97F+TM3wJR7+Y2CxpxuSA3CxygdDqtc44fJJPJxhKCxCXuk16Z6t0s6TsRcg1zQxllTrirW1rOyPQOUWEk3aRYw65iAkNiCanCluMiSHLea0WfBwjqAn8L+RqtFDLg97U0NJx1AwMDOYW8Zah0OjU2GNzT3tl5xYpb5p3VsAOGOYn48utbt/a0m+f70RWCZuR4c3BwMOsAMpnTBwWvUzqMhNitMNibSvUuicvAzNUSPwKZbElvNpXqbXUJ+6nEl4lcFP/G3On4QSiU0ZOTkwtk9ZxgKkJnHbAnlH+m/dprkwUFClGcSrvWy3yQJ37e0I6Oni2h808hfRsoFloF2HTo/bPnpzkXFKfTBw6b2fPAQoTSOOJ2LP5i27beXa2tfZc5pwpmDCUciCl2xQ03rGnftqMvDHjBjG/ByrBahHOGe7IwxQGWemrO66Uw4CuCWym9qk6wMyb/aqzR/9Hy7woRK1YcBjG8rqs7O79d4nagnehk4DF7i1j4GotCfYniiYnhj7Z2dD9FQLdQ1DBCQCviXqEFsMuqdUBwGfBDeRJEr/p5hinzPFEYPV3Aco/90YnmtwWPGlTyHpAAaywipxKI/NiprPEGH2O298j4yNssK3uKKB7IkZ1/BeMx4HgNhuEVrjDKy1cdZgUcx/j52vr4yxR5tS26cul0+lydy75gxuMGH1erUfk+0yLZ/TEniyrMisLgtBmP17nsC6XmZCUzyPHjxzNbv3jFv89lw1mkHVyYupeH0BfWb2j5YF1T68nm5s0NzS1zt2K6D1GiHFkBb9iHgoeVm//d+Ph4yf5QJQYF7anuGyUeKMwOyrXfAcxgRnAQwxA9wMYK9S0Y/N1Ce+roRPPby2ZtNTkA4No7O7cQxu7IzxDKtuFrgQmmzOx55/XSxMTwR1Qw+an6U4OrUp1d+VmCu7nQ0b7oTw0MTQteJ6vn0ukDh1mFTw2WoLW1r76hKduVb8u76/PNYW2kmo898u8gB2R6RyFvZTKnD05OTkZVAUVxUXV8X19ffHpurjFhifVg3UHgduDZjiOJaWOhojTynY9pQ0ckGw5Dv997O5QLcrNXt7ScGRiIjvMo/A+uKyczg0g0LgAAAABJRU5ErkJggg==", cat:"image", url:"https://playground.com",
+  desc:"An image generator and editor with an easy canvas — you can mix AI with your own pictures.",
+  account:"Yes — free account", accountNeeded:true, free:"Free generations every day", daily:true,
+  limit:"The free plan has a daily generation limit and access to only some models. Some Pro features are locked.",
+  best:"People who want to edit and combine images, not just generate them.",
+  how:["Sign up for a free account at playground.com.","Choose “Create” and write your prompt.","Adjust the style and size in the side settings.","Generate, then use the canvas tools if you want to edit.","Export the final image."] },
+{ name:"Adobe Firefly", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAALVBMVEVHcEzrDwDsDwDrDwDrEADrEAD////rAADzgHzvQTn+8O/829n5vrvxX1j2n5t6hMp4AAAABXRSTlMALHjF4orkj4AAAAOHSURBVHic7ZvbloIwDEW5CAjI/P/nDi0uQHPaXFw0L+RxcMzuyWlTkFbVZ9R10z66i+LRNnVd5aJuLku+QzRphLq9OvsWLUaomzLpI4Lj8N8ERISCw9+icc7/ReCQf50Op/o75F/j8EFR/x3RehYgRuNagBC1ZwFCtM4CbBK4OSDE6oL68v6Xi0ftW4FQA9cKhBo4zoEQbeVqgdUElW/+rrsBboAb4Aa4AYwAA4iSAMNfT+JlIzACTBSgLwgwLCB//zQR2BR4IYDZ9FUWgGFBFeinxSKBCQBY0GxDUwmgAGt0BgIDwPBM5DfZ0AIwpwCmIgAJC0YAgwQGADgH3zZUf5seYBiTAqwSjGoJ9ABJC4b4KwCQEcBiQy0AbgNHqFdDNUDGgiHUDUEJkLVgrIFWAi1Aog0cobWhFoARYJVA94VKAM6CIZSroRKAtAGqyHwhAGgD1BNKG+oASLoZ7M50+xINwDCSCryAK3QNQQVA28ACoHQ2VAGQXKvhwMqgaggKgGFEYwV/VTUEDQDxW6w26A4aG8oBQBuIyy6yoUIChQLIgvECtaGiISgUQBaMF36yoRgAWzBeAdtkeQ3kANRrQ/qSvCFIAYAFd6//ZEMxAC30kQPsEsQ2FAKAFfe0+wN0s7QhSAGoyqcx/mJDKQDdiXzci9ttKAMAc/BjuUW3S8IaCAHoCD8lBjYUNgQRQN6C8RNmG8oAqMJf0wxtl2X7EhkAtSAZntWGEgDOgvEz4JZJVAMRAGfBDt80imwoAADfTdvtAChF22MJAFUXrPRobyhpCJISUAuidRY8vZM8LOABwAyDxUWroaAhCACQBcEvJegWRWBDFgDUdhqXc2RIBTORBwATfDrHrjNaDXkbcgBI2JTOyIasBCxA9rnkpsf+YfBZtiGwAKwARxK0GrINgfUAn//kdYMNGQD+sVx/KjSqF2fDPAD7XHKLvQbgNpFrCAwAb8EQxzwAgjE2ZEogsGCIIwe9xjSELADqcDD2UepXwzwA82j8GOUOAGqWbwg5AKEF+1N/Rgtn3oZZAMkc3OKZs2F2JuYA+Dawx/5zGbLNPBoBuqc8DtlyF7UA6EWNRGT/yQxQIm6AG+AGuAH8X2x2f7Xb/eV299f73Q84uB/x8D/k4n7Mx/+gk/tRL//Dbv7H/XyK4H3k0vvQ6Vd+/2O/ZUUgwy8rQuLod0TwPfweEUof//8HsgFKEjMrYHwAAAAASUVORK5CYII=", cat:"image", url:"https://firefly.adobe.com",
+  desc:"Adobe's AI image generator — safe for commercial use because it's trained on licensed images.",
+  account:"Yes — Adobe account (free)", accountNeeded:true, free:"25 credits per month", daily:false,
+  limit:"25 generative credits per month on a free account. When they run out, wait for next month or upgrade.",
+  best:"Client work and businesses that need clearly licensed images.",
+  how:["Sign in with a free Adobe account at firefly.adobe.com.","Choose “Text to Image”.","Write your prompt and pick a style and ratio.","Generate — each generation uses credits, so settle on your prompt first.","Download the result."] },
+{ name:"Tensor.Art", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAF8ElEQVR4nO2bTUxUVxTHf/fNMIAOaIUQ4kckpqaG2IgsHIOCBgyauO+q6aLpptZNF6bpwlU37BqTJvZj0a3JMCGICUItYgKhSICaqIkoHzHGUgkjjGaYYd7M6eINONC58Gb4eDj4TyYD736cc/7v3XPvOfOOwgZExA1UAKeB48m/9wK7AS+wA3ADnuT3RsIE5pPfESAEBIFJYAx4APQAE0opc02SRKRARL4SkQERicv7g7iIDIrIFyJSkI3hiMiJ5CTvOwZF5KSIpLXVSGO8G7gM/AlUZ8ze1kM18AdwKWmbHiLiFpEfRCTm4B3bKMTEsm0JCSrFeIBLwDU23pE5BRP4FvhJKcv0VAJOYj0qXkdU2zy8BRqUUvchSYBYnrKX3FjzdjAEnFJKRRac4GdsH+PBsvVzAJV0CgNAlaMqbT7uA6eUiHwMPCHNlpjjSACfGFjH2+1mPFg2nzaAY05r4iCOG8Ahp7VwEBUGUO60Fg5irwHscVoLB7HbAIqd1sJBeA0g83g5d7DDIHcDHztwG1hprO0KjxLRpEqWISbwJLz0WrEbDniEkZEREolERpJdLheHDx9mISxNRSKRIBKJaMe63W48nvW5b7YJeDkPdQ+WXmv8CH48EKW+vp5oNJqR4OLiYm7fvp3WkJaWFq5fv64dW1VVRVNTE4ax9gPsllv/pmni9/sJBoPaPvfu3WNiYoJDh9Z+httyMcDQ0BDPnj1bsU88Hqe5uXld5G0pAkQEv99vy5/cunWLUCi0ZplbioDnz5/T19dnq284HKatrW3NMm0ToIAi19JPoY3Rbrcbr9eb9rMcra2tK3r/5bD7tKyon92OZXnQ8enSa/kKiK88zufzcfXq1f9dV0qRl5e3+H8oFKK9vd2uOgC8ePGC3t5eamtrMxqXCtsEuJRFwnJEVyHA4/FQWlq66vx3795lamrKrjqLuHHjxpoI2BI+wDRNWlpa0rYppaipqdGOHRwcZHR0NGvZW4KAhw8f8ujRo7RtXq+XK1eupPUZYJEXCASylr0uBKzFES1sfboDaU1NDfv378fn82nn6OjoYGZmJiv5ayZARIjFYlmPn5ycpLu7W9t+4cIFlFJcvHhR22d2dpbOzs6s5Du+BFpbW7VxxK5duxbvfHV1NWVlZdp5AoEA8/PzGct3lIBoNKp1fgBnzpzB4/EwL5YvOHv2rLbv+Pg4AwMDGevgKAFdXV1MT09r28+dO4cAv/1j/YrR2NiIy+VK2zeRSBAIBLS+RAfHCEgkEvj9fm17SUkJ1dXVzJrw+78wEobKykoqKiq0Y/r7+xkfH89ID8cIePz4sXbrA6irq6OgoIDuWZgxoXPGOlQ1NjZqx6y2pNLBMQKam5uJx/XHyPPnzwPQmlwhna8hLtDQ0EBBgT6Pm+mW6AgBr169oqurS9u+b98+jh49yrQJfcmId3QOnszBwYMHqays1I4NBoMZbYmOENDW1kY4HNa2Lzz+HUEwkz4tJtAeZNUzAVgpNbtb4qYTMDc3x82bN7XtSikaGhoAaH+9tK3zNUQTUFtbS1FRkXaOp0+fMjQ0ZEufdckJ6ramdG3Dw8NEIhFKSkrS9i8vL+fIkSNMxeB5FEpTItA3cRiNQOWePdTX19PT06OVe+fOHXw+X9qscypsZ4V1EBHGxsa07Tt37qS8/N3vr7FYbMWjs8vlIj8/n7hAJE2IkW+AW60+j1KKwsLCVfVXIhJjC2aHNwmmgfXi8XbFvIH18uB2hWkA+v0o9xExsN6c3K4IGUB2qZTcQNAAXjqthYOYNIAJp7VwEGMGMOy0Fg7iwYdXZbGWgL3IIbfwNzBhJEvLfnFaGwdwTSllfiiYAFBKRYCv2R6HorfAN0mblzi++8D35HZsYALfAX8tXFgkIJk4+BloIjdJMLFs+3XFJIlYtYOXROTNplX0bTzeiMhlWa1wMoUExCo3zZXS2ROSTeJLrOLpL5KTvG/F0/0i8qWsUjy9csbwHRGp5fPHsKpMyrFqDYqx3jh3onw+jOXVZ7CCuozL5/8Dh/ffjoLe9sEAAAAASUVORK5CYII=", cat:"image", url:"https://tensor.art",
+  desc:"Lots of community AI models — anime, realistic, and more — with daily free credits.",
+  account:"Yes — free account", accountNeeded:true, free:"100 credits per day", daily:true,
+  limit:"100 free credits that reset daily. Some models cost more credits, and there's a queue when it's busy.",
+  best:"Anime art and trying out different styles and models.",
+  how:["Sign up at tensor.art.","Find or pick the model you want (e.g. an anime style).","Press “Run” and write your prompt.","Set the size, then generate using your credits.","Download the image. Come back tomorrow for fresh credits."] },
+
+/* ---------------- VIDEO ---------------- */
+{ name:"CapCut", logo:"data:image/png;base64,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", cat:"video", url:"https://www.capcut.com",
+  desc:"The most practical free video editor — with auto-captions, a background remover, and AI tools. A favorite of TikTok and Reels creators.",
+  account:"Not needed for basic editing", accountNeeded:false, free:"Free editor", daily:false,
+  limit:"Some AI features and effects are gradually moving to CapCut Pro. Basic editing, captions, and export are still free.",
+  best:"TikTok, Reels, Shorts, and school video projects.",
+  how:["Download the CapCut app or open capcut.com in your browser.","Press “New project” and import your videos.","Trim, arrange, and add text and music.","Use Auto Captions for automatic subtitles.","Export — choose 1080p for good quality."] },
+{ name:"Runway", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAZlBMVEXv7uYMDAwAAADz8ur6+fEICAi8vLX39u7V1M3m5d6amZQ1NTQUFBSlpJ4gHx/Z2NGGhYHMy8WSkY1sa2hVVVJ9fHgmJiU9PTvEw71xcW1JSEaysatmZmNNTUoYGBff3tddXVouLi0zODXSAAAEF0lEQVR4nO1abXezIAzVBETb2trX2dpO+///5Gi71aDoA4jbec7hfltlyfWCISREUUBAQEBAQEBAQEDAfwEUgllCCERv3qNyd+Bgh9uxqoUXCiIrTtIgj63w5NskbDIFzAppyc45IfGxFRNfv/x09P4CwGISA7FzfftWhWbCLEj/09w/Rdg7M2A+/EsGR8dZwNKLf8kgcdMgi30RWGcu/sXRk3/JYOcwCVir/l/xLdb8pgcNXBwc5kAVAGCfJ1WxVuxClQyhKlZ0KFQODE6EAJwzubfILSnn9Nf88aMeQiwIAzhYz4HyCcDuJ6aL1Ngsq1oLnNe2BGgMgjNrf9+2DPj46mZkEqG0nQPRkP/OyH+LM3mwGTOLGRm5sCXAVu8XhT1VGlNidjtqll3eQ+2jISNuchx6Mr64RdESuE4hkHQI8AFqPQLtOoLbPATGZ5YSsP4OvRDYtwT2f0GAjiz+gIDIBxfyrxDA7JMEzfS3CaCo78TE3dK98Wc4eDBKC1A2M+vNyIgAHzsuKRv3eMh0JiAZDCBWAB/2GZEZAUPY74V+CdhHIb8EYG3v3icBsI8BXgk4+vdFgMPJzb8nAgBH10LNdAKPIHVNnasDZgRo5Ou+/LrJswlFIrO9YJ+/cVcZQBlNK1EZ7obsfRLKlgoD+BxN2b0RaJ9gtlYZxPVvKECeYFeDeJIGDgmJXw1cMiKvGjilZD41cMsJPWrgmJT608A1K/amgSGBfqj3pYFZVqzb6z1pYLgZrbQMOhqsIwcGhtuxNt/paXCYj4ChBvmM5wITDThY+7fIiEw0cOibWKRkBhrMdTo218D+dGqVlA5oQKrN9gV7u6xYr8GW2GjmJaDXgLXlXr5ivcdeCWg1QFqlmpuATgOlrDw7AY0G3ggMFqvj8ZhIpoA7EGh3faXUjhvSCFEPZF0NyCK0rxKJC2FPzZIavAwvHyoDRQNlBqz7BbRpBkWrH5KmEV9l3Y2XaIB4GZxGA2BFA2nbtNrQ8HaQ589lVwPx47+hc2WdFWGt5B3XlAkhGC6Utp3MSXvJB+Ts0cxjyuzAxT4lEVe1cXk6F8WtU/98NM2UkP982eUuSRY3ZX26NC67vfN+EeK7D4R1rBmpkuIuhRJ2G29ev+e1x6AHp86tst61Vt9NENyMM3BZAQ/QjofG6pJ8m9l9ZCgH1+MZbZL2/CtWu9+COrRyLpXJaDQwC9D5sDFqBhjwSRd5Bq7xyE+tG1gQC+3QyReJtktdCqirf7Jy3WcAvJx4lQqjitOv+vFHs9EaxezcvbkB58xx/VG7otzf24LopaiHbqghS6/fzaJnNyk+b6ZfZntRiNJqV0gskg2OFUBR1Pn1FQovx2pKpbZnGcUD+M/atxz4vtDozXtAQEBAQEBAQEBAwKz4AjyPNNu7wZVxAAAAAElFTkSuQmCC", cat:"video", url:"https://runwayml.com",
+  desc:"A professional AI video generator — high-quality text-to-video and image-to-video.",
+  account:"Yes — free account", accountNeeded:true, free:"125 credits (one-time)", daily:false,
+  limit:"125 free credits, given once (they don't reset). Free exports have a watermark and lower resolution.",
+  best:"Trying the best AI video quality for special projects.",
+  how:["Sign up at runwayml.com — you get 125 credits.","Choose the Gen-3 or Gen-4 video tool.","Upload an image or write a prompt for the scene.","Generate — every second of video uses credits, so save them for your most important shots.","Download the result right away."] },
+{ name:"Luma Dream Machine", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC/klEQVRoge3ZX28UZRTH8c+0C9VFoDRVFCgBQonGiBgiF2qikfAGtEZueBm8E264I1xB+BO8AGOiCXihxCslJkbBiDGCFgLyL6EFWi7OVJYync7Mzmy52G+y2U1353l+v+eceeacp/Tp81wz1PQEAw2NO4jXsS/93BitBsZs4xO8j5dwqIE5/qdOAyvwNvbilfRvD2scP5M6DAzhLXyUvjee9510a+BlfI4dIl16ThUDCVbjPXwqUmfJKGugjV0iXcY1vMMUoaiBBNtEumzBC40pKsliBgYxgj3p68XGFZUkz0Abu/EhNvRGTnnyDKzFZ1jeIy2VyCslBrGsV0Kq0lQt1DP6BpaavoGlpm9gqWnaQNLw+LnV5Ag+rigiEWX25vT9H9zFTIWxcmnCQBuvYaNocmZFw7MKN3GnvMyFqdPAAF7FJqwRddYsrghT48LIAP7Eo0qK51GHgUGsxFZRALY6rpnF3+nnRERkO97EvyKtumr8uzWwEusxJrtX6DQwR4JR0dmNChM3Cup9hqpN/TIhfNTTK16Gtug13sH3+AL/lR2kbARaGBbpMpJenyc+KwKdJKI9HRdGbgkThdOqqIFE3JhjYuWLNjmLGehkFd5N55jCdQW23SIpNCS2xOGCv++GFnaKc9ULOILJvAvyIrAGE3hD7B5VntplIjBHIiI8hg9wH39ZIBp5oiZxAn+UFFAnt0RUFlzovAhM4yd8jQciEmUb/CoRIFb9DA7j53T+TBY7WZvBbXyH8+JeGNHMTUwI/w0HcRb30jEWpOjR4FxJ8FUqaFg8dRe7L4oaeCSEn8IxXC2oq/TZ5jR+EatzTdQ2eceMRQzcw1Eh/Fc56ZJFt/X6BuwXh73DGd/P4AfZaXAXPwrx16oK6PZ0+TbOiZUbwjpPH4ZlRWBKCD+OL9MxKlPH8fhD/I5vcUlUmqvT7+YbmBQ7y2lcVkNJXef5/pSIxElPir22MHAT3+CAMDtd16RN9awtUZxNiAfhWVxUUxPTS9qeo3+G9OmTwWNAFYc300F/QwAAAABJRU5ErkJggg==", cat:"video", url:"https://lumalabs.ai/dream-machine",
+  desc:"An AI video generator with very smooth motion — great for product shots and cinematic clips.",
+  account:"Yes — free account", accountNeeded:true, free:"Limited free each month", daily:false,
+  limit:"Only a limited number of free generations per month, with a watermark, and free outputs can't be used commercially.",
+  best:"Cinematic clips and animating still photos.",
+  how:["Sign up at lumalabs.ai/dream-machine.","Upload the image you want to animate, or write a prompt.","Add a motion description, e.g. “camera slowly zooms in”.","Generate and wait for the result.","Download the video."] },
+{ name:"Kling AI", logo:"data:image/png;base64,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", cat:"video", url:"https://klingai.com",
+  desc:"An AI video generator that's strong at realistic people and motion — with free credits every day.",
+  account:"Yes — free account", accountNeeded:true, free:"66 credits per day", daily:true,
+  limit:"66 credits that reset daily. Free videos have a watermark, Standard mode only, and the queue can be long.",
+  best:"Everyday AI video experiments at no cost.",
+  how:["Sign up at klingai.com.","Choose Text-to-Video or Image-to-Video.","Write a prompt or upload a starting image.","Choose Standard mode so it uses fewer credits.","Generate and download. If you run out, come back tomorrow."] },
+{ name:"Hailuo AI (MiniMax)", logo:"data:image/png;base64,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", cat:"video", url:"https://hailuoai.video",
+  desc:"An AI video generator that went viral for its great character motion and subject reference feature.",
+  account:"Yes — free account", accountNeeded:true, free:"Free credits every day", daily:true,
+  limit:"Daily free credits, though the amount varies, and the free queue can be long. Free outputs have a watermark.",
+  best:"Character videos and creative short clips.",
+  how:["Sign up at hailuoai.video.","Choose Create Video.","Upload an image or write a prompt.","Use Subject Reference if you want a character's face to stay consistent.","Generate, wait in the queue, then download."] },
+{ name:"Pika", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAY1BMVEX///8AAADt7e1TU1P29vbp6en8/Pzj4+NLS0thYWG+vr75+fmurq7T09O1tbXz8/MUFBRCQkJbW1uEhISSkpKkpKQqKiqamprLy8t0dHQJCQmKiooeHh41NTVvb2/FxcV8fHxPfpMHAAADA0lEQVR4nO2a2ZKqMBCGExACyL6JCOj7P+WB0XFmFOhuJFCnqr9rK/1X0jsKwTAMwzAMwzAMw/x3HHe2b9+8nSU0MjlZewpIZE92PewmIB0EyDj193qJi/wmC3a5Bv8pQNZdGG0vIJC/KXNlbyzAiuVfzp6xqQDDeREga6fY8iXs7FXA1zVU22koxgRImfpbvUTVjCuQTaY2yQ2HNyf4wfW2yNK3aQFSJrl+CcGcgOEarlq9oc+/LaBAmoWea4hU6JbS/52Np4i71QuFXRXm/YaPVgIrGF5izSRtFOYz+gJxwgiQsVutZN2u/ji+I2AveNAFa9ivzvXfYz3hIQXI5vSpK9hB+nZqokSOVSDLz97ByOqRQztxcNEKZP5BnbpOpN1CGKhIuOMszQrRZfLMXgHhDkpvkX1rxkTti4igIA4X2A/GXv+HLBI+NhrlcGVUriVwpBkINdodjeMT7Vevvec7Tads6wbpfHIl2Q9g+wNuqAzvkqJ+XFKyIj7IWvfih/6jTs3jEAQQgvzOvMM+yND2cdWOTIzNyggHXEaHq0xH8gOgwUUCouNaiomxbxHyGxlMKE6MXuuQw/bfp981SeGRAd1tLaKB3+C9A1sVsC4beu3D2VBjDH4BBuLs6LsCJWDf0hoDA8AOI5haf6wGUA70BqFsT1Ae0FSIH5wUYF6ITp/1+IxZnOirxAmuG9HmgzfceGZrMo+ezQ567CfojjzSYt/Bz+dTApzugz7VJawNpwQ0aZijZ7AXUsqSZuYJbkG4KEYd0pJozglb31jQLpImwp7ZEStVFrlfos3EQsw/dFtRi8WZaF8AU27s0VqmBK4+L5yBE+tQhKhJ+A51LYIox7EiTC4lfUMINyStge8b6ZspaDU2cBG4dX3/Xgu+nCjE2QHWEQk14AlmB+yi1/XdgiuY3s4+qfF+6Orwwr63FAZ6h0BOBJiOoDuOf0AeoyV/LkCMRn1+C7EChu8rNELHhEiVUC74q28c4h3YBozdj/F49vvDDcMwDMMwDMMwDIPhH9HLKrxOAKUTAAAAAElFTkSuQmCC", cat:"video", url:"https://pika.art",
+  desc:"An easy AI video generator — with fun effects like melt, explode, and inflate.",
+  account:"Yes — free account", accountNeeded:true, free:"80 credits per month", daily:false,
+  limit:"80 video credits per month on free, 480p resolution only, and a watermark. Some effects cost extra credits.",
+  best:"Fun, creative short clips for social media.",
+  how:["Sign up at pika.art.","Upload an image or write a prompt.","Try Pikaffects (melt, explode, cake-ify) for fun results.","Generate at 480p so your credits last longer.","Download the clip."] },
+
+/* ---------------- VOICE ---------------- */
+{ name:"ElevenLabs", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAD1BMVEX///8AAAC9vb1oaGhvb28r1UnHAAAAVklEQVR4nO3ZsQ0AIAwDwRDYf2Y6sgACIe5KV987AgAAAAAek20ZtY5a81xAr7ULECBAgAABAgQIECBAgAABAgQIECBAgAABAgQI+DPgzmkFAAAAANtN4nQGWdQGtmMAAAAASUVORK5CYII=", cat:"voice", url:"https://elevenlabs.io",
+  desc:"The most realistic AI voice generator — many languages including Tagalog, and many voice types.",
+  account:"Yes — free account", accountNeeded:true, free:"10,000 characters per month", daily:false,
+  limit:"10,000 characters per month on free (about 10 minutes of voice). You must attribute ElevenLabs, and the free plan doesn't allow commercial use.",
+  best:"Video voiceovers, drama narration, and storytime content.",
+  how:["Sign up for a free account at elevenlabs.io.","Choose “Text to Speech”.","Paste your script and pick a voice and language.","Press Generate — every character counts against your 10,000 quota.","Download the MP3. Count your script's characters first so none go to waste."] },
+{ name:"Fish Audio", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAV1BMVEVHcEz////////////////////////8/Pz///////////////////////8AAACys7Tz8/PBwcHe3t6trq4qKirNzs7p6uqPj49hYWF3d3dKSkoAxZlHcEyFNX5pAAAAHXRSTlMAuIZjScko+hHlqpeS////////////////////ACV44VYAAAULSURBVHiczVvZlqsgEEzc0Di4YMSY///Q24hGRVBQhFsvnpkkVtn0BsLjYY40SaIwzJ9xliGMUZbFrzwMoyRJT9zMnB2YB2IRIOSZh/dqSKMgzrbUS2RxEN0kIo3+Dsh/IvIbNCRBLDG7CigOEpvsafTSJ5/wsmeG6Gnw8AszPCNL9GfYOZ7XrZCcMP4Sr2u+kAaajq9GFlwwQnSZniE+7Qp/p3xvC5Sfe/zYDj3DGSOElh6fIwsN6dPAKj8Mg5kvpheDT4aXgYL0Qu5R46mtILHofkvEmknpLn5dBffx6ylIb+QHBYd+cI//zTjyxDvib42DaAzu5sc42OO3m3/lQDtZ2U75PUKmrkw3O+CEWMWfu+HH+E8xAA4cgANJB+HeDLQWkMli0UEEzpDEYuIkAiZkm6JwdwoW8dp4oFt+jEU/dGwAqEqeDSCYwLUHMKxaA3c5aMYqG93eBciwCITEBz/Gcy5wmgRn/NKhwyqwws8Nfbggw88NnfUBIsa+IHVahpYYq/I9WRBVGl+KboiBqukIXNrPt2N/0nZPCI8DSzFA65rCpS+KN1y6oiiAuoW/dhTEFl0AAfMH4erDBfRcQAMXMEjV9Y1Mx+AEoc7tKaHKz9qugw8Z87eaBKBuJaCGSy37bagZhO27+BLFZ+hdFDDcaCVAsIBSQL6txG2zZGr7D/thCTdoFQIqENCLAnQtAJNlYT2i5lSo7Jld2V2ZE8kFtCVzcakAwQIlF4DgF+usC82p0A2PXyXFz65MADhRuXEixtwYWQBGUngOECAUgloqQIrxOzoWGO/KLuXqHlAOhCAgn3dPrwuQW0DiCuEmCita4SMBpGnNLFDuCJBH4a4AshomQwushwDiUN4O0g93W6mA8T7nfECwwFNZCYaREARAoakrLQHaPhA/diuBIGBMEqctQL/FW0iomaYA0rJa0KyG0sACtP+yvIYrIo5n9tjtBycBrKoSEwGTBUouYEJViQLQY49fTMXmFqBNV86PWNVlLSq4SQBrSN4zMyItgb9oWZZiUdUbAn0B7Ds9f9gFFS2bknIBQl+B9JzQQACmdPFMoKNFP2aJgIMoYL70NRQwSidDD0WakvViPwHNVsB+S0p5j2tuAQJcw2UpAJGaCEMe663NaAgYe0LoqBqW7Fqg3AiQ4KU3L9MQgJkANDCbCMj1mmIdATBadOi6jCyw7QdOCxhhaIFQb26uJWBIsyoLbNyfA1oyrSVa2n+66kAAaYY+SWqBqt24P8e2K1ZhiHCpAPzlbQ5nllsA/i+/bZwYLRHKBUDOwatHXwhgtt+bHrO3eAbrI2sBVTHMCya0wxCgMQ9AChy6P7IzqcTD1EwvDFYCxqYUKOtl2idDtwGzdGYQNuoadwzNpuejAEw61UTREHyNRn+BYhJgDbHhEg39fPvdITVFYLxIpbPyZIDo/1ime/z5EjBtcPK+VOt9sdr7cr3/FxbeX9n4f2nl47Xdej+NQUm0BeHdre9Xt/5fXrsOhO1+Jt8bGPxv4XBaleWb6nxv43HYFyg2Mll7f3YE5VYuR4Ows5nN+3Y+/xsa/W/p9L6p1f+2Xv8bm/1v7fa/ud3/9n7/Bxz8H/EAhFbbg/38K4fNYz4nj71ZO+ikrP9ujLBXfo/g+7AbILmYEi4e92NGuHbg8Sr9AM9HPh/+D70y+D32OyCNct2Dz3/3Hb72efR7EuHz8PukgR//f83H/5/nj///A9ytofRWZ0GyAAAAAElFTkSuQmCC", cat:"voice", url:"https://fish.audio",
+  desc:"A voice generator and voice cloning tool with many community voices — including Filipino voices.",
+  account:"Yes — free account", accountNeeded:true, free:"Free tier every day", daily:true,
+  limit:"The free tier has a daily limit on characters and only a few free voice clones. Some premium voices are paid only.",
+  best:"Voice cloning and finding Filipino-sounding voices.",
+  how:["Sign up at fish.audio.","Browse Discover for a voice you like, or choose Text to Speech.","Paste your script and adjust the speed if needed.","Generate and listen to the preview.","Download the audio if you're happy with it."] },
+{ name:"TTS Maker", logo:"data:image/png;base64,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", cat:"voice", url:"https://ttsmaker.com",
+  desc:"A simple text-to-speech website — no sign-up, use it right in your browser.",
+  account:"No — no sign-up", accountNeeded:false, free:"Free, no account", daily:true,
+  limit:"1,000 characters per generation, and a weekly limit on free use. Some voices are premium only.",
+  best:"A quick voiceover when you don't want to sign up.",
+  how:["Open ttsmaker.com.","Pick a language and voice.","Paste your text (up to 1,000 characters).","Press Convert, listen, then download the MP3.","For a long script, split it into 1,000-character chunks."] },
+{ name:"Clipchamp", logo:"data:image/png;base64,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", cat:"voice", url:"https://clipchamp.com",
+  desc:"Microsoft's video editor with built-in text-to-speech — many languages, free inside the editor.",
+  account:"Yes — Microsoft account (free)", accountNeeded:true, free:"Free in the editor", daily:false,
+  limit:"TTS is free to use inside Clipchamp, but the voices sound robotic compared to ElevenLabs. Some stock assets are premium only.",
+  best:"A voiceover added straight into the video you're editing.",
+  how:["Open clipchamp.com and sign in with a Microsoft account.","Create a new project and import your video.","In the sidebar, choose “Record & create”, then “Text to speech”.","Type your script, pick a voice and language, then save.","Place the audio on the timeline and export the video."] },
+{ name:"Murf AI", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAABklBMVEVHcEzSG52qiP/gHZ61I+ePRfblJoLHsv97Yf+iNO9+WP25pf9yVv+7QNJ2XP/lH4n5S3NzXf9/Yv7KKMqmkf/fOan+f1zDHd7xInSAaf+Ufv/7rMnwC2n///90Xf/Gsv9zXP+Mcf/wIHOrLeuGbf/CmP+gNu/Fm/+jjv+zJeiqlf+Pdv+6H+a9lf+Caf+tif/Knv/Wp//IFd+xnP/pHbP/nD74Q3LOof99Zf//Sm3/jEj0P3W4o//RpP//k0KxjP+diP+SfP/BGeT7Rm+TQfSohf/PF9f/rTN4Yf+Xd//oM36ce/+Ygv/sN3vrHaXcGsfkG77/hEzZq///pDnwO3j/fVCkgv/VGM//a1njLoG6k/+gf///tjPfKoXsHpi9qf+1j///vzC4kf//dFXaJIj/WmPUHozDrv//Umj/Yl/MF5L/ySfuH4vs1/vvIH/z6f//7tT/0GLvBG/9+Pr/46pqUP/ayv/cvP/6bpLMt//oXcTyVY37vND7iaX/07f/p5XsQoTXQ834osb8AJAAGU1HcEyZRm6XAAAAhnRSTlMA5Tlr7O3C7Tztme1kE8k0x+0k+qz+xKTl7emUzP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AIo3cXEAAAr9SURBVHic7Zv5VxPLFoXBvJfn48qkiF6fnXRikJgIJEYEISioSJBBRWUQLwEcAl7bBANhCgHxH381D13VTTqwvL9wWCosWGt/tc8+VR2p1NWd13md13md1++oRt81WL7mf0Tdd21u7vnze/ee3L1z59a1xt8r3uirf/Xy5UsCcPfOrVu3G5x+tqGpteHymao3++rvv3oFAOYEgFu3b+tNaAoETDNw8czUwdqn74MSAFAPAMAznUoD0g+cFUGzf2kaFAOABBzgmcbpVhMDnAVBo+/b0tL0EgUQekABnmkAAoEzImj2f/sGALgDCgAgUJMIALAHp8xB883v3xnA/Wk5BHgMoANqE1qhfiBwSoLm6+HvFIC0QAMACRQLWrEBqAm1EgD5MAH4pgVAPcAASgr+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", cat:"voice", url:"https://murf.ai",
+  desc:"A studio-style voice generator for presentations and explainer videos — very clean voices.",
+  account:"Yes — free account", accountNeeded:true, free:"10-minute trial", daily:false,
+  limit:"Only a 10-minute free trial — and you can't download audio on the free plan, listen only. The free plan is really just for trying it out.",
+  best:"Testing the quality before deciding to pay.",
+  how:["Sign up at murf.ai.","Create a project and paste your script.","Pick a presentation-style voice.","Listen to the full result in the studio.","If you like it, that's when to upgrade — but there are plenty of free alternatives above."] },
+{ name:"PlayHT", logo:"data:image/png;base64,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", cat:"voice", url:"https://play.ht",
+  desc:"An AI voice generator with ultra-realistic voices and voice cloning.",
+  account:"Yes — free account", accountNeeded:true, free:"Free trial credits", daily:false,
+  limit:"The free trial has one-time characters only (about 12,500). When they run out, you need to upgrade.",
+  best:"Trying realistic voice cloning once.",
+  how:["Sign up at play.ht.","Choose Text to Speech and a voice.","Paste your most important script — don't waste the trial credits.","Generate and download the audio right away.","Save credits: preview with a short sentence first."] },
+
+/* ---------------- RESEARCH ---------------- */
+{ name:"Perplexity AI", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAOVBMVEUAAADn5+QzMzIdHRz8/PkAAAD///0AAAAAAAAAAABKSkni4uCWlpTb29rx8e5lZWSysq/JycZ5eXdIC16xAAAACnRSTlME////////msddFjnD2AAABYJJREFUeJztm+uygygMgE8VqfWCl/d/2EUgyCViW0LZndn8OHOmtfAZQkgC/P1peT37vu1+JH3fP19/rrz6X/XtUDgIz993f8gT+q/w+lr6qu9/iNLBq17/XfeqOQCH9JUVcKigogUc8qw7Av8CgP7vZ/4Xl/avbv9dlwfQKikJMOzJ/rdZypYk2Ic8ALE2CYAHl/JIADSryAR48O2aQAIwlgJoNv7IBuCP5VuA5fh1NgDjYvoOYBLyxwQAjLMJ7yMJ0E5MfUsAIJvBDSEFIIdf/ZIGgPEZaycBMMzmh0QA0hAQj3ANsAv4HRXAYQjvA6jhJwaQsoY9XQC0q+2fzAjVH74FjeEAw2aGnw5AbFy3Nvo+CQVYRsAVVNOQj8qnsMgjYABm+A/vNRICdLt5L88QYgAYfj7KSUMKcIysHlrHJ0UA4H20tdACdHYYTkMIAWD4zeJBDdAthkAAQQCwmCkDyyc5gAwv1AhzbgzBA2hXNUbSSmCM6AHMCic/0Z24AM0azZMCAFLNepHRi5MDMMDnjqcoAiANXQ/DMdAngB5+zrxluwwADMNh6hZAT5AwcCkEID8cjSmqf/g4GPMbg76KAXSmRzaL46+YmeEJHisH0Fmd22UPi1xLAsBssMv+jMTu3wI0jixCWXzbhNIat2v6HxfkEW2ii/vZOwDNDM0KJtil+F+J6EmBPTnHBBjAGQZy9qa89yD/EIBc/lsA/E6Ctt95/BMAsU43Mrr9j3dPr+IzAP5I1CWU7J7dXybQtlU1J+kA3NxDS5gzlAWA4NOMv/qLpq+FAHTuI1d/vRhBhJAqaJECQPQxtaNJWyBUvP4RJYBOvZGAhLHrghYdAAS/wg/JhB+RlwNoIPo5enKC0iAnKQbQuEGxF5ZDWMyjKgIlALznhiUmUBbAYhMiAFP5sdbup2YmNcENgQKgnUzuZYc5TE4hb4qLORQAxvu6xaoQoIXpGNcV8wFM5ccr18UFih3cc1DMyQcA8/MaRko0EKuG8zEXAFJ/v/qP1YgGKFGylRDAZELh0KJVMrNSMr+8mwVgvG/s6vE64UkwnvaSAwDm93mlVBoCfJcBACWJb2rF3A7a9wBgfkj/iWq5rVYDwdcAO0+ss4n9ggU2Gkxy+i0AFKvxdT61Y2JrdhQAUZn8DQAIHGk0cBGdpHfNGrdangXABd7D3bbd+D9AeQCdFxQBGKkBxg8BxL4conLgSwCdIWM7ihaA2YY+A2DMrStcAMAOxlUuMEYNfVmiuQA4/T22TlgAtyFKAK9CgGcjRQEgCbAEiLP8HiCsLcUAsDtqm8aWC88GlLwF0C77KdMDBRiil4uL9TALJqe5JR6pm2K1nr4hgN2dhdfXBOGSTVEtRwF2uzurXbGdjoFDKAVg+1vAEy52Z5kcYIgB7O7wci5GtnbvJSNFNNC4Ocq5GkIu4E3HEhpoN2N3W7hvCPPSOVlWQANwNsao2osHoDxxJmT0GoDpB0PtBySOcdABeBqIcpQgIoLigKDcPXcAYPqdJdkwJNshiac7P+BowLqf0+FFMaHvEEg10Fobc/P2KCiFpVStz5QasP17ix4SFbvTkVAD1s/450exsPxEbcg0wBh2hucCwDnJo3ddCTRgg47wXONFYjIZb80IAJoTADnQd5UZ7ecRODoNuNPvDgCmI6UG4ngnBXDu7lNpoNqRzgY2CKodatXnVfBdkJtjvcohUGiA8/Xi25v6wBE8EWjg+mD17dFuuX4SaOAy+37jcLtMyrNP0ST6vweQLin3eH9yU/weQE6GPIA2uYn+BkA33NwAybpj0s5Cypx1ySTvksugJKuJ+td8Kl906utf9aoOUP26X/ULj9WvfNa/9Fr92m/9i8/1r37Xv/z+6+v/rXP9/x+Xi0y+9Ei4mAAAAABJRU5ErkJggg==", cat:"research", url:"https://www.perplexity.ai",
+  desc:"An AI search engine that answers with citations — like Google and ChatGPT combined. Great for research and RRL.",
+  account:"Not needed for basic search", accountNeeded:false, free:"Free quick search", daily:true,
+  limit:"Quick searches are free and plentiful. Pro searches (deeper research) are limited per day for free users.",
+  best:"Research, RRL, and any question that needs sources.",
+  how:["Open perplexity.ai.","Write your question as a complete sentence.","Read the answer and check the numbered sources at the top.","Click the sources if you need to verify or cite them.","Save Pro search for your most important questions so you don't run out."] },
+{ name:"NotebookLM", logo:"data:image/png;base64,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", cat:"research", url:"https://notebooklm.google.com",
+  desc:"Google's AI research assistant — upload your PDFs and sources, then ask them questions. It can even generate an audio summary.",
+  account:"Yes — Google account", accountNeeded:true, free:"Generous free plan", daily:true,
+  limit:"Free: up to 100 notebooks, 50 sources per notebook, and a daily limit on chats and audio generations.",
+  best:"Thesis work, studying modules, and summarizing long documents.",
+  how:["Sign in with a Google account at notebooklm.google.com.","Create a new notebook and upload your sources (PDFs, Docs, or links).","Ask the notebook questions — answers are based only on what you uploaded, with citations.","Press Audio Overview if you want to listen to the summary like a podcast.","Use the notes feature to save important answers."] },
+{ name:"Consensus", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAe1BMVEX///8GjvE7zaoAiPAAi/EAg/AAhfAry6YdyaMzzKhF0K9h1bjJ7+Xr+far0vm+7N/b9e71/PuX4c6C3MWz6dvP5vv2+/6TxveEvva01vmNw/e62vrh8f0+oPPc7v3o9P1ss/Wn5dV12cBVqfQjl/LF3vqgzPh7ufYAkvEfx29zAAADfElEQVR4nO2Y2ZKqMBRFxQxMggzOioKg8v9feANqKyRR7BNzHzqrqh+6CtybMwZGI4PBYDAYDAaDwWAAEE2T1Pdsx7Fdz0+LSaBTPCiOjbA7vuO6tmMfp3pMxIXHxMc8zIQ/+7p8dBSr37Cd9KthiHznhfrXLcTHt/JtKpzkO/qzQfJtFNyJevnYtwfKNzipav3oVemJ8uCprYTC+Ui+DUKkUD/5XJ85mCrTTz9J/5MDVWPpl/rMgZpm+FX8r9gq9Ke/1x/bCkZSBNBn3Qg3MP6s/3s44GlwfKHP9u+V56NBFxs6DCayBDTLP5lEMbsmjiaJJ9kTYANSeW8Wdy4MClfUrNAUFOIJYHuiBp8J1gWwD2NhAlynkFyf9q93gW2Y2Fc6T+aO5WGd9CLmxNJLh8ACkEyjiNXY00nM9V/dEnS6FroMJo9MB/fovtZnpr2HA7VHs8Brwut6by9MnXYqsD5Vt45vv8wc2AOSGrCp4Di+rFI/ZT/fL34cKNqvw5mXlEGy7fVf/6hZv6TYasA0a6MQaH0DHY0qZN3BePH+etWU2HqAK+36W2o9g866DVTY6jrQrH8gXX2LzvUaOKGeAd05CDkDG70GlpyBpV4DG9w3EOo1sOIMrP+YgQ1XA5pT8N+LkGtDnOs1wA0iS/M62tO+AaJ5I/d3gYW2eg3UfQO41Gsg7w8Ci+rNAdcGutfRjqtC3SHgikD3KOC2AevEoaciJaHiJwGLwYBf3l9qQml2hpvoH0sbA9nbu3LS3oYRfHvxffDewaJ+3EQvUAcCAxZ66eBgPUeNQs+x3EpuY1DvpDecUDdr5AB0IDLAHkx2Mrj09weGJkFUBU0aatFeCjFftNDXqbXYAAtC3euy3RKLrqV7mAF+IT2ejWSbU/vxZLFfryoqiRXwfU4q34Axaj6fsD8k9Qk0cBDMws+g8o4ZgrQEBoNB+q9KYBhoBTMAfX7oAUJwJPkMAjzGSsbQcH3oKgCWAAG/zYL0MfybEqgEUA1dhLASoDlYXlQCQ3OC8EmB/ijr6LHBX+V0iAVMgOPnziMCGFNUhiypu5K8s4BJDs/+lTm5PTqpVj8VvcuJfPc1YbqokmeEBCGK83X3JxfnSrx/mdMsVPvytlifhc18CEtEEfo5grGTQeM0VPjw79lvN3lWs5gjXGWX5Qm2+A0Gg8FgMBgMBsNf5R/MezDk7MAuAQAAAABJRU5ErkJggg==", cat:"research", url:"https://consensus.app",
+  desc:"A search engine whose answers come only from scientific papers — perfect for thesis and RRL.",
+  account:"Yes — free account", accountNeeded:true, free:"Limited searches per month", daily:false,
+  limit:"Free accounts get a limited number of AI-powered searches per month. GPT-4 summaries and other features are paid only.",
+  best:"Finding real studies for your Related Literature.",
+  how:["Sign up at consensus.app.","Write your research question as a yes/no or clear question.","Read the summary drawn from the papers.","Click a paper to see full details and its citation.","Save the papers you'll use in your RRL."] },
+{ name:"Elicit", logo:"data:image/png;base64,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", cat:"research", url:"https://elicit.com",
+  desc:"An AI research assistant that extracts data from papers — methods, results, and more — into one table.",
+  account:"Yes — free account", accountNeeded:true, free:"Free credits", daily:false,
+  limit:"Free accounts get starter credits; extracting data from many papers and columns uses them up. Some workflows are paid only.",
+  best:"Literature reviews and comparing many studies at once.",
+  how:["Sign up at elicit.com.","Write your research question.","Look through the list of relevant papers it finds.","Add columns (e.g. methodology, sample size, findings) to extract.","Export the table for your literature review."] },
+{ name:"SciSpace", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAjCAMAAADL21gSAAAAwFBMVEX///9xv9j/gip2wdnCnHXJmWzMmGjTlWDakljkjkvnjEfri0P1hjb4hTLv+Pu53+yPsrOSsa+eq6Czo4jQlmO7n33bkVX/5NH/mVH/8ef/r3bwiT3/wZX/hjLWlFzuiT+Hyd3g8fea0uPT6/OMy9/l8/im1uf1+/2x2uaMwc6At8R7uszY6eyGtb2vy87p2cmhqp3S29inqJbkvJu0u7DBnXft7uq0oobloGrSt5v0xaH5pGf/+vb/4Mn/z63/vY7G5L0zAAABKElEQVQ4jdXQW1eCQBQFYGYACwFhuKioY4QBFVFE0Q3J//+vnMFsMXLUpx7az9/aZ68jSf8gcRhenyFphFiS0SljyaiNbB0lqx/CE65AMrpBQqK4bxLUS5LCY8SI02KI8GXCN26hJtkS76V399mhiXrfesjzXGAZ9PdHmxD7l2WO8gSglBDHKchuG/EVVV0D6tkpirIsbYRyV1HUgfcCIOmVEdd9d8uK1QwulpcTAL1x4vtVW8PM+AOq+twZVuMxMtaGXz0ymdKqU6NpQ10PRBLMMMZ6t0a/mht1l6wXFPMsOzXMmHQBINNjZl9jUGw0/XPsYLeGQsO50lrDakw6g14ufRvs4L5mGkCET9uwGW2N2Rwh7bQa80ubE4SnmZs1OOag7Tz522wButwc4hNzK+IAAAAASUVORK5CYII=", cat:"research", url:"https://scispace.com",
+  desc:"An AI that explains scientific papers in simple words and answers questions from your uploaded PDF.",
+  account:"Yes — free account", accountNeeded:true, free:"Limited Copilot chats", daily:true,
+  limit:"The free plan has a daily limit on Copilot chats and only a few PDF uploads. Some features are premium only.",
+  best:"Understanding difficult journals and papers.",
+  how:["Sign up at scispace.com.","Upload the PDF of the paper that's hard to understand.","Ask the Copilot: “Explain this in simple words” or “What is the methodology?”","Use the highlight feature to ask about a specific part of the paper.","Save the explanations in your notes."] },
+{ name:"Semantic Scholar", logo:"data:image/png;base64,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", cat:"research", url:"https://www.semanticscholar.org",
+  desc:"A 100% free academic search engine — millions of papers, no paywall on search, no account needed.",
+  account:"No — no account needed", accountNeeded:false, free:"100% free", daily:false,
+  limit:"Searching is completely free. But some full-text PDFs live on publisher sites and may be paywalled.",
+  best:"Finding papers and citations with no limits.",
+  how:["Open semanticscholar.org.","Search your topic or a paper's title.","Use the filters: year, field of study, and “has PDF”.","Click a paper to see its abstract and citation count.","Copy the citation format you need for your bibliography."] },
+
+/* ---------------- AUTOMATION ---------------- */
+{ name:"Make", logo:"data:image/png;base64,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", cat:"automation", url:"https://www.make.com",
+  desc:"A visual automation tool — connect apps (Gmail, Sheets, Facebook, and more) so repetitive work happens automatically.",
+  account:"Yes — free account", accountNeeded:true, free:"1,000 ops per month", daily:false,
+  limit:"1,000 operations per month on the free plan, and only 2 active scenarios are prioritized. Enough for personal and school use.",
+  best:"Automating emails, forms, and spreadsheets.",
+  how:["Sign up for a free account at make.com.","Click “Create a new scenario”.","Pick a trigger app, e.g. Google Forms — “new response”.","Add an action, e.g. Gmail — “send an email” or Sheets — “add a row”.","Test it, then switch the scenario ON."] },
+{ name:"Zapier", logo:"data:image/png;base64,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", cat:"automation", url:"https://zapier.com",
+  desc:"The best-known automation tool — thousands of apps can be connected, very easy for beginners.",
+  account:"Yes — free account", accountNeeded:true, free:"100 tasks per month", daily:false,
+  limit:"100 tasks per month and only 5 Zaps on the free plan. Multi-step Zaps and filters are paid only.",
+  best:"Beginners who want the easiest automation.",
+  how:["Sign up at zapier.com.","Click “Create Zap”.","Pick a trigger (e.g. a new email in Gmail).","Pick an action (e.g. save the attachment to Drive).","Publish the Zap and keep an eye on your 100 free tasks."] },
+{ name:"n8n", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC5UlEQVRoge2Xy0tUcRTHP+c3kxEFTVkmrUIyJKhFLyL7B3psejjQrk0KURktCumBFVQURFaLzE0tm7RNBe1cWZC0KYSih61SNB+Lgkrv77SY69wxxvu7Q5BCv89mzj2e7znfM9e58xvweDwej8fj8XhmC3EV6I3O9QiNYJ5I895nSRtra3eazMhZAFbaC5LNBom1tx7uQGUnYu/K0eybuNq0s5toE8hhsBuBxAuQGVmLcA6AL6YLeJ1Ya+UcsBU1AhyJKzXubhIuKfMSGwAQO69knEw8Ve/UJVhgbpNkgfn5F60oq7MlqpdUmXdA8zMV50z3AkpVGC0vy4ORqkJsqYqpnHmmuHWxC2hrrgKRzeFltV7PrU7uQrZHoa1PqtK2ztrIuGzR9vbYuxd/B5bIKdBlheuUXNZcLuU0cfvRGuBQlJFGbeusdepau9MoV4oyy/hReTJOI3r7USXB5KoowyJUalBpQNhRQvIK1Xtg3iGTo4W0pQLMCgz1ofnFfwjHUTpQnpOSQTSYiHymlyJah+hBlA0lVnsKdCH6CeVbIZ1KfxZt6xwAquO2nMMMGEBn28XfkCZl1k37F9LUQgw1qO4DdpfQ9AL3Qd+Cjkc6k0a0GtgG0ghkpstkDOUuYl+gMojYyaK/ZUDqUA4ibCox8zHQhUo/EnwvZAP6Y89CerPrDKoXoznykOrggOtcE35gX0ZLyBhBsEVOZD/E6nK5FAPmAbAvSuppOd5waSZN/FNoNLgK8rWovCXJoUya979H6YgytsNlHiDs3VKUGmbB6LU4TewC0pr9hWpveDkox/Z8dJmIxNpTiNX0xFROl+WXHwqFL6WpaSKu3v1NLFPNGE5qAgCrQ4XYMBRTOfNMFefMJGehn2HXX2WZMET1xc/8REh+puCc+T+cRjV83Gl576KaiZJxMvFUvVPn/kVm9A4qFsuTsjystH0MyPl8rH1laTHnEbsLNe3l6Twej8fj8Xg8nn/Jb4on757yh3bXAAAAAElFTkSuQmCC", cat:"automation", url:"https://n8n.io",
+  desc:"A powerful open-source automation tool — if you self-host it, it's free and unlimited.",
+  account:"No if self-hosted", accountNeeded:false, free:"Free if self-hosted", daily:false,
+  limit:"The self-hosted version is free and unlimited, but needs your own computer or server and a bit of technical knowledge. The cloud version is a 14-day trial only.",
+  best:"Technical users who want unlimited automation.",
+  how:["Choose: install n8n on your own computer (self-host) for free, unlimited use.","Open the n8n editor and create a new workflow.","Add a trigger node, e.g. Schedule or Webhook.","Connect action nodes (HTTP request, Gmail, Sheets, and more).","Activate the workflow."] },
+{ name:"Bardeen", logo:"data:image/png;base64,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", cat:"automation", url:"https://www.bardeen.ai",
+  desc:"Browser automation — scrape websites and sync data into Sheets in one click.",
+  account:"Yes — free account", accountNeeded:true, free:"Free credits per month", daily:false,
+  limit:"The free plan has monthly credits; each automation run uses credits. Some premium scrapers are paid only.",
+  best:"Collecting data from websites into a spreadsheet.",
+  how:["Install the Bardeen Chrome extension and sign up.","Pick a ready-made playbook close to what you need.","Connect your Google Sheets.","Run the playbook on the website you want to scrape.","Check the results in your spreadsheet."] },
+{ name:"Gumloop", logo:"data:image/png;base64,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", cat:"automation", url:"https://www.gumloop.com",
+  desc:"An AI automation builder — build flows with AI steps like summarizing, extracting, and drafting.",
+  account:"Yes — free account", accountNeeded:true, free:"Free starter credits", daily:false,
+  limit:"Free accounts get starter credits only; each AI step in a flow uses credits. When they run out, you need to upgrade.",
+  best:"AI-heavy automation, like processing documents.",
+  how:["Sign up at gumloop.com.","Pick a template or start from a blank flow.","Drag in nodes: input, AI step, and output.","Connect your accounts when asked.","Run the flow and check the result."] },
+{ name:"Relay.app", logo:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAe1BMVEVEYf////9BX/87Wv83V/8+Xf/6+//x8/8xU/80Vf8uUf/l6f/9/f/v8f/4+f/p7P9/kf+vuv/O1f9ke/96jf9LaP/I0P/EzP/g5f8qTv+hrv+Jmv+/yP/a4P9pf/9KZf+VpP+1wP/U2v+ms/91iP9Vbv9cc/+On/+cqf9d2fMcAAAE4klEQVR4nO1aaZOqOhCFdMKm7KACggui/v9f+MBREkic6+USrFeV82WqRqWbXk4viaYpKCgoKCgoKCgoKHwI1OKL4rFF0hRZ+EviQQu2vmm6m+IAX5EfrPQn/IIsL9/KDb3HOnQWlx/qA5wW9gIk66ECRrGwBmd9hF26pHgIxvJ1vVgyG50Tr8A2W1CBbMcr4C5qAZdXwFiSlB3zywqIXbCkAntegWhJMsQFr0DuABnZACECIIegUt4H5iaPNdtxHKtD+9exIY2DorJlqAACE7Rx6K2ifVjneV6Hp+155xrGWl+XlQwNLEEUvIMpQwOkbT7XoJQSn074Z8kvxDIaFnz6XIFAhg8Oqz8LfuEiQQFy6el4/ZvsDp4mgSQh75+/KfzfFdjLCEIS9QY4ZviyXXlv5RuVhBhETe8BM0YIoAnq/U5QJFtEMqoUpk3ZDjoBiNg21pr4EhQdLtRDcvpVpikLrf6/XfHBD2SUp1YyQhABjTtRjpGYhkRu8Z//M0jVz0Wu6P0YljJSKTTIJKGoGW0oS+1tCfI11CehfhR4wLr3H3sXGQZA1z4ETFGSZ9QAZymdItOPlKKPK0oCcgamjElCgYuB5qBrS7FARpMw4UOAxJQRaym9CDQ0yYB/QyYH3asUA+BjX4IjwUh6oPbZSmnKicUkIR8C9o3aR0YngnCc9z72KoEH6MxQSiAhQkJmNC4P3BfgQrdXt/kVgOug+znxWU5oDvqzi2/7kJKVb/DtLoqpgcL5SQiPBqKQU4AZF1wRSwNJD4LU/RAsxz7QtmPDbyCgjcCWNwCQIPJ3p+vUAjVeT/LdBju4cyMhyeLoEaH+VIIm3DBSDokIaTRGdiOOIm3v3AfvtPRAB67tdYdcTxLqgSFHIas50V8Li/gHCqScAubQz0yQrhr2l9Dkg8FhGkcjjVvPrQYWQA0lITZBsJaPh6dpOwO7HD1G3wwcbdFW0aMjOdgF9zv9PKlOM3XmiUHDw8bIthcACS++HegmjStcEAx35FBQD/SNCk7EU+N5gvxWxNAEIyoGGoJl7wD8bnQWVPJPNKjZZ9SjZ9BThPtLM3J9I3/qatUOjddKwruP3Nj0L+v3rdh7BfT7tFplxVu/9aq32jcjGiZV7+2Iqma/2LMck8jUhhHgmtxuSQNjMmPOUZhmHQePyDTziguGyeW6m8LHe+FOFI3QG/NoqCJ3lWvZkfOBMbkqimFTEQH7boAPyEaUpdfnlzP2807u7xTQOhLXUO8Bo3p1be68u4s3LvgBXGjw2a/BxkxnVUAchE8wrdrWyZ6NwW7eppFZm5Tc2UVDC2mA0fWRm+uZ1+iI7kXcca+ImZVFm/5tZnjeefYVMrM3qYfGZXTTN51Ygq5XbfbdCVA/m8MUZ0651ref95ZxygcJLceRwwhwmF7ZbyQe7zFzqb5HLxsgfGQuO9ylbM2esFm6jVKnU4FYWs3INwUcPifYwcGt44N2iO+DYWJaG/Ix4Gaw0nR/NyqBkVTxLRB3tWKAtZTjKxYExGcGT/mBjMX1EJD8okG9xE0XCN5qkE9fDPwNrIvgfkULI1/qgB9i0ShkCnaqskCy+3iR4IZk0Ut3uKnZGwb+qVrygkcHhLWqjnzTNN1zmGhLi38A7O6+Y4rsr914/Lnx+c0rnwoKCgoKCgoKCgr/Y/wHFD88lqCh5jkAAAAASUVORK5CYII=", cat:"automation", url:"https://www.relay.app",
+  desc:"An automation tool with a human in the loop — it pauses for your approval before continuing.",
+  account:"Yes — free account", accountNeeded:true, free:"Free starter plan", daily:false,
+  limit:"The free plan has limited AI steps per month and only a few workflows. Enough for personal use.",
+  best:"Automations that need your approval first (e.g. emails).",
+  how:["Sign up at relay.app.","Create a workflow from a template or from blank.","Set the trigger and the AI action.","Add a “Human in the loop” step if you want to approve first.","Switch the workflow ON and monitor its runs."] }
+];
+
+var grid = document.getElementById('grid');
+var chipsEl = document.getElementById('chips');
+var searchInput = document.getElementById('searchInput');
+var noAcctToggle = document.getElementById('noAcctToggle');
+var dailyToggle = document.getElementById('dailyToggle');
+var resultCount = document.getElementById('resultCount');
+var emptyState = document.getElementById('emptyState');
+var activeCat = 'all';
+
+function iconAccount(){ return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'; }
+function iconLimit(){ return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>'; }
+function heartSvg(size){ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>'; }
+
+function buildChips(){
+  var html = '<button type="button" class="chip" data-cat="all" aria-pressed="true"><span class="cic">'+catIcon('all',16)+'</span>All <span class="count">'+TOOLS.length+'</span></button>';
+  Object.keys(CATS).forEach(function(key){
+    var n = TOOLS.filter(function(t){return t.cat===key;}).length;
+    html += '<button type="button" class="chip" data-cat="'+key+'" aria-pressed="false" style="--cc:'+CATS[key].color+'"><span class="cic">'+catIcon(key,16)+'</span>'+CATS[key].label+' <span class="count">'+n+'</span></button>';
+  });
+  chipsEl.innerHTML = html;
+  chipsEl.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      favOnly = false;
+      activeCat = chip.getAttribute('data-cat');
+      chipsEl.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===chip ? 'true':'false'); });
+      render();
+    });
+  });
+}
+
+function matches(t){
+  if(favOnly && !favs[t.name]) return false;
+  if(activeCat !== 'all' && t.cat !== activeCat) return false;
+  if(noAcctToggle.checked && t.accountNeeded) return false;
+  if(dailyToggle.checked && !t.daily) return false;
+  var q = searchInput.value.trim().toLowerCase();
+  if(q){
+    var hay = (t.name+' '+t.desc+' '+t.best+' '+CATS[t.cat].label).toLowerCase();
+    if(hay.indexOf(q) === -1) return false;
+  }
+  return true;
+}
+
+function render(){
+  var list = TOOLS.filter(matches);
+  resultCount.textContent = favOnly ? 'Showing ' + list.length + ' favorite' + (list.length === 1 ? '' : 's') : 'Showing ' + list.length + ' of ' + TOOLS.length + ' tools';
+  emptyState.style.display = list.length ? 'none' : 'block';
+  var eh = emptyState.querySelector('h3'), ep = emptyState.querySelector('p');
+  if(favOnly){ eh.textContent = 'No favorites yet'; ep.textContent = 'Tap the heart on any tool card to save it here for quick access.'; }
+  else { eh.textContent = 'No tool found'; ep.textContent = 'Try a different search word, or clear the filters to see all 36 tools again.'; }
+  grid.innerHTML = list.map(function(t){
+    var c = CATS[t.cat];
+    var isFav = !!favs[t.name];
+    return '<button type="button" class="card" data-idx="'+TOOLS.indexOf(t)+'" style="--cc:'+c.color+'">'
+      + '<span class="card-head"><span class="tool-tile" aria-hidden="true">'+initials(t.name)+'<img src="'+t.logo+'" alt="" loading="lazy" onerror="this.remove()" /></span><span class="head-right"><span class="fav-btn'+(isFav?' on':'')+'" data-fidx="'+TOOLS.indexOf(t)+'" role="button" aria-label="Save '+t.name+' to favorites" aria-pressed="'+isFav+'">'+heartSvg(18)+'</span><span class="free-tag">FREE</span></span></span>'
+      + '<span class="cat-tag">'+catIcon(t.cat,13)+c.label+'</span>'
+      + '<h3>'+t.name+'</h3>'
+      + '<p class="desc">'+t.desc+'</p>'
+      + '<span class="meta">'
+      +   '<span class="meta-row">'+iconAccount()+'<span><b>Account:</b> <span>'+t.account+'</span></span></span>'
+      +   '<span class="meta-row">'+iconLimit()+'<span><b>Free:</b> <span>'+t.free+'</span></span></span>'
+      + '</span>'
+      + '<span class="open-hint">View details <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
+      + '</button>';
+  }).join('');
+  grid.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('click', function(){ openSheet(TOOLS[+card.getAttribute('data-idx')]); });
+  });
+  grid.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){ e.stopPropagation(); toggleFav(TOOLS[+btn.getAttribute('data-fidx')].name); });
+  });
+}
+
+/* ---------- SHEET ---------- */
+var overlay = document.getElementById('overlay');
+var lastFocus = null;
+var currentTool = null;
+function openSheet(t){
+  currentTool = t;
+  lastFocus = document.activeElement;
+  var c = CATS[t.cat];
+  var catEl = document.getElementById('sCat');
+  catEl.innerHTML = catIcon(t.cat,13) + c.label;
+  catEl.style.setProperty('--cc', c.color);
+  catEl.style.color = c.color;
+  var tile = document.getElementById('sTile');
+  tile.innerHTML = initials(t.name) + '<img src="'+t.logo+'" alt="" onerror="this.remove()" />';
+  tile.style.setProperty('--cc', c.color);
+  document.getElementById('sheetTitle').textContent = t.name;
+  document.getElementById('sDesc').textContent = t.desc;
+  document.getElementById('sAccount').textContent = t.account;
+  document.getElementById('sFree').textContent = t.free;
+  document.getElementById('sLimit').textContent = t.limit;
+  document.getElementById('sBest').textContent = t.best;
+  document.getElementById('sSteps').innerHTML = t.how.map(function(s){ return '<li><span>'+s+'</span></li>'; }).join('');
+  var v = document.getElementById('sVisit');
+  v.setAttribute('href', t.url);
+  v.childNodes[0].textContent = 'Visit ' + t.name + ' ';
+  updateSheetFav();
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('closeBtn').focus();
+}
+function closeSheet(){
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById('sFav').addEventListener('click', function(){ if(currentTool) toggleFav(currentTool.name); });
+document.getElementById('closeBtn').addEventListener('click', closeSheet);
+overlay.addEventListener('click', function(e){ if(e.target === overlay) closeSheet(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('open')) closeSheet(); });
+
+searchInput.addEventListener('input', function(){ favOnly = false; render(); });
+noAcctToggle.addEventListener('change', render);
+dailyToggle.addEventListener('change', render);
+document.getElementById('resetBtn').addEventListener('click', function(){
+  searchInput.value=''; noAcctToggle.checked=false; dailyToggle.checked=false; activeCat='all'; favOnly=false;
+  chipsEl.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-cat')==='all' ? 'true':'false'); });
+  render();
+});
+
+/* ---------- HERO ACTIONS ---------- */
+function scrollToLibrary(){
+  document.getElementById('library').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function applyCat(cat){
+  favOnly = false;
+  activeCat = cat;
+  searchInput.value = '';
+  chipsEl.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-cat')===cat ? 'true':'false'); });
+  render();
+  scrollToLibrary();
+}
+function applySearch(q){
+  favOnly = false;
+  activeCat = 'all';
+  searchInput.value = q;
+  chipsEl.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-cat')==='all' ? 'true':'false'); });
+  render();
+  scrollToLibrary();
+}
+document.querySelectorAll('[data-cat-link]').forEach(function(el){
+  el.addEventListener('click', function(){ if(!requireAuth()) return; applyCat(el.getAttribute('data-cat-link')); });
+});
+document.querySelectorAll('[data-search-link]').forEach(function(el){
+  el.addEventListener('click', function(){ if(!requireAuth()) return; applySearch(el.getAttribute('data-search-link')); });
+});
+document.getElementById('searchBtn').addEventListener('click', function(){ if(!requireAuth()) return; scrollToLibrary(); });
+searchInput.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); if(!requireAuth()) return; scrollToLibrary(); }
+});
+
+/* ---------- ACCOUNTS (saved in this browser) ---------- */
+var USERS_KEY = 'jl_users_v1';
+var SESSION_KEY = 'jl_session_v1';
+var currentUser = null;
+var favs = {};
+var favOnly = false;
+
+function loadUsers(){
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; } catch(e){ return []; }
+}
+function saveUsers(users){
+  try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch(e){}
+}
+function findUser(email){
+  email = (email || '').trim().toLowerCase();
+  var users = loadUsers();
+  for(var i = 0; i < users.length; i++){ if(users[i].email === email) return users[i]; }
+  return null;
+}
+function makeSalt(){
+  return Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+function syncHash(str){
+  var h = 5381, h2 = 52711, i, ch, round;
+  for(round = 0; round < 1200; round++){
+    for(i = 0; i < str.length; i++){
+      ch = str.charCodeAt(i);
+      h = ((h * 33) ^ ch) >>> 0;
+      h2 = ((h2 * 31) ^ ch) >>> 0;
+    }
+    h = (h ^ (h2 << 5)) >>> 0;
+    h2 = (h2 ^ (h << 3)) >>> 0;
+  }
+  return 'x' + h.toString(16) + '.' + h2.toString(16);
+}
+function hashPassword(pass, salt){
+  var data = salt + '::' + pass;
+  if(window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(data)).then(function(buf){
+      return 'sha256:' + Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+    }).catch(function(){ return syncHash(data); });
+  }
+  return Promise.resolve(syncHash(data));
+}
+function syncFavs(){
+  favs = {};
+  if(currentUser){ (currentUser.favorites || []).forEach(function(n){ favs[n] = true; }); }
+}
+function applyAuthUI(){
+  var app = document.getElementById('appContent');
+  if(currentUser){
+    app.classList.remove('locked');
+    document.getElementById('signinBtn').style.display = 'none';
+    document.getElementById('userArea').classList.add('show');
+    document.getElementById('userName').textContent = currentUser.name;
+  } else {
+    app.classList.add('locked');
+    document.getElementById('signinBtn').style.display = '';
+    document.getElementById('userArea').classList.remove('show');
+    document.getElementById('userName').textContent = '';
+  }
+}
+function startSession(user, keep){
+  currentUser = user;
+  try {
+    localStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
+    if(keep === false) sessionStorage.setItem(SESSION_KEY, user.email);
+    else localStorage.setItem(SESSION_KEY, user.email);
+  } catch(e){}
+  syncFavs();
+  favOnly = false;
+  closeAuth();
+  applyAuthUI();
+  render();
+  scrollToLibrary();
+}
+function restoreSession(){
+  var email = null;
+  try { email = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY); } catch(e){}
+  if(email){
+    var u = findUser(email);
+    if(u){ currentUser = u; syncFavs(); }
+  }
+  applyAuthUI();
+}
+
+/* ---------- AUTH SHEET ---------- */
+var signinOverlay = document.getElementById('signinOverlay');
+var signinForm = document.getElementById('signinForm');
+var signupForm = document.getElementById('signupForm');
+function showAuthForm(mode){
+  var isSignup = mode === 'signup';
+  document.getElementById('authCard').classList.toggle('show-signup', isSignup);
+  document.getElementById('authTitle').textContent = isSignup ? 'Create your account' : 'Sign in';
+  document.getElementById('siErr').classList.remove('show');
+  document.getElementById('suErr').classList.remove('show');
+  resetForgot();
+}
+function openAuth(mode){
+  showAuthForm(mode || 'signin');
+  signinOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  var first = (mode === 'signup') ? document.getElementById('suName') : document.getElementById('siEmail');
+  if(first) first.focus();
+}
+function closeAuth(){
+  signinOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function requireAuth(){
+  if(currentUser) return true;
+  openAuth('signup');
+  return false;
+}
+function authError(id, msg){
+  var el = document.getElementById(id);
+  el.textContent = msg;
+  el.classList.add('show');
+}
+function validEmail(email){ return /.+@.+\..+/.test(email); }
+
+document.getElementById('signinBtn').addEventListener('click', function(){ openAuth('signin'); });
+document.getElementById('signinClose').addEventListener('click', closeAuth);
+document.getElementById('toSignup').addEventListener('click', function(){ showAuthForm('signup'); document.getElementById('suName').focus(); });
+document.getElementById('toSignin').addEventListener('click', function(){ showAuthForm('signin'); document.getElementById('siEmail').focus(); });
+signinOverlay.addEventListener('click', function(e){ if(e.target === signinOverlay) closeAuth(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && signinOverlay.classList.contains('open')) closeAuth(); });
+
+signupForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('suName').value.trim();
+  var email = document.getElementById('suEmail').value.trim().toLowerCase();
+  var pass = document.getElementById('suPass').value;
+  if(!name){ authError('suErr', 'Please enter your name.'); return; }
+  if(!validEmail(email)){ authError('suErr', 'Please enter a valid email address.'); return; }
+  if(pass.length < 6){ authError('suErr', 'Password must be at least 6 characters.'); return; }
+  if(findUser(email)){ authError('suErr', 'An account with this email already exists — sign in instead.'); return; }
+  var salt = makeSalt();
+  hashPassword(pass, salt).then(function(hash){
+    var users = loadUsers();
+    var user = { name: name, email: email, salt: salt, hash: hash, favorites: [] };
+    users.push(user);
+    saveUsers(users);
+    startSession(user);
+  });
+});
+signinForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = document.getElementById('siEmail').value.trim().toLowerCase();
+  var pass = document.getElementById('siPass').value;
+  var user = findUser(email);
+  if(!user){ authError('siErr', 'No account found with this email — create an account first.'); return; }
+  hashPassword(pass, user.salt).then(function(hash){
+    if(hash !== user.hash){ authError('siErr', 'Email or password doesn\'t match. Please try again.'); return; }
+    startSession(user, document.getElementById('siKeep').checked);
+  });
+});
+/* ---------- FORGOT PASSWORD (accounts live only in this browser) ---------- */
+var forgotArmed = false;
+function resetForgot(){
+  forgotArmed = false;
+  var box = document.getElementById('forgotBox');
+  if(box) box.hidden = true;
+  var b = document.getElementById('forgotReset');
+  if(b){ b.textContent = 'Delete this account'; b.classList.remove('armed'); }
+}
+document.getElementById('forgotBtn').addEventListener('click', function(){
+  var box = document.getElementById('forgotBox');
+  box.hidden = !box.hidden;
+});
+document.getElementById('forgotReset').addEventListener('click', function(){
+  var email = document.getElementById('siEmail').value.trim().toLowerCase();
+  var user = findUser(email);
+  if(!user){ authError('siErr', 'No account found with the email above — check it and try again.'); return; }
+  if(!forgotArmed){
+    forgotArmed = true;
+    this.textContent = 'Tap again to delete this account';
+    this.classList.add('armed');
+    return;
+  }
+  saveUsers(loadUsers().filter(function(u){ return u.email !== user.email; }));
+  if(currentUser && currentUser.email === user.email){
+    currentUser = null;
+    try { localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); } catch(e){}
+    applyAuthUI();
+  }
+  document.getElementById('suEmail').value = user.email;
+  showAuthForm('signup');
+  authError('suErr', 'That account was deleted. Set a new password to sign up again.');
+  document.getElementById('suName').focus();
+});
+document.getElementById('signoutBtn').addEventListener('click', function(){
+  currentUser = null;
+  favs = {};
+  favOnly = false;
+  try { localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); } catch(e){}
+  applyAuthUI();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---------- FAVORITES ---------- */
+function toggleFav(name){
+  if(!currentUser){ openAuth('signup'); return; }
+  var users = loadUsers();
+  for(var i = 0; i < users.length; i++){
+    if(users[i].email === currentUser.email){
+      var f = users[i].favorites || [];
+      var ix = f.indexOf(name);
+      if(ix === -1) f.push(name); else f.splice(ix, 1);
+      users[i].favorites = f;
+      currentUser = users[i];
+      break;
+    }
+  }
+  saveUsers(users);
+  syncFavs();
+  render();
+  updateSheetFav();
+}
+function updateSheetFav(){
+  var b = document.getElementById('sFav');
+  if(!b || !currentTool) return;
+  var on = !!favs[currentTool.name];
+  b.innerHTML = heartSvg(18) + (on ? 'Saved to favorites — tap to remove' : 'Save to favorites');
+  b.classList.toggle('on', on);
+}
+function showFavorites(){
+  favOnly = true;
+  activeCat = 'all';
+  searchInput.value = '';
+  chipsEl.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
+  render();
+  scrollToLibrary();
+}
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click', function(e){
+    if(!currentUser){ e.preventDefault(); openAuth('signup'); return; }
+    if(a.id === 'favLink'){ e.preventDefault(); showFavorites(); }
+  });
+});
+
+/* ---------- FLOATING LOGOS BACKGROUND ---------- */
+function buildLogoBg(){
+  var bg = document.getElementById('logoBg');
+  if(!bg) return;
+  var seed = 1234567;
+  function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  var html = '';
+  TOOLS.forEach(function(t){
+    var size = Math.round(52 + rnd() * 34);
+    var left = (2 + rnd() * 90).toFixed(1);
+    var top = (2 + rnd() * 90).toFixed(1);
+    var dur = (20 + rnd() * 22).toFixed(1);
+    var delay = (-rnd() * 30).toFixed(1);
+    var dx = Math.round((rnd() - 0.5) * 56);
+    var dy = Math.round((rnd() - 0.5) * 64);
+    var rot = (rnd() * 10 - 5).toFixed(1);
+    html += '<span class="flogo" style="left:'+left+'%;top:'+top+'%;width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.3)+'px;color:'+CATS[t.cat].color+';--dur:'+dur+'s;--delay:'+delay+'s;--dx:'+dx+'px;--dy:'+dy+'px;--rot:'+rot+'deg">'
+      + initials(t.name)
+      + '<img src="'+t.logo+'" alt="" loading="lazy" onerror="this.remove()" />'
+      + '</span>';
+  });
+  bg.innerHTML = html;
+}
+
+buildLogoBg();
+buildChips();
+restoreSession();
+render();
+</script>
+</body>
+</html>
