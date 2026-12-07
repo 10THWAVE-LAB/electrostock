@@ -61,6 +61,11 @@
   #signinBtn{background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);border:1px solid rgba(160,62,0,.55);color:#fff;text-shadow:0 1px 1px rgba(120,45,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -2px 3px rgba(160,62,0,.28),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 5px 12px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.14);transition:box-shadow .15s ease,transform .1s ease,filter .15s ease}
   #signinBtn:hover{filter:brightness(1.05);background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);border-color:rgba(160,62,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(160,62,0,.28),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 7px 16px rgba(0,0,0,.42),0 3px 6px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.14)}
   #signinBtn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 2px 5px rgba(120,45,0,.28),inset 0 -1px 0 rgba(255,255,255,.18),0 2px 5px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.1)}
+  .donate-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);border:1px solid rgba(160,62,0,.55);color:#fff;text-shadow:0 1px 1px rgba(120,45,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -2px 3px rgba(160,62,0,.28),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 5px 12px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.14);border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:box-shadow .15s ease,transform .1s ease,filter .15s ease}
+  .donate-btn svg{flex:none}
+  .donate-btn:hover{filter:brightness(1.05)}
+  .donate-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 2px 5px rgba(120,45,0,.28),inset 0 -1px 0 rgba(255,255,255,.18),0 2px 5px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.1)}
+  @media(max-width:560px){ .donate-btn{padding:8px 10px} .donate-btn span{display:none} }
   .online-pill{display:inline-flex;align-items:center;gap:8px;flex:none;background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.45);border-radius:999px;padding:6px 13px;color:#4ADE80;font-weight:700;font-size:.85rem;white-space:nowrap;line-height:1}
   .online-dot{position:relative;width:9px;height:9px;border-radius:50%;background:#22C55E;flex:none}
   .online-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(34,197,94,.65);animation:onlinePulse 1.8s ease-out infinite}
@@ -293,6 +298,30 @@
   @media (prefers-color-scheme: dark){ .visit{color:#0D110E} }
   .sheet .note{font-size:.85rem;color:var(--muted);margin-top:12px;text-align:center}
 
+  /* ---------- DONATE SHEET ---------- */
+  .donate-method{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;background:var(--surface)}
+  .donate-method-head{display:flex;align-items:center;gap:12px}
+  .donate-badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;color:#fff;flex:none}
+  .donate-badge-gcash{background:#007DFF}
+  .donate-badge-paypal{background:#003087;font-style:italic}
+  .donate-method-head h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;line-height:1.15}
+  .donate-method-head p{margin:0;color:var(--muted);font-size:.9rem}
+  .gcash-number-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;background:var(--surface-2);border-radius:12px;padding:12px 14px}
+  .gcash-number{font-weight:800;font-size:1.35rem;letter-spacing:.05em;flex:1;min-width:170px}
+  .copy-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--green);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}
+  .copy-btn:hover{background:var(--green-dark)}
+  @media (prefers-color-scheme: dark){ .copy-btn{color:#0D110E} }
+  .copy-feedback{display:none;margin:10px 0 0;color:var(--green-dark);font-weight:700;font-size:.9rem}
+  .copy-feedback.show{display:block}
+  .donate-label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+  .amt-row{display:flex;gap:8px;flex-wrap:wrap}
+  .amt-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;cursor:pointer}
+  .amt-btn:hover{border-color:var(--ink)}
+  .amt-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .donate-note{font-size:.9rem;color:var(--ink-2);margin:12px 0 0}
+  .paypal-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;background:#0070BA;color:#fff;text-decoration:none;font-weight:800;font-size:1.02rem;padding:14px 20px;border-radius:14px;min-height:3.25rem}
+  .paypal-btn:hover{background:#005EA6}
+
   @media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .before-grid{grid-template-columns:1fr} .tips{grid-template-columns:1fr} }
   @media(max-width:580px){
     .grid{grid-template-columns:1fr}
@@ -320,6 +349,7 @@
         <a href="#library" id="favLink">Favorites</a>
         <a href="#guide">Docs</a>
       </div>
+      <button type="button" class="donate-btn" id="donateBtn" aria-haspopup="dialog" aria-label="Donate"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Donate</span></button>
       <button type="button" class="signin-btn" id="signinBtn">Sign in</button>
       <div class="user-area" id="userArea">
         <span class="user-name" id="userName"></span>
@@ -520,6 +550,59 @@
     </div>
   </div>
   <p class="auth-note">Your account is saved in this browser — sign in again from the same browser.</p>
+</div>
+
+<!-- DONATE SHEET -->
+<div class="overlay" id="donateOverlay" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+  <div class="sheet donate-sheet">
+    <div class="sheet-top">
+      <div>
+        <h2 id="donateTitle">Donate</h2>
+        <p class="s-desc">JUST LEARN is free for everyone. If it helped you, a small donation helps keep all 36 tools free for students and creators. Salamat!</p>
+      </div>
+      <button class="close-btn" id="donateClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <section class="donate-method" aria-labelledby="gcashTitle">
+      <div class="donate-method-head">
+        <span class="donate-badge donate-badge-gcash" aria-hidden="true">G</span>
+        <div>
+          <h3 id="gcashTitle">GCash</h3>
+          <p>For donors in the Philippines</p>
+        </div>
+      </div>
+      <div class="gcash-number-row">
+        <span class="gcash-number" id="gcashNumber">09513696236</span>
+        <button type="button" class="copy-btn" id="copyGcashBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyGcashLabel">Copy</span></button>
+      </div>
+      <p class="copy-feedback" id="copyFeedback" role="status">Number copied — paste it in the GCash app.</p>
+      <p class="donate-label">Suggested amounts</p>
+      <div class="amt-row" role="group" aria-label="Suggested GCash amounts">
+        <button type="button" class="amt-btn" data-amt="20" aria-pressed="false">₱20</button>
+        <button type="button" class="amt-btn" data-amt="50" aria-pressed="false">₱50</button>
+        <button type="button" class="amt-btn" data-amt="100" aria-pressed="false">₱100</button>
+      </div>
+      <p class="donate-note">Open the GCash app, tap <b>Send Money</b>, enter the number above, and send any amount — <span id="amtHint">every bit helps</span>.</p>
+    </section>
+
+    <section class="donate-method" aria-labelledby="paypalTitle">
+      <div class="donate-method-head">
+        <span class="donate-badge donate-badge-paypal" aria-hidden="true">P</span>
+        <div>
+          <h3 id="paypalTitle">PayPal</h3>
+          <p>For donors anywhere in the world</p>
+        </div>
+      </div>
+      <p class="donate-note">Donate securely through PayPal — you'll finish on PayPal's own page, and you can give any amount there.</p>
+      <a class="paypal-btn" href="https://www.paypal.com/donate/?business=justinbardiago4@gmail.com" target="_blank" rel="noopener">Donate with PayPal
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </section>
+
+    <p class="note">Donations are voluntary and go toward keeping JUST LEARN free. Thank you for your support!</p>
+  </div>
 </div>
 
 <!-- DETAIL SHEET -->
@@ -1249,6 +1332,77 @@ buildLogoBg();
 buildChips();
 restoreSession();
 render();
+</script>
+<script>
+/* ---------- DONATE SHEET ---------- */
+(function(){
+  var overlay = document.getElementById('donateOverlay');
+  var lastFocus = null;
+  function openDonate(){
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('donateClose').focus();
+  }
+  function closeDonate(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  document.getElementById('donateBtn').addEventListener('click', openDonate);
+  document.getElementById('donateClose').addEventListener('click', closeDonate);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeDonate(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('open')) closeDonate(); });
+
+  /* Suggested GCash amounts */
+  var hint = document.getElementById('amtHint');
+  document.querySelectorAll('.amt-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var was = btn.getAttribute('aria-pressed') === 'true';
+      document.querySelectorAll('.amt-btn').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+      if(was){
+        hint.textContent = 'every bit helps';
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        hint.textContent = 'you picked ₱' + btn.getAttribute('data-amt') + ' — salamat!';
+      }
+    });
+  });
+
+  /* Copy the GCash number */
+  var copyBtn = document.getElementById('copyGcashBtn');
+  var copyLabel = document.getElementById('copyGcashLabel');
+  var feedback = document.getElementById('copyFeedback');
+  var copyTimer = null;
+  function copied(){
+    copyLabel.textContent = 'Copied!';
+    feedback.classList.add('show');
+    if(copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      copyLabel.textContent = 'Copy';
+      feedback.classList.remove('show');
+    }, 2500);
+  }
+  copyBtn.addEventListener('click', function(){
+    var num = document.getElementById('gcashNumber').textContent.trim();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(num).then(copied).catch(function(){ fallbackCopy(num); });
+    } else {
+      fallbackCopy(num);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); copied(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+})();
 </script>
 <script>
 /* ---------- LIVE PRESENCE — real "online now" count ----------
