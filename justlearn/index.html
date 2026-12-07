@@ -61,6 +61,11 @@
   #signinBtn{background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);border:1px solid rgba(160,62,0,.55);color:#fff;text-shadow:0 1px 1px rgba(120,45,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -2px 3px rgba(160,62,0,.28),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 5px 12px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.14);transition:box-shadow .15s ease,transform .1s ease,filter .15s ease}
   #signinBtn:hover{filter:brightness(1.05);background:linear-gradient(180deg,#FFB066 0%,#FF8F2E 42%,#FF7A1F 68%,#F96A0A 100%);border-color:rgba(160,62,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(160,62,0,.28),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(120,45,0,.14),0 7px 16px rgba(0,0,0,.42),0 3px 6px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.14)}
   #signinBtn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 2px 5px rgba(120,45,0,.28),inset 0 -1px 0 rgba(255,255,255,.18),0 2px 5px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.1)}
+  .online-pill{display:inline-flex;align-items:center;gap:8px;flex:none;background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.45);border-radius:999px;padding:6px 13px;color:#4ADE80;font-weight:700;font-size:.85rem;white-space:nowrap;line-height:1}
+  .online-dot{position:relative;width:9px;height:9px;border-radius:50%;background:#22C55E;flex:none}
+  .online-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(34,197,94,.65);animation:onlinePulse 1.8s ease-out infinite}
+  @keyframes onlinePulse{0%{transform:scale(.55);opacity:1}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .online-dot::after{animation:none;opacity:0} }
   .hero{padding:54px 0 0;text-align:center}
   .hero-title{font-family:"Alex Brush",cursive;font-weight:400;font-size:clamp(4.4rem,14vw,9rem);line-height:1.08;letter-spacing:0;margin:0;color:#fff;padding:.08em .1em 0}
   .hero-sub{font-size:clamp(1.02rem,2.4vw,1.28rem);color:rgba(255,255,255,.88);max-width:660px;margin:18px auto 0;font-weight:500}
@@ -180,6 +185,7 @@
   @media(max-width:900px){ .feat-grid{grid-template-columns:repeat(2,1fr)} }
   @media(max-width:680px){
     .topnav{gap:14px;padding:10px 14px}
+    .online-pill{padding:5px 10px;font-size:.8rem}
     .nav-links{gap:16px}
     .nav-links a:nth-child(n+3){display:none}
     .hero{padding-top:38px}
@@ -307,6 +313,7 @@
   <div class="wrap">
     <nav class="topnav" aria-label="Main">
       <span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="8.5" fill="#FF9A3D" opacity=".18"/><path fill="#FF9A3D" d="M12 2.5a7 7 0 0 0-3.9 12.8c.6.5.9 1.2.9 2h6c0-.8.3-1.5.9-2A7 7 0 0 0 12 2.5Z"/><path fill="#FF9A3D" d="M9.2 18.6h5.6a.9.9 0 0 1 0 1.8H9.2a.9.9 0 0 1 0-1.8ZM10 21.2h4a.8.8 0 0 1 0 1.6h-4a.8.8 0 0 1 0-1.6Z"/><path fill="#fff" d="M12 6.4l.95 2.55L15.5 9.9l-2.55.95L12 13.4l-.95-2.55L8.5 9.9l2.55-.95z"/></svg>JUST LEARN</span>
+      <span class="online-pill" role="status" title="People with JUST LEARN open right now"><span class="online-dot" aria-hidden="true"></span><span id="onlineCount">online</span></span>
       <div class="nav-links">
         <a href="#library">Explore</a>
         <a href="#browse">Categories</a>
@@ -1242,6 +1249,51 @@ buildLogoBg();
 buildChips();
 restoreSession();
 render();
+</script>
+<script>
+/* ---------- LIVE PRESENCE — real "online now" count ----------
+   Shares RRL Hub's Firebase Realtime Database (/presencePublic).
+   JUST LEARN entries use keys starting with "jl_" and carry the real
+   heartbeat in {seen}. The database rules reject any write without a
+   numeric lastSeen, so each entry also carries lastSeen: 0 — falsy, so
+   RRL Hub's counter (which skips entries with no lastSeen) ignores
+   JUST LEARN visitors and its count stays correct. */
+(function(){
+  var DB = 'https://rrl-hub-d970e-default-rtdb.firebaseio.com/presencePublic';
+  var STALE_MS = 180000; /* entries older than 180s are stale */
+  var id = null;
+  try { id = localStorage.getItem('jl_presence_id'); } catch(e){}
+  if (!id) {
+    id = 'jl_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem('jl_presence_id', id); } catch(e){}
+  }
+  var el = document.getElementById('onlineCount');
+  function beat(){
+    fetch(DB + '/' + id + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ seen: Date.now(), lastSeen: 0 })
+    }).catch(function(){});
+  }
+  function refresh(){
+    fetch(DB + '.json').then(function(r){ return r.json(); }).then(function(data){
+      var now = Date.now(), count = 0;
+      if (data) {
+        Object.keys(data).forEach(function(k){
+          var v = data[k];
+          if (k.indexOf('jl_') !== 0 || !v || typeof v.seen !== 'number') return;
+          if (now - v.seen < STALE_MS) count++;
+          else fetch(DB + '/' + k + '.json', { method: 'DELETE' }).catch(function(){});
+        });
+      }
+      if (el) el.textContent = count + ' online';
+    }).catch(function(){});
+  }
+  beat();
+  refresh();
+  setInterval(beat, 60000);
+  setInterval(refresh, 30000);
+})();
 </script>
 </body>
 </html>
