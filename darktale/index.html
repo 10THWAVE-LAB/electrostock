@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DARKTALE AI — Dark Stories & Images</title>
+<meta name="description" content="Free AI generator for dark stories and cinematic images: war, horror, dark fantasy, thriller and more.">
+<style>
+  :root{
+    --bg:#0a0a0f; --bg2:#12121a; --card:#171722; --card2:#1e1e2c;
+    --text:#eceaf2; --muted:#9a97ad; --accent:#e03131; --accent2:#ff6b35;
+    --border:#2a2a3d; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html{overflow-x:clip;}
+  body{
+    background:radial-gradient(120% 60% at 50% -10%, #2a0f14 0%, var(--bg) 55%) fixed, var(--bg);
+    color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100dvh; overflow-x:clip; line-height:1.55;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 16px 48px;}
+  header{text-align:center; padding:34px 0 8px;}
+  .logo{font-size:clamp(34px,9vw,54px); font-weight:900; letter-spacing:3px; line-height:1.05;}
+  .logo span{color:var(--accent); text-shadow:0 0 24px rgba(224,49,49,.55);}
+  .tagline{color:var(--muted); margin-top:8px; font-size:15px;}
+  .badge{display:inline-block; margin-top:12px; padding:3px 12px; border:1px solid var(--accent);
+    color:#ff8787; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1px;}
+  nav.tabs{display:flex; gap:8px; margin:24px 0 18px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none;}
+  nav.tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:1 0 auto; padding:12px 10px; border-radius:12px; border:1px solid var(--border);
+    background:var(--card); color:var(--muted); font-size:14px; font-weight:700; cursor:pointer; text-align:center;}
+  .tab.active{background:linear-gradient(135deg,var(--accent),#a61e1e); color:#fff; border-color:transparent;}
+  section.panel{display:none;}
+  section.panel.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:16px;}
+  label.lbl{display:block; font-size:13px; font-weight:700; letter-spacing:.6px; color:var(--muted);
+    text-transform:uppercase; margin:16px 0 8px;}
+  label.lbl:first-child{margin-top:0;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{padding:9px 14px; border-radius:999px; border:1px solid var(--border); background:var(--card2);
+    color:var(--text); font-size:14px; cursor:pointer; user-select:none;}
+  .chip.sel{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700;}
+  textarea,input[type=text]{width:100%; background:var(--bg2); border:1px solid var(--border); color:var(--text);
+    border-radius:12px; padding:13px 14px; font-size:16px; font-family:inherit; resize:vertical;}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--accent); outline-offset:0; border-color:transparent;}
+  .gen{width:100%; margin-top:20px; padding:16px; border:none; border-radius:12px; cursor:pointer;
+    background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff;
+    font-size:17px; font-weight:800; letter-spacing:.5px; box-shadow:0 6px 24px rgba(224,49,49,.35);}
+  .gen:disabled{opacity:.55; box-shadow:none; cursor:wait;}
+  .row{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+  .btn{flex:1 1 auto; padding:12px 14px; border-radius:12px; border:1px solid var(--border);
+    background:var(--card2); color:var(--text); font-size:14px; font-weight:700; cursor:pointer; text-align:center;}
+  .btn:active{transform:scale(.98);}
+  .status{display:none; text-align:center; padding:26px 10px; color:var(--muted); font-size:15px;}
+  .status.show{display:block;}
+  .spinner{width:42px; height:42px; margin:0 auto 14px; border-radius:50%;
+    border:4px solid var(--border); border-top-color:var(--accent); animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .err{display:none; background:#2b1116; border:1px solid #7a2230; color:#ffb3ba;
+    border-radius:12px; padding:14px; margin-top:14px; font-size:14px;}
+  .err.show{display:block;}
+  .out{display:none;}
+  .out.show{display:block;}
+  .story-title{font-size:24px; font-weight:800; line-height:1.25; margin-bottom:6px;}
+  .story-meta{color:var(--muted); font-size:13px; margin-bottom:14px;}
+  .story-body{white-space:pre-wrap; font-size:16.5px; color:#dedbe8;}
+  .imgbox{border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); background:#000;}
+  .imgbox img{display:block; width:100%; height:auto;}
+  .hist-item{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:14px 16px; margin-bottom:12px;}
+  .hist-item h4{font-size:16px; margin-bottom:4px; word-break:break-word;}
+  .hist-item p{color:var(--muted); font-size:13.5px; display:-webkit-box; -webkit-line-clamp:3;
+    -webkit-box-orient:vertical; overflow:hidden; white-space:pre-wrap;}
+  .hist-item img{width:100%; border-radius:10px; margin-top:10px; display:block;}
+  .hist-actions{display:flex; gap:8px; margin-top:10px;}
+  .hist-actions .btn{padding:9px 10px; font-size:13px;}
+  .empty{text-align:center; color:var(--muted); padding:36px 10px;}
+  footer{text-align:center; color:var(--muted); font-size:13px; padding:26px 6px 8px; line-height:1.7;}
+  /* Age gate */
+  #gate{position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+    background:rgba(5,5,9,.94); padding:20px;}
+  #gate.show{display:flex;}
+  .gate-card{max-width:420px; width:100%; background:var(--card); border:1px solid var(--border);
+    border-radius:18px; padding:30px 24px; text-align:center;}
+  .gate-card .logo{font-size:34px;}
+  .gate-card p{color:var(--muted); margin:14px 0 22px; font-size:15px;}
+  .gate-card .gen{margin-top:0;}
+  .gate-no{margin-top:14px; background:none; border:none; color:var(--muted); font-size:14px; cursor:pointer; text-decoration:underline;}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
+    background:#22222f; color:#fff; border:1px solid var(--border); padding:11px 20px; border-radius:999px;
+    font-size:14px; font-weight:600; transition:transform .3s ease; z-index:60; max-width:92vw; text-align:center;}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="Age confirmation">
+  <div class="gate-card">
+    <div class="logo">DARK<span>TALE</span> AI</div>
+    <p>This site generates dark, mature-themed stories and images (war, horror, thriller).
+       You must be <strong style="color:var(--text)">18 years or older</strong> to enter.</p>
+    <button class="gen" id="gateYes">I am 18+ — Enter</button>
+    <br><button class="gate-no" id="gateNo">I am under 18</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="logo">DARK<span>TALE</span> AI</div>
+    <p class="tagline">Dark stories &amp; cinematic images, generated by AI — free.</p>
+    <span class="badge">18+ MATURE THEMES</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="story">📖 Story</button>
+    <button class="tab" data-tab="image">🖼️ Image</button>
+    <button class="tab" data-tab="combo">🔥 Story + Image</button>
+    <button class="tab" data-tab="history">🕘 History</button>
+  </nav>
+
+  <!-- STORY -->
+  <section class="panel active" id="panel-story">
+    <div class="card">
+      <label class="lbl">Category</label>
+      <div class="chips" id="storyCats"></div>
+      <label class="lbl" for="storyIdea">Your idea (optional)</label>
+      <textarea id="storyIdea" rows="2" placeholder="e.g. a soldier who finds a letter from the enemy…"></textarea>
+      <label class="lbl">Length</label>
+      <div class="chips" id="storyLen">
+        <button class="chip sel" data-v="short">Short</button>
+        <button class="chip" data-v="medium">Medium</button>
+      </div>
+      <button class="gen" id="storyGen">Generate Story</button>
+      <div class="status" id="storyStatus"><div class="spinner"></div><span>Writing your story… this can take up to a minute.</span></div>
+      <div class="err" id="storyErr"></div>
+    </div>
+    <div class="card out" id="storyOut">
+      <div class="story-title" id="storyTitle"></div>
+      <div class="story-meta" id="storyMeta"></div>
+      <div class="story-body" id="storyBody"></div>
+      <div class="row">
+        <button class="btn" id="storyCopy">📋 Copy story</button>
+        <button class="btn" id="storyAgain">↻ Regenerate</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE -->
+  <section class="panel" id="panel-image">
+    <div class="card">
+      <label class="lbl" for="imgPrompt">Describe your image</label>
+      <textarea id="imgPrompt" rows="2" placeholder="e.g. a lone soldier walking through a burning ruined city at dusk"></textarea>
+      <label class="lbl">Style</label>
+      <div class="chips" id="imgStyles"></div>
+      <label class="lbl">Shape</label>
+      <div class="chips" id="imgAspect">
+        <button class="chip sel" data-v="square">Square</button>
+        <button class="chip" data-v="portrait">Portrait</button>
+        <button class="chip" data-v="landscape">Landscape</button>
+      </div>
+      <button class="gen" id="imgGen">Generate Image</button>
+      <div class="status" id="imgStatus"><div class="spinner"></div><span>Painting your image… this can take up to a minute.</span></div>
+      <div class="err" id="imgErr"></div>
+    </div>
+    <div class="out" id="imgOut">
+      <div class="imgbox"><img id="imgResult" alt="AI generated image"></div>
+      <div class="row">
+        <button class="btn" id="imgDownload">⬇ Download</button>
+        <button class="btn" id="imgAgain">↻ Regenerate</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMBO -->
+  <section class="panel" id="panel-combo">
+    <div class="card">
+      <label class="lbl">Category</label>
+      <div class="chips" id="comboCats"></div>
+      <label class="lbl" for="comboIdea">Your idea (optional)</label>
+      <textarea id="comboIdea" rows="2" placeholder="One idea — we make the story AND a matching cover image."></textarea>
+      <button class="gen" id="comboGen">Generate Story + Image</button>
+      <div class="status" id="comboStatus"><div class="spinner"></div><span>Creating story and cover image… this can take a minute or two.</span></div>
+      <div class="err" id="comboErr"></div>
+    </div>
+    <div class="out" id="comboOut">
+      <div class="imgbox" style="margin-bottom:16px"><img id="comboImg" alt="AI generated cover image"></div>
+      <div class="card">
+        <div class="story-title" id="comboTitle"></div>
+        <div class="story-meta" id="comboMeta"></div>
+        <div class="story-body" id="comboBody"></div>
+        <div class="row">
+          <button class="btn" id="comboCopy">📋 Copy story</button>
+          <button class="btn" id="comboDownload">⬇ Cover image</button>
+          <button class="btn" id="comboAgain">↻ Regenerate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="panel" id="panel-history">
+    <div id="histList"></div>
+    <div class="row" id="histClearRow" style="display:none">
+      <button class="btn" id="histClear">🗑 Clear all history</button>
+    </div>
+  </section>
+
+  <footer>
+    Free AI by <strong>Pollinations</strong>. The AI provider's own content filters apply —
+    explicit or graphic requests may be refused or softened by the provider.<br>
+    Generations can take a while, especially when the free service is busy. Please retry if one fails.<br>
+    DARKTALE AI — stories &amp; images are AI-generated fiction.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const CATS = ["War","Horror","Dark Fantasy","Thriller","Mature Romance","Crime"];
+const STYLES = {
+  "Cinematic War":"cinematic war film still, dramatic smoke and firelight, gritty realism, epic composition",
+  "Horror":"dark horror atmosphere, eerie fog, chiaroscuro lighting, unsettling mood, cinematic",
+  "Dark Fantasy":"dark fantasy art, gothic castle, moody moonlight, highly detailed digital painting",
+  "Anime Dark":"dark anime style, dramatic shading, moody colors, detailed illustration",
+  "Realistic":"photorealistic, cinematic lighting, ultra detailed, 35mm film look"
+};
+const ASPECTS = {square:[1024,1024], portrait:[768,1024], landscape:[1024,768]};
+const state = {storyCat:"War", storyLen:"short", imgStyle:"Cinematic War", imgAspect:"square", comboCat:"War",
+               lastStory:null, lastImage:null, lastCombo:null};
+
+/* ---------- age gate ---------- */
+if(!localStorage.getItem("darktale_age_ok")) $("gate").classList.add("show");
+$("gateYes").onclick = () => { localStorage.setItem("darktale_age_ok","1"); $("gate").classList.remove("show"); };
+$("gateNo").onclick = () => { document.querySelector(".gate-card p").innerHTML =
+  "Sorry — this site is for adults only. Please come back when you are 18+.";
+  $("gateYes").style.display = "none"; $("gateNo").style.display = "none"; };
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+  document.querySelectorAll(".panel").forEach(p =>
+    p.classList.toggle("active", p.id === "panel-" + t.dataset.tab));
+  if(t.dataset.tab === "history") renderHistory();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+/* ---------- chips ---------- */
+function buildChips(el, items, key){
+  el.innerHTML = "";
+  items.forEach(name => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state[key] === name ? " sel" : "");
+    b.textContent = name;
+    b.onclick = () => { state[key] = name;
+      el.querySelectorAll(".chip").forEach(c => c.classList.toggle("sel", c === b)); };
+    el.appendChild(b);
+  });
+}
+buildChips($("storyCats"), CATS, "storyCat");
+buildChips($("comboCats"), CATS, "comboCat");
+buildChips($("imgStyles"), Object.keys(STYLES), "imgStyle");
+function chipGroup(el, key){
+  el.querySelectorAll(".chip").forEach(c => c.onclick = () => { state[key] = c.dataset.v;
+    el.querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === c)); });
+}
+chipGroup($("storyLen"), "storyLen");
+chipGroup($("imgAspect"), "imgAspect");
+
+/* ---------- helpers ---------- */
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600); }
+function showErr(el, msg){ el.textContent = msg; el.classList.add("show"); }
+function hideErr(el){ el.classList.remove("show"); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function fetchWithTimeout(url, ms){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, {signal: ctl.signal}); }
+  finally { clearTimeout(timer); }
+}
+
+/* ---------- Pollinations calls ---------- */
+async function genStoryText(category, idea, length){
+  const words = length === "medium" ? "550-700" : "250-350";
+  const prompt =
+    "Write an original " + category.toLowerCase() + " short story for adult readers, about " + words + " words. " +
+    (idea ? "Story idea: " + idea + ". " : "Invent a gripping original premise. ") +
+    "Dark, cinematic, emotionally intense tone. Start with the story title on the first line only, " +
+    "then a blank line, then the story in paragraphs. No introduction, no explanation, just the title and story.";
+  const url = "https://text.pollinations.ai/" + encodeURIComponent(prompt) + "?model=openai-fast";
+  let lastErr;
+  for(let attempt = 1; attempt <= 3; attempt++){
+    try{
+      const res = await fetchWithTimeout(url, 90000);
+      const text = (await res.text()).trim();
+      if(!res.ok || !text || /free limit reached|api key|unauthorized/i.test(text))
+        throw new Error(text.slice(0, 200) || ("HTTP " + res.status));
+      const lines = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      let title = lines[0].replace(/^#+\s*/, "").replace(/^\*\*(.+)\*\*$/, "$1").replace(/^["“]|["”]$/g, "");
+      let body = lines.slice(1).join("\n\n");
+      if(!body){ body = text; title = "Untitled"; }
+      return {title, body};
+    }catch(e){ lastErr = e; if(attempt < 3) await sleep(4000 * attempt); }
+  }
+  throw lastErr;
+}
+
+async function genImageBlob(prompt, style, aspect){
+  const [w, h] = ASPECTS[aspect];
+  const full = prompt + ", " + STYLES[style];
+  let lastErr;
+  for(let attempt = 1; attempt <= 4; attempt++){
+    const seed = Math.floor(Math.random() * 1000000);
+    const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(full) +
+      "?width=" + w + "&height=" + h + "&seed=" + seed + "&model=flux&nologo=true";
+    try{
+      const res = await fetchWithTimeout(url, 120000);
+      if(!res.ok) throw new Error("Image service busy (HTTP " + res.status + ")");
+      const blob = await res.blob();
+      if(!blob.type.startsWith("image/") || blob.size < 3000)
+        throw new Error("Image service returned no image");
+      return {blob, url};
+    }catch(e){ lastErr = e; if(attempt < 4) await sleep(6000 * attempt); }
+  }
+  throw lastErr;
+}
+
+function downloadBlob(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); toast("Copied ✓"); }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove(); toast("Copied ✓");
+  }
+}
+
+/* ---------- history ---------- */
+function loadHistory(){ try{ return JSON.parse(localStorage.getItem("darktale_history_v1")) || []; }
+  catch(e){ return []; } }
+function saveHistory(item){
+  const list = loadHistory();
+  list.unshift(item);
+  try{ localStorage.setItem("darktale_history_v1", JSON.stringify(list.slice(0, 30))); }catch(e){}
+}
+function renderHistory(){
+  const list = loadHistory(), box = $("histList");
+  $("histClearRow").style.display = list.length ? "flex" : "none";
+  if(!list.length){ box.innerHTML = '<div class="empty">No generations yet.<br>Your stories and images will appear here.</div>'; return; }
+  box.innerHTML = "";
+  list.forEach((item, i) => {
+    const div = document.createElement("div"); div.className = "hist-item";
+    const h = document.createElement("h4"); h.textContent = item.title || "Untitled"; div.appendChild(h);
+    const p = document.createElement("p");
+    p.textContent = (item.kind === "image" ? "🖼️ " : item.kind === "combo" ? "🔥 " : "📖 ") +
+      (item.meta || "") + (item.body ? "\n" + item.body : "");
+    div.appendChild(p);
+    if(item.imgUrl){ const img = document.createElement("img"); img.src = item.imgUrl;
+      img.alt = "Generated image"; img.loading = "lazy"; div.appendChild(img); }
+    const row = document.createElement("div"); row.className = "hist-actions";
+    if(item.body){ const b = document.createElement("button"); b.className = "btn"; b.textContent = "📋 Copy";
+      b.onclick = () => copyText(item.title + "\n\n" + item.body); row.appendChild(b); }
+    const del = document.createElement("button"); del.className = "btn"; del.textContent = "🗑 Delete";
+    del.onclick = () => { const l = loadHistory(); l.splice(i, 1);
+      localStorage.setItem("darktale_history_v1", JSON.stringify(l)); renderHistory(); };
+    row.appendChild(del); div.appendChild(row); box.appendChild(div);
+  });
+}
+$("histClear").onclick = () => { localStorage.removeItem("darktale_history_v1"); renderHistory(); toast("History cleared"); };
+
+/* ---------- story ---------- */
+async function runStory(){
+  const btn = $("storyGen"); btn.disabled = true;
+  $("storyStatus").classList.add("show"); hideErr($("storyErr"));
+  try{
+    const idea = $("storyIdea").value.trim();
+    const {title, body} = await genStoryText(state.storyCat, idea, state.storyLen);
+    state.lastStory = {title, body};
+    $("storyTitle").textContent = title;
+    $("storyMeta").textContent = state.storyCat + " • " + state.storyLen + " • AI-generated";
+    $("storyBody").textContent = body;
+    $("storyOut").classList.add("show");
+    $("storyOut").scrollIntoView({behavior:"smooth", block:"start"});
+    saveHistory({kind:"story", title, body, meta:state.storyCat + " story", ts:Date.now()});
+  }catch(e){
+    showErr($("storyErr"), "Story generation failed — the free AI service may be busy or at its daily limit for your connection. Wait a bit and tap Generate again. (" + e.message + ")");
+  }finally{ btn.disabled = false; $("storyStatus").classList.remove("show"); }
+}
+$("storyGen").onclick = runStory;
+$("storyAgain").onclick = runStory;
+$("storyCopy").onclick = () => { if(state.lastStory)
+  copyText(state.lastStory.title + "\n\n" + state.lastStory.body); };
+
+/* ---------- image ---------- */
+async function runImage(){
+  const prompt = $("imgPrompt").value.trim();
+  if(!prompt){ toast("Describe your image first"); $("imgPrompt").focus(); return; }
+  const btn = $("imgGen"); btn.disabled = true;
+  $("imgStatus").classList.add("show"); hideErr($("imgErr"));
+  try{
+    const {blob, url} = await genImageBlob(prompt, state.imgStyle, state.imgAspect);
+    state.lastImage = {blob, url, prompt};
+    $("imgResult").src = URL.createObjectURL(blob);
+    $("imgOut").classList.add("show");
+    $("imgOut").scrollIntoView({behavior:"smooth", block:"start"});
+    saveHistory({kind:"image", title:prompt, imgUrl:url, meta:state.imgStyle + " image", ts:Date.now()});
+  }catch(e){
+    showErr($("imgErr"), "Image generation failed — the free AI service is busy right now. Wait a few seconds and tap Generate again. (" + e.message + ")");
+  }finally{ btn.disabled = false; $("imgStatus").classList.remove("show"); }
+}
+$("imgGen").onclick = runImage;
+$("imgAgain").onclick = runImage;
+$("imgDownload").onclick = () => { if(state.lastImage)
+  downloadBlob(state.lastImage.blob, "darktale-image.jpg"); };
+
+/* ---------- combo ---------- */
+async function runCombo(){
+  const btn = $("comboGen"); btn.disabled = true;
+  $("comboStatus").classList.add("show"); hideErr($("comboErr"));
+  const idea = $("comboIdea").value.trim();
+  try{
+    const storyP = genStoryText(state.comboCat, idea, "short");
+    const imgPrompt = (idea || ("a dramatic " + state.comboCat.toLowerCase() + " scene")) +
+      ", epic book cover composition, no text, no words, no letters";
+    const style = state.comboCat === "War" ? "Cinematic War"
+      : state.comboCat === "Horror" ? "Horror"
+      : state.comboCat === "Dark Fantasy" ? "Dark Fantasy" : "Realistic";
+    const imgP = genImageBlob(imgPrompt, style, "portrait");
+    const [story, image] = await Promise.allSettled([storyP, imgP]);
+    if(story.status === "rejected" && image.status === "rejected")
+      throw new Error(story.reason.message);
+    if(image.status === "fulfilled"){
+      state.lastCombo = {blob:image.value.blob, url:image.value.url};
+      $("comboImg").src = URL.createObjectURL(image.value.blob);
+      $("comboImg").style.display = "block";
+    } else { $("comboImg").style.display = "none"; }
+    if(story.status === "fulfilled"){
+      state.lastCombo = Object.assign(state.lastCombo || {}, story.value);
+      $("comboTitle").textContent = story.value.title;
+      $("comboMeta").textContent = state.comboCat + " • story + cover • AI-generated";
+      $("comboBody").textContent = story.value.body;
+      saveHistory({kind:"combo", title:story.value.title, body:story.value.body,
+        imgUrl:image.status === "fulfilled" ? image.value.url : null,
+        meta:state.comboCat + " story + cover", ts:Date.now()});
+    } else {
+      $("comboTitle").textContent = "Cover image ready";
+      $("comboMeta").textContent = state.comboCat + " • AI-generated";
+      $("comboBody").textContent = "The story part failed this time (free service busy). Tap Regenerate to try the full combo again.";
+    }
+    $("comboOut").classList.add("show");
+    $("comboOut").scrollIntoView({behavior:"smooth", block:"start"});
+    if(story.status === "rejected" || image.status === "rejected")
+      showErr($("comboErr"), "One part failed because the free AI service is busy — the other part is shown above. Regenerate to retry both.");
+  }catch(e){
+    showErr($("comboErr"), "Generation failed — the free AI service may be busy or at its daily limit for your connection. Wait a bit and try again. (" + e.message + ")");
+  }finally{ btn.disabled = false; $("comboStatus").classList.remove("show"); }
+}
+$("comboGen").onclick = runCombo;
+$("comboAgain").onclick = runCombo;
+$("comboCopy").onclick = () => { if(state.lastCombo && state.lastCombo.body)
+  copyText(state.lastCombo.title + "\n\n" + state.lastCombo.body); };
+$("comboDownload").onclick = () => { if(state.lastCombo && state.lastCombo.blob)
+  downloadBlob(state.lastCombo.blob, "darktale-cover.jpg"); };
+</script>
+</body>
+</html>
