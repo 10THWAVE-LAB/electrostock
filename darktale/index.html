@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>DARKTALE AI — Dark Stories & Images</title>
 <meta name="description" content="Free AI generator for dark stories and cinematic images: war, horror, dark fantasy, thriller and more.">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <style>
   :root{
     --bg:#0a0a0f; --bg2:#12121a; --card:#171722; --card2:#1e1e2c;
@@ -91,6 +93,79 @@
     background:#22222f; color:#fff; border:1px solid var(--border); padding:11px 20px; border-radius:999px;
     font-size:14px; font-weight:600; transition:transform .3s ease; z-index:60; max-width:92vw; text-align:center;}
   .toast.show{transform:translateX(-50%) translateY(0);}
+
+  /* ===== cinematic background ===== */
+  body{background:
+    radial-gradient(110% 55% at 50% -12%, rgba(224,49,49,.28) 0%, rgba(90,16,24,.16) 38%, transparent 65%),
+    radial-gradient(80% 45% at 88% 108%, rgba(255,107,53,.14) 0%, transparent 60%),
+    radial-gradient(70% 40% at 6% 92%, rgba(88,28,135,.16) 0%, transparent 60%),
+    linear-gradient(180deg,#0d0a10 0%, #0a0a0f 42%, #07070b 100%) fixed, var(--bg);}
+  #bgCanvas{position:fixed; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none;}
+  .orb{position:fixed; border-radius:50%; filter:blur(70px); z-index:-3; pointer-events:none; opacity:.55;}
+  .orb1{width:56vw; height:56vw; max-width:460px; max-height:460px; top:-18vw; left:-14vw;
+    background:radial-gradient(circle, rgba(224,49,49,.5), transparent 68%); animation:drift1 26s ease-in-out infinite alternate;}
+  .orb2{width:48vw; height:48vw; max-width:400px; max-height:400px; bottom:-16vw; right:-12vw;
+    background:radial-gradient(circle, rgba(255,107,53,.38), transparent 68%); animation:drift2 32s ease-in-out infinite alternate;}
+  .orb3{width:38vw; height:38vw; max-width:320px; max-height:320px; top:44%; left:-18vw;
+    background:radial-gradient(circle, rgba(124,58,237,.30), transparent 68%); animation:drift1 38s ease-in-out infinite alternate-reverse;}
+  @keyframes drift1{from{transform:translate(0,0) scale(1)} to{transform:translate(7vw,5vh) scale(1.14)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1.1)} to{transform:translate(-6vw,-6vh) scale(.94)}}
+  body::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(0,0,0,.62) 100%);}
+  .card{background:rgba(23,23,34,.93); box-shadow:0 10px 34px rgba(0,0,0,.45);}
+  .hist-item{background:rgba(23,23,34,.93);}
+  .chip{background:linear-gradient(145deg, rgba(255,255,255,.045), rgba(0,0,0,.18)), var(--card2);}
+  .chip.sel{background:linear-gradient(135deg, var(--chipc,#e03131), #6d1212); border-color:rgba(255,255,255,.25);}
+  @media (prefers-reduced-motion: reduce){
+    .orb{animation:none !important;}
+    section.panel.active{animation:none;}
+  }
+  /* ===== landing / auth ===== */
+  .hero{padding-top:46px;}
+  .features{display:grid; grid-template-columns:1fr; gap:12px; margin:26px 0 20px;}
+  @media (min-width:560px){ .features{grid-template-columns:repeat(3,1fr);} }
+  .feature{background:rgba(23,23,34,.9); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 16px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.4);}
+  .feature .ico{font-size:30px; line-height:1;}
+  .feature h3{font-size:16px; margin:10px 0 5px;}
+  .feature p{color:var(--muted); font-size:13.5px;}
+  .auth-card{max-width:440px; margin:0 auto 16px;}
+  .auth-card h2{text-align:center; font-size:21px; margin-bottom:4px;}
+  .auth-sub{text-align:center; color:var(--muted); font-size:14px; margin-bottom:18px;}
+  .gmail-btn{width:100%; display:flex; align-items:center; justify-content:center; gap:11px;
+    padding:14px; border-radius:12px; border:1px solid #3a3a4f; background:#f5f5f7; color:#1c1c22;
+    font-size:16px; font-weight:700; cursor:pointer;}
+  .gmail-btn:disabled{opacity:.6; cursor:wait;}
+  .divider{display:flex; align-items:center; gap:12px; color:var(--muted); font-size:13px; margin:18px 0 4px;}
+  .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--border);}
+  .auth-tabs{display:flex; gap:8px; margin:14px 0 6px;}
+  .auth-tab{flex:1; padding:11px; border-radius:11px; border:1px solid var(--border);
+    background:var(--card2); color:var(--muted); font-weight:700; font-size:14.5px; cursor:pointer;}
+  .auth-tab.active{background:linear-gradient(135deg,var(--accent),#a61e1e); color:#fff; border-color:transparent;}
+  input[type=email],input[type=password]{width:100%; background:var(--bg2); border:1px solid var(--border);
+    color:var(--text); border-radius:12px; padding:13px 14px; font-size:16px; font-family:inherit;}
+  input[type=email]:focus,input[type=password]:focus{outline:2px solid var(--accent); border-color:transparent;}
+  .keep-row{display:flex; align-items:center; gap:9px; margin-top:15px; color:var(--muted);
+    font-size:14.5px; cursor:pointer; user-select:none;}
+  .keep-row input{width:19px; height:19px; accent-color:var(--accent);}
+  .auth-note{color:var(--muted); font-size:12.5px; text-align:center; margin-top:15px; line-height:1.6;}
+  .forgot-link{display:block; margin:13px auto 0; background:none; border:none; color:var(--muted);
+    font-size:14px; cursor:pointer; text-decoration:underline;}
+  #forgotPanel{display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:6px;}
+  #forgotPanel.show{display:block;}
+  #forgotPanel p{color:var(--muted); font-size:13.5px; margin:8px 0 4px;}
+  /* ===== user bar ===== */
+  .userbar{display:flex; align-items:center; gap:11px; max-width:440px; margin:16px auto 0;
+    background:rgba(23,23,34,.92); border:1px solid var(--border); border-radius:999px; padding:7px 8px 7px 8px;}
+  .avatar{width:38px; height:38px; border-radius:50%; flex:0 0 auto; object-fit:cover;
+    background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:800;
+    display:flex; align-items:center; justify-content:center; font-size:16px; overflow:hidden;}
+  .avatar img{width:100%; height:100%; object-fit:cover; display:block;}
+  .user-meta{flex:1; min-width:0; text-align:left;}
+  .user-name{font-weight:700; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .user-email{color:var(--muted); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .signout-btn{flex:0 0 auto; padding:9px 15px; border-radius:999px; border:1px solid var(--border);
+    background:var(--card2); color:var(--text); font-size:13.5px; font-weight:700; cursor:pointer;}
 </style>
 </head>
 <body>
@@ -105,11 +180,75 @@
   </div>
 </div>
 
-<div class="wrap">
+
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<div class="wrap" id="landingView" style="display:none">
+  <header class="hero">
+    <div class="logo">DARK<span>TALE</span> AI</div>
+    <p class="tagline">Dark stories &amp; cinematic images, generated by AI — free.</p>
+    <span class="badge">18+ MATURE THEMES</span>
+  </header>
+
+  <div class="features">
+    <div class="feature"><div class="ico">📖</div><h3>Dark Stories</h3>
+      <p>War, horror, dark fantasy, thriller, crime &amp; mature romance — written in seconds.</p></div>
+    <div class="feature"><div class="ico">🖼️</div><h3>Cinematic Images</h3>
+      <p>Burning cities, haunted places, gothic worlds — in five dark art styles.</p></div>
+    <div class="feature"><div class="ico">🔥</div><h3>Story + Cover</h3>
+      <p>One idea becomes a full story with a matching cover image.</p></div>
+  </div>
+
+  <div class="card auth-card">
+    <h2 id="authTitle">Welcome back</h2>
+    <p class="auth-sub">Sign in to unlock the generators and your history.</p>
+    <button class="gmail-btn" id="gmailBtn">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      Continue with Gmail
+    </button>
+    <div class="divider">or with email</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabSignIn">Sign in</button>
+      <button class="auth-tab" id="tabSignUp">Create account</button>
+    </div>
+    <div id="nameRow" style="display:none">
+      <label class="lbl" for="authName">Name</label>
+      <input type="text" id="authName" autocomplete="name" placeholder="Your name">
+    </div>
+    <label class="lbl" for="authEmail">Email</label>
+    <input type="email" id="authEmail" autocomplete="email" placeholder="you@gmail.com">
+    <label class="lbl" for="authPass">Password</label>
+    <input type="password" id="authPass" autocomplete="current-password" placeholder="At least 6 characters">
+    <label class="keep-row"><input type="checkbox" id="keepSigned" checked> Keep me signed in</label>
+    <button class="gen" id="authSubmit">Sign in</button>
+    <div class="err" id="authErr"></div>
+    <button class="forgot-link" id="forgotLink">Forgot password?</button>
+    <div id="forgotPanel">
+      <p>Email accounts here are stored only in this browser, so there is no password reset email.
+         Delete the account below, then create it again with a new password. Your history stays saved on this device.</p>
+      <label class="lbl" for="forgotEmail">Account email</label>
+      <input type="email" id="forgotEmail" placeholder="you@gmail.com">
+      <div class="row"><button class="btn" id="forgotDelete">Delete account</button></div>
+    </div>
+    <p class="auth-note">Gmail sign-in is handled securely by Google.<br>
+      Email accounts live only in this browser on this device — they do not sync to other devices.</p>
+  </div>
+
+  <footer>Free AI by <strong>Pollinations</strong>. The AI provider's own content filters apply.</footer>
+</div>
+
+<div class="wrap" id="appView" style="display:none">
   <header>
     <div class="logo">DARK<span>TALE</span> AI</div>
     <p class="tagline">Dark stories &amp; cinematic images, generated by AI — free.</p>
     <span class="badge">18+ MATURE THEMES</span>
+  <div class="userbar" id="userBar" style="display:none">
+      <div class="avatar" id="userAvatar">?</div>
+      <div class="user-meta"><div class="user-name" id="userName"></div>
+      <div class="user-email" id="userEmail"></div></div>
+      <button class="signout-btn" id="signOutBtn">Sign out</button>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -228,12 +367,14 @@ const STYLES = {
   "Realistic":"photorealistic, cinematic lighting, ultra detailed, 35mm film look"
 };
 const ASPECTS = {square:[1024,1024], portrait:[768,1024], landscape:[1024,768]};
-const state = {storyCat:"War", storyLen:"short", imgStyle:"Cinematic War", imgAspect:"square", comboCat:"War",
+const state = {currentUser:null, storyCat:"War", storyLen:"short", imgStyle:"Cinematic War", imgAspect:"square", comboCat:"War",
                lastStory:null, lastImage:null, lastCombo:null};
 
 /* ---------- age gate ---------- */
-if(!localStorage.getItem("darktale_age_ok")) $("gate").classList.add("show");
-$("gateYes").onclick = () => { localStorage.setItem("darktale_age_ok","1"); $("gate").classList.remove("show"); };
+function ageOk(){ return !!localStorage.getItem("darktale_age_ok"); }
+if(!ageOk()) $("gate").classList.add("show");
+$("gateYes").onclick = () => { localStorage.setItem("darktale_age_ok","1");
+  $("gate").classList.remove("show"); applyView(); };
 $("gateNo").onclick = () => { document.querySelector(".gate-card p").innerHTML =
   "Sorry — this site is for adults only. Please come back when you are 18+.";
   $("gateYes").style.display = "none"; $("gateNo").style.display = "none"; };
@@ -248,11 +389,14 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
 });
 
 /* ---------- chips ---------- */
+const CHIP_COLORS = {"War":"#c2410c","Horror":"#6d28d9","Dark Fantasy":"#7c2d12","Thriller":"#0f766e",
+  "Mature Romance":"#be185d","Crime":"#334155","Cinematic War":"#c2410c","Anime Dark":"#7c3aed","Realistic":"#475569"};
 function buildChips(el, items, key){
   el.innerHTML = "";
   items.forEach(name => {
     const b = document.createElement("button");
     b.className = "chip" + (state[key] === name ? " sel" : "");
+    if(CHIP_COLORS[name]) b.style.setProperty("--chipc", CHIP_COLORS[name]);
     b.textContent = name;
     b.onclick = () => { state[key] = name;
       el.querySelectorAll(".chip").forEach(c => c.classList.toggle("sel", c === b)); };
@@ -345,12 +489,14 @@ async function copyText(text){
 }
 
 /* ---------- history ---------- */
-function loadHistory(){ try{ return JSON.parse(localStorage.getItem("darktale_history_v1")) || []; }
+function histKey(){ return "darktale_history_v1:" +
+  (state.currentUser ? state.currentUser.email.toLowerCase() : "guest"); }
+function loadHistory(){ try{ return JSON.parse(localStorage.getItem(histKey())) || []; }
   catch(e){ return []; } }
 function saveHistory(item){
   const list = loadHistory();
   list.unshift(item);
-  try{ localStorage.setItem("darktale_history_v1", JSON.stringify(list.slice(0, 30))); }catch(e){}
+  try{ localStorage.setItem(histKey(), JSON.stringify(list.slice(0, 30))); }catch(e){}
 }
 function renderHistory(){
   const list = loadHistory(), box = $("histList");
@@ -371,11 +517,11 @@ function renderHistory(){
       b.onclick = () => copyText(item.title + "\n\n" + item.body); row.appendChild(b); }
     const del = document.createElement("button"); del.className = "btn"; del.textContent = "🗑 Delete";
     del.onclick = () => { const l = loadHistory(); l.splice(i, 1);
-      localStorage.setItem("darktale_history_v1", JSON.stringify(l)); renderHistory(); };
+      localStorage.setItem(histKey(), JSON.stringify(l)); renderHistory(); };
     row.appendChild(del); div.appendChild(row); box.appendChild(div);
   });
 }
-$("histClear").onclick = () => { localStorage.removeItem("darktale_history_v1"); renderHistory(); toast("History cleared"); };
+$("histClear").onclick = () => { localStorage.removeItem(histKey()); renderHistory(); toast("History cleared"); };
 
 /* ---------- story ---------- */
 async function runStory(){
@@ -470,6 +616,244 @@ $("comboCopy").onclick = () => { if(state.lastCombo && state.lastCombo.body)
   copyText(state.lastCombo.title + "\n\n" + state.lastCombo.body); };
 $("comboDownload").onclick = () => { if(state.lastCombo && state.lastCombo.blob)
   downloadBlob(state.lastCombo.blob, "darktale-cover.jpg"); };
+
+/* ---------- ember background ---------- */
+(function(){
+  const cv = $("bgCanvas"); if(!cv) return;
+  const ctx = cv.getContext("2d");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, parts = [], raf = null;
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(52, Math.max(24, Math.floor(W / 9)));
+    parts = Array.from({length:n}, () => spawn(true));
+  }
+  function spawn(anywhere){
+    return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 6,
+      r: .7 + Math.random() * 2.1, vy: .18 + Math.random() * .55,
+      vx: (Math.random() - .5) * .22, a: .16 + Math.random() * .55,
+      hue: 14 + Math.random() * 26, ph: Math.random() * 6.28 };
+  }
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    for(const p of parts){
+      const flicker = .72 + .28 * Math.sin(t / 480 + p.ph);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.2);
+      g.addColorStop(0, "hsla(" + p.hue + ",96%,62%," + (p.a * flicker) + ")");
+      g.addColorStop(1, "hsla(" + p.hue + ",96%,50%,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4.2, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "hsla(" + p.hue + ",100%,76%," + Math.min(1, p.a * flicker + .18) + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .62, 0, 6.29); ctx.fill();
+      p.y -= p.vy; p.x += p.vx + Math.sin(t / 1600 + p.ph) * .14;
+      if(p.y < -10 || p.x < -12 || p.x > W + 12) Object.assign(p, spawn(false));
+    }
+  }
+  function loop(t){ draw(t); raf = requestAnimationFrame(loop); }
+  resize();
+  window.addEventListener("resize", resize);
+  if(reduced){ draw(0); }
+  else{
+    raf = requestAnimationFrame(loop);
+    document.addEventListener("visibilitychange", () => {
+      if(document.hidden){ if(raf) cancelAnimationFrame(raf); raf = null; }
+      else if(!raf) raf = requestAnimationFrame(loop);
+    });
+  }
+})();
+
+/* ---------- accounts: local + Gmail (Firebase) ---------- */
+const LS_USERS = "darktale_users_v1", LS_SESSION = "darktale_session_v1";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBAxodY84fYIpz9dKNVwHxhd6kL9lDGCf8",
+  authDomain: "rrl-hub-d970e.firebaseapp.com",
+  databaseURL: "https://rrl-hub-d970e-default-rtdb.firebaseio.com",
+  projectId: "rrl-hub-d970e",
+  storageBucket: "rrl-hub-d970e.firebasestorage.app",
+  messagingSenderId: "1005376660420",
+  appId: "1:1005376660420:web:5fe7c50b43714d915cba91"
+};
+let authMode = "signin", forgotArmed = false;
+
+function loadUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS)) || {}; }catch(e){ return {}; } }
+function saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); }
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function newSalt(){
+  const a = new Uint8Array(12); crypto.getRandomValues(a);
+  return Array.from(a).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function setSession(user, keep){
+  localStorage.removeItem(LS_SESSION); sessionStorage.removeItem(LS_SESSION);
+  (keep ? localStorage : sessionStorage).setItem(LS_SESSION, JSON.stringify(user));
+}
+function getSession(){
+  try{ return JSON.parse(localStorage.getItem(LS_SESSION)) ||
+              JSON.parse(sessionStorage.getItem(LS_SESSION)); }catch(e){ return null; }
+}
+function clearSession(){ localStorage.removeItem(LS_SESSION); sessionStorage.removeItem(LS_SESSION); }
+
+function applyView(){
+  const showApp = ageOk() && !!state.currentUser;
+  $("appView").style.display = showApp ? "block" : "none";
+  $("landingView").style.display = (ageOk() && !state.currentUser) ? "block" : "none";
+  if(showApp) renderUserBar();
+}
+function renderUserBar(){
+  const u = state.currentUser; if(!u) return;
+  $("userBar").style.display = "flex";
+  $("userName").textContent = u.name || u.email;
+  $("userEmail").textContent = u.email + (u.provider === "google" ? " • Gmail" : "");
+  const av = $("userAvatar");
+  if(u.photo){ av.innerHTML = ""; const img = document.createElement("img");
+    img.src = u.photo; img.alt = ""; av.appendChild(img); }
+  else av.textContent = (u.name || u.email || "?").trim().charAt(0).toUpperCase();
+}
+function adoptLegacyHistory(email){
+  const legacy = localStorage.getItem("darktale_history_v1");
+  const key = "darktale_history_v1:" + email.toLowerCase();
+  if(legacy && !localStorage.getItem(key)){
+    localStorage.setItem(key, legacy); localStorage.removeItem("darktale_history_v1");
+  }
+}
+function signedIn(user, keep, silent){
+  state.currentUser = user;
+  setSession(user, keep);
+  adoptLegacyHistory(user.email);
+  applyView();
+  if(!silent) toast("Welcome, " + (user.name || user.email) + " 🔥");
+  window.scrollTo({top:0});
+}
+
+function setAuthMode(mode){
+  authMode = mode;
+  $("tabSignIn").classList.toggle("active", mode === "signin");
+  $("tabSignUp").classList.toggle("active", mode === "signup");
+  $("nameRow").style.display = mode === "signup" ? "block" : "none";
+  $("authSubmit").textContent = mode === "signup" ? "Create account" : "Sign in";
+  $("authTitle").textContent = mode === "signup" ? "Create your account" : "Welcome back";
+  $("authPass").autocomplete = mode === "signup" ? "new-password" : "current-password";
+  hideErr($("authErr"));
+}
+$("tabSignIn").onclick = () => setAuthMode("signin");
+$("tabSignUp").onclick = () => setAuthMode("signup");
+
+$("authSubmit").onclick = async () => {
+  const email = $("authEmail").value.trim().toLowerCase();
+  const pass = $("authPass").value;
+  const name = $("authName").value.trim();
+  const keep = $("keepSigned").checked;
+  hideErr($("authErr"));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return showErr($("authErr"), "Enter a valid email address.");
+  if(pass.length < 6)
+    return showErr($("authErr"), "Password must be at least 6 characters.");
+  const users = loadUsers();
+  const btn = $("authSubmit"); btn.disabled = true;
+  try{
+    if(authMode === "signup"){
+      if(!name) return showErr($("authErr"), "Enter your name.");
+      if(users[email]) return showErr($("authErr"),
+        "An account with this email already exists on this device — sign in instead.");
+      const salt = newSalt();
+      users[email] = {name, salt, hash: await sha256Hex(salt + ":" + pass), created: Date.now()};
+      saveUsers(users);
+      signedIn({name, email, provider:"local"}, keep);
+    } else {
+      const rec = users[email];
+      if(!rec) return showErr($("authErr"),
+        "No account with this email on this device. Create an account, or continue with Gmail.");
+      if(await sha256Hex(rec.salt + ":" + pass) !== rec.hash)
+        return showErr($("authErr"), "Wrong password for this email.");
+      signedIn({name: rec.name, email, provider:"local"}, keep);
+    }
+  } finally { btn.disabled = false; }
+};
+$("authPass").addEventListener("keydown", e => { if(e.key === "Enter") $("authSubmit").click(); });
+
+$("forgotLink").onclick = () => {
+  $("forgotPanel").classList.toggle("show");
+  $("forgotEmail").value = $("authEmail").value.trim();
+  forgotArmed = false; $("forgotDelete").textContent = "Delete account";
+};
+$("forgotDelete").onclick = () => {
+  const email = $("forgotEmail").value.trim().toLowerCase();
+  const users = loadUsers();
+  if(!users[email]) return showErr($("authErr"), "No local account with that email on this device.");
+  if(!forgotArmed){ forgotArmed = true;
+    $("forgotDelete").textContent = "Tap again to confirm delete";
+    return; }
+  delete users[email]; saveUsers(users);
+  forgotArmed = false; $("forgotDelete").textContent = "Delete account";
+  $("forgotPanel").classList.remove("show");
+  setAuthMode("signup"); $("authEmail").value = email;
+  toast("Account deleted — create it again with a new password");
+};
+
+/* Gmail via Firebase Auth (same project as RRL Hub; this domain is authorized) */
+let fbReady = false;
+try{
+  if(typeof firebase !== "undefined" && firebase.initializeApp){
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    fbReady = true;
+    firebase.auth().onAuthStateChanged(u => {
+      if(u && u.email){
+        signedIn({name: u.displayName || u.email, email: u.email,
+                  photo: u.photoURL || null, provider:"google"},
+                 $("keepSigned").checked, true);
+      }
+    });
+  }
+}catch(e){ fbReady = false; }
+
+$("gmailBtn").onclick = async () => {
+  hideErr($("authErr"));
+  if(!fbReady) return showErr($("authErr"),
+    "Gmail sign-in could not load. Check your connection, or use an email account below.");
+  const btn = $("gmailBtn"); btn.disabled = true;
+  try{
+    await firebase.auth().setPersistence($("keepSigned").checked
+      ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION);
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    const cred = await firebase.auth().signInWithPopup(provider);
+    const u = cred.user;
+    signedIn({name: u.displayName || u.email, email: u.email,
+              photo: u.photoURL || null, provider:"google"}, $("keepSigned").checked);
+  }catch(e){
+    if(e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")
+      toast("Gmail sign-in cancelled");
+    else if(e.code === "auth/popup-blocked")
+      showErr($("authErr"), "Your browser blocked the Google sign-in popup. Allow popups for this site and try again.");
+    else
+      showErr($("authErr"), "Gmail sign-in failed (" + (e.code || e.message) + "). You can use an email account below instead.");
+  } finally { btn.disabled = false; }
+};
+
+$("signOutBtn").onclick = async () => {
+  state.currentUser = null;
+  clearSession();
+  try{ if(fbReady) await firebase.auth().signOut(); }catch(e){}
+  applyView();
+  toast("Signed out");
+  window.scrollTo({top:0});
+};
+
+/* restore local session, then show the right view */
+(function(){
+  const sess = getSession();
+  if(sess && sess.email && sess.provider !== "google"){
+    state.currentUser = sess;
+    adoptLegacyHistory(sess.email);
+  }
+  applyView();
+})();
+
 </script>
 </body>
 </html>
