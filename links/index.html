@@ -54,9 +54,9 @@
     padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
   .auth-card h2{font-size:21px;font-weight:800}
   .auth-card .sub{color:var(--muted);font-size:13.5px;margin:6px 0 18px;line-height:1.5}
-  .tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:18px}
-  .tabs button{flex:1;min-height:42px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:14.5px}
-  .tabs button.active{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff}
+  .auth-tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:18px}
+  .auth-tabs button{flex:1;min-height:42px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:14.5px}
+  .auth-tabs button.active{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff}
   label.f{display:block;font-size:13px;font-weight:700;margin:0 0 6px 2px}
   input[type=text],input[type=email],input[type=password],textarea,select{
     width:100%;min-height:48px;padding:11px 14px;border-radius:12px;font:inherit;font-size:15px;
@@ -104,25 +104,59 @@
     background:linear-gradient(135deg,var(--accent1),var(--accent2))}
   .signout{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);
     background:var(--card);color:var(--text);font-size:13.5px;font-weight:700}
-  main.view{max-width:640px;margin:0 auto;padding:22px 16px calc(104px + env(safe-area-inset-bottom,0px))}
+  main.view{max-width:640px;margin:0 auto;padding:22px 16px calc(132px + env(safe-area-inset-bottom,0px))}
   .view h2.page{font-size:24px;font-weight:800;letter-spacing:-.01em}
   .view .page-sub{color:var(--muted);font-size:14px;margin:5px 0 20px;line-height:1.5}
-  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;
-    background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);
-    border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
-  .bottomnav button{flex:1;min-height:48px;border:none;background:transparent;color:var(--muted);
-    display:flex;align-items:center;justify-content:center;border-radius:14px;position:relative;
-    transition:transform .15s,color .15s}
-  .bottomnav button svg{width:27px;height:27px;stroke-width:1.8}
-  .bottomnav button:active{transform:scale(.9)}
-  .bottomnav button.active{color:var(--text)}
-  .bottomnav button.active svg{stroke-width:2.5;fill:currentColor;fill-opacity:.16}
-  .nav-avatar{width:27px;height:27px;border-radius:50%;object-fit:cover;display:inline-flex;
-    align-items:center;justify-content:center;font-size:13px;border:2px solid transparent}
-  .bottomnav button.active .nav-avatar{border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--text)}
+  .jb-nav{
+    --nav-accent:#ff5a1f;
+    --nav-accent-deep:#c2410c;
+    --nav-bar:color-mix(in srgb,var(--surface) 84%,transparent);
+    --nav-stroke:var(--border);
+    --nav-text:var(--text);
+    --nav-muted:var(--muted);
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    width:min(430px,calc(100% - 24px));
+    height:68px;z-index:999;
+    filter:drop-shadow(0 14px 28px rgba(0,0,0,.45));
+    -webkit-tap-highlight-color:transparent;
+  }
+  .jb-nav svg.bar{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .jb-nav svg.bar path{fill:var(--nav-bar);stroke:var(--nav-stroke);stroke-width:1}
+  .jb-nav .tabs{position:absolute;inset:0;display:flex}
+  .jb-nav .tab{
+    flex:1;background:none;border:0;cursor:pointer;color:var(--nav-muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    gap:3px;padding:0 0 9px;font:600 10.5px/1 -apple-system,"Segoe UI",Roboto,sans-serif;
+    transition:color .3s;
+  }
+  .jb-nav .tab .ic{width:24px;height:24px;display:grid;place-items:center;
+    transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .jb-nav .tab .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  .jb-nav .tab .ic img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+  .jb-nav .tab.active{color:var(--nav-text)}
+  .jb-nav .tab.active .ic{opacity:0;transform:translateY(8px) scale(.6)}
+  .jb-nav .tab:active .ic{transform:scale(.88)}
+  .jb-nav .bubble{
+    position:absolute;top:-24px;left:0;width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(120% 120% at 30% 22%,#ffb347 0%,var(--nav-accent) 38%,var(--nav-accent-deep) 100%);
+    border:1.5px solid rgba(255,255,255,.55);
+    box-shadow:0 10px 24px rgba(255,90,31,.45),inset 0 1px 2px rgba(255,255,255,.7);
+    display:grid;place-items:center;color:#fff;pointer-events:none;will-change:transform;
+  }
+  .jb-nav .bubble .bic{width:26px;height:26px;display:grid;place-items:center}
+  .jb-nav .bubble .bic svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .jb-nav .bubble .bic img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+  .jb-nav .bubble.pop .bic{animation:jbPop .45s cubic-bezier(.34,1.8,.64,1)}
+  @keyframes jbPop{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.jb-nav .bubble.pop .bic{animation:none}}
+  @media (min-width:1024px){.jb-nav{display:none}}
+  .jb-nav .tab .ic .nav-avatar{width:24px;height:24px}
+  .jb-nav .bubble .bic .nav-avatar{width:46px;height:46px;border:none}
   .sidebar{display:none}
   @media (min-width:1024px){
-    .bottomnav{display:none}
     .shell.on{display:grid;grid-template-columns:264px 1fr;min-height:100dvh}
     .appbar{display:none}
     .sidebar{display:flex;flex-direction:column;gap:6px;padding:26px 18px;position:sticky;top:0;height:100dvh;
@@ -260,7 +294,7 @@
   .ed-btn.del{color:#ff7a6b}.ed-btn:disabled{opacity:.3}
   .add-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column}
   .add-form h3{font-size:15px;font-weight:700;margin-bottom:10px}
-  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);
+  .toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);
     opacity:0;pointer-events:none;z-index:60;background:#222;border:1px solid var(--border);color:#f4f6fb;
     padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.45);
     transition:opacity .22s,transform .22s;max-width:92vw;text-align:center}
@@ -290,7 +324,7 @@
   <div class="auth-card">
     <h2 id="authTitle">Welcome back</h2>
     <p class="sub">Accounts are saved on this device/browser only — there is no server yet.</p>
-    <div class="tabs" role="tablist">
+    <div class="auth-tabs" role="tablist">
       <button id="tabSignin" class="active" type="button">Sign In</button>
       <button id="tabSignup" type="button">Create Account</button>
     </div>
@@ -410,7 +444,11 @@
     </main>
   </div>
 
-  <nav class="bottomnav" id="bottomNav"></nav>
+  <nav class="jb-nav" id="bottomNav" aria-label="Main">
+    <svg class="bar" aria-hidden="true"><path id="jbBarPath" d=""/></svg>
+    <div class="bubble" id="jbBubble" aria-hidden="true"><span class="bic" id="jbBubbleIcon"></span></div>
+    <div class="tabs" id="bottomTabs" role="tablist"></div>
+  </nav>
 </div>
 
 <!-- ============ CUSTOMIZE EDITOR ============ -->
@@ -624,11 +662,12 @@ function buildNav(){
   const bottom = NAV.map(n => {
     const inner = (n.id === "profile" && currentEmail && me())
       ? avatarHtml("nav-avatar")
-      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${n.icon}</svg>`;
-    return `<button type="button" data-nav="${n.id}" class="${n.id===currentView?'active':''}" aria-label="${n.label}">${inner}</button>`;
+      : `<svg viewBox="0 0 24 24"><path d=""/></svg>`.replace('<path d=""/>', n.icon);
+    return `<button type="button" class="tab ${n.id===currentView?'active':''}" data-nav="${n.id}" data-page="${n.label}" role="tab" aria-selected="${n.id===currentView}" aria-label="${n.label}"><span class="ic">${inner}</span>${n.label}</button>`;
   }).join("");
-  $("bottomNav").innerHTML = bottom; $("sideNav").innerHTML = side;
+  $("bottomTabs").innerHTML = bottom; $("sideNav").innerHTML = side;
   document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => go(b.dataset.nav)));
+  if (window.jbNavSetActive) jbNavSetActive(NAV.findIndex(n => n.id === currentView), false);
 }
 function go(view){
   currentView = view;
@@ -656,6 +695,49 @@ function renderChrome(){
   $("sideName").textContent = p.displayName;
   $("sideEmail").textContent = currentEmail;
 }
+
+/* Animated bottom nav (reel #3): raised bubble + travelling notch, Dark Neon orange */
+(function(){
+  const nav = document.getElementById('bottomNav');
+  const path = document.getElementById('jbBarPath');
+  const bubble = document.getElementById('jbBubble');
+  const bubbleIcon = document.getElementById('jbBubbleIcon');
+  let cx = 0, targetX = 0, vel = 0, raf = null, active = 0;
+  window.jbNavOnChange = null;
+  const tabs = () => [...nav.querySelectorAll('.tab')];
+  function tabCenter(i){ return nav.clientWidth * (i + .5) / Math.max(tabs().length, 1); }
+  function draw(){
+    const w = nav.clientWidth, h = nav.clientHeight, r = 26, nw = 46, nd = 17;
+    if (!w) return;
+    const x = Math.max(nw + 6, Math.min(w - nw - 6, cx));
+    path.setAttribute('d',
+      'M ' + r + ' 1 H ' + (x - nw) + ' ' +
+      'C ' + (x - nw * .55) + ' 1 ' + (x - nw * .62) + ' ' + nd + ' ' + x + ' ' + nd + ' ' +
+      'C ' + (x + nw * .62) + ' ' + nd + ' ' + (x + nw * .55) + ' 1 ' + (x + nw) + ' 1 ' +
+      'H ' + (w - r) + ' Q ' + (w - 1) + ' 1 ' + (w - 1) + ' ' + r + ' V ' + (h - r) + ' Q ' + (w - 1) + ' ' + (h - 1) + ' ' + (w - r) + ' ' + (h - 1) + ' ' +
+      'H ' + r + ' Q 1 ' + (h - 1) + ' 1 ' + (h - r) + ' V ' + r + ' Q 1 1 ' + r + ' 1 Z');
+    bubble.style.transform = 'translateX(' + (cx - 27) + 'px)';
+  }
+  function animate(){
+    vel = (vel + (targetX - cx) * .16) * .78; cx += vel; draw();
+    if (Math.abs(targetX - cx) > .4 || Math.abs(vel) > .4) raf = requestAnimationFrame(animate);
+    else { cx = targetX; vel = 0; draw(); raf = null; }
+  }
+  window.jbNavSetActive = function(i, fire){
+    if (fire === undefined) fire = true;
+    const t = tabs(); if (!t.length || i < 0) return;
+    const firstPlace = !cx && !targetX;
+    active = i; targetX = tabCenter(i);
+    if (firstPlace) cx = targetX;
+    t.forEach(function(tab, j){ tab.classList.toggle('active', j === i); tab.setAttribute('aria-selected', j === i); });
+    bubbleIcon.innerHTML = t[i].querySelector('.ic').innerHTML;
+    bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+    if (!raf) raf = requestAnimationFrame(animate); else draw();
+    if (fire && window.jbNavOnChange) window.jbNavOnChange(i, t[i]);
+  };
+  window.addEventListener('resize', function(){ cx = targetX = tabCenter(active); draw(); });
+})();
+window.jbNavOnChange = function(i){ go(NAV[i].id); };
 
 /* ================= home ================= */
 function renderHome(){
