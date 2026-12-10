@@ -8,6 +8,13 @@
 <meta property="og:title" content="Justin Bardiago — Links">
 <meta property="og:description" content="JB Graphics • Layout Artist & Creator — all my links in one place.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#131313">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JB Links">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb347'/%3E%3Cstop offset='1' stop-color='%23ff5e3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23131313'/%3E%3Cpath d='M26 38a8 8 0 0 0 11 0l6-6a8 8 0 1 0-11-11l-3 3' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M38 26a8 8 0 0 0-11 0l-6 6a8 8 0 1 0 11 11l3-3' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -31,6 +38,35 @@
   button{font:inherit;cursor:pointer}
   :focus-visible{outline:2px solid var(--accent1);outline-offset:2px}
   .hidden{display:none !important}
+
+
+  /* animated theme effects */
+  .fx-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .theme-prev{position:relative;overflow:hidden}
+  .theme-prev .fx-layer{position:absolute}
+  .theme-prev>*:not(.fx-layer){position:relative;z-index:1}
+  @keyframes fxPan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes fxDrift{0%{transform:translateX(-6%) skewX(-8deg)}50%{transform:translateX(6%) skewX(6deg)}100%{transform:translateX(-6%) skewX(-8deg)}}
+  @keyframes fxTwinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes fxFall{0%{background-position:0 -220px,60px -340px,130px -120px}100%{background-position:-40px 110vh,20px 110vh,90px 110vh}}
+  @keyframes fxWave{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(-4%) translateY(14px)}100%{transform:translateX(0) translateY(0)}}
+  @keyframes fxBlob{0%{background-position:20% 80%,80% 90%,50% 110%}50%{background-position:35% 55%,65% 65%,45% 80%}100%{background-position:20% 80%,80% 90%,50% 110%}}
+  @keyframes fxShimmer{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+  @keyframes fxPulse{0%,100%{opacity:.45}50%{opacity:.95}}
+  .fx-aurora::before,.fx-aurora::after{content:"";position:absolute;left:-20%;right:-20%;height:46%;filter:blur(26px);border-radius:50%}
+  .fx-aurora::before{top:-8%;background:linear-gradient(100deg,transparent,rgba(61,255,176,.55),rgba(34,184,255,.45),rgba(167,139,250,.4),transparent);animation:fxDrift 9s ease-in-out infinite}
+  .fx-aurora::after{top:16%;background:linear-gradient(100deg,transparent,rgba(34,184,255,.35),rgba(61,255,176,.4),transparent);animation:fxDrift 13s ease-in-out infinite reverse}
+  .fx-stars{background-image:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff,transparent),radial-gradient(2px 2px at 64% 38%,#dbeafe,transparent),radial-gradient(1.5px 1.5px at 28% 64%,#fff,transparent),radial-gradient(2px 2px at 88% 72%,#ede9fe,transparent),radial-gradient(1.5px 1.5px at 42% 86%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 84%,#fff,transparent),radial-gradient(2px 2px at 52% 8%,#fff,transparent);animation:fxTwinkle 2.6s ease-in-out infinite}
+  .fx-sunset{background:linear-gradient(160deg,rgba(255,179,71,.0),rgba(255,78,109,.35),rgba(255,179,71,.30),rgba(59,18,48,0));background-size:220% 220%;animation:fxPan 10s ease-in-out infinite}
+  .fx-ocean::before,.fx-ocean::after{content:"";position:absolute;left:-15%;right:-15%;height:60%;border-radius:45%}
+  .fx-ocean::before{bottom:-34%;background:radial-gradient(60% 90% at 50% 0%,rgba(56,225,255,.38),transparent 70%);animation:fxWave 7s ease-in-out infinite}
+  .fx-ocean::after{bottom:-42%;background:radial-gradient(60% 90% at 50% 0%,rgba(47,123,255,.42),transparent 70%);animation:fxWave 11s ease-in-out infinite reverse}
+  .fx-sakura{background-image:radial-gradient(7px 5px at 20px 20px,rgba(251,123,181,.85),transparent 70%),radial-gradient(6px 4px at 80px 60px,rgba(233,30,124,.55),transparent 70%),radial-gradient(8px 5px at 150px 30px,rgba(251,123,181,.7),transparent 70%);background-size:220px 340px,260px 420px,300px 380px;animation:fxFall 13s linear infinite}
+  .fx-lava{background-image:radial-gradient(340px 240px at 20% 80%,rgba(255,61,0,.55),transparent 65%),radial-gradient(300px 220px at 80% 90%,rgba(255,140,0,.5),transparent 65%),radial-gradient(420px 280px at 50% 110%,rgba(255,61,0,.45),transparent 65%);background-size:160% 160%;animation:fxBlob 9s ease-in-out infinite}
+  .fx-crystal{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%),linear-gradient(65deg,transparent 55%,rgba(255,255,255,.14) 68%,transparent 82%);background-size:240% 240%;animation:fxPan 8s ease-in-out infinite}
+  .fx-tokyo{background-image:repeating-linear-gradient(0deg,rgba(34,211,238,.10) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(255,79,216,.10) 0 1px,transparent 1px 42px);animation:fxPulse 3.2s ease-in-out infinite}
+  .fx-gold::after{content:"";position:absolute;top:-10%;bottom:-10%;width:38%;background:linear-gradient(90deg,transparent,rgba(255,226,154,.30),transparent);animation:fxShimmer 4.5s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.fx-layer,.fx-layer::before,.fx-layer::after{animation:none !important}}
 
   /* ---------- landing / auth ---------- */
   .landing{max-width:1060px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px));
@@ -159,7 +195,7 @@
   @media (min-width:1024px){
     .shell.on{display:grid;grid-template-columns:264px 1fr;min-height:100dvh}
     .appbar{display:none}
-    .sidebar{display:flex;flex-direction:column;gap:6px;padding:26px 18px;position:sticky;top:0;height:100dvh;
+    .sidebar{display:flex;flex-direction:column;gap:6px;padding:calc(26px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px));position:sticky;top:0;height:100dvh;
       border-right:1px solid var(--border);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px)}
     .sidebar .brand{display:flex;align-items:center;gap:11px;padding:2px 8px 22px}
     .sidebar .brand .mark{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
@@ -179,9 +215,17 @@
     .sidebar .who .nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .sidebar .who .em{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .sidebar .signout{width:100%;min-height:46px;border-radius:12px}
-    main.view{max-width:980px;width:100%;padding:34px 40px 60px}
+    main.view{max-width:980px;width:100%;padding:calc(34px + env(safe-area-inset-top,0px)) 40px calc(60px + env(safe-area-inset-bottom,0px))}
     .view-narrow{max-width:640px}
   }
+
+  .install-btn{width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--accent1);
+    background:color-mix(in srgb,var(--accent2) 16%,transparent);color:var(--text);
+    font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+  .install-btn svg{width:20px;height:20px;color:var(--accent1)}
+  .install-btn:active{transform:scale(.985)}
+  .install-steps{text-align:left;font-size:14.5px;line-height:1.65;color:var(--text);margin:4px 0 8px;padding-left:20px}
+  .install-steps li{margin-bottom:8px}
 
   /* ---------- home ---------- */
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
@@ -270,9 +314,9 @@
   @media (min-width:640px){.row2{grid-template-columns:1fr 1fr;gap:14px}}
 
   /* ---------- modal / editor / toast ---------- */
-  .overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center}
+  .overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
   .overlay.open{display:flex}
-  .sheet{width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;background:var(--surface);
+  .sheet{width:100%;max-width:560px;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);overflow-y:auto;background:var(--surface);
     border:1px solid var(--border);border-bottom:none;border-radius:22px 22px 0 0;
     padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 44px rgba(0,0,0,.5)}
   @media (min-width:640px){.overlay{align-items:center}.sheet{border-radius:22px;border-bottom:1px solid var(--border)}}
@@ -295,7 +339,7 @@
   .add-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column}
   .add-form h3{font-size:15px;font-weight:700;margin-bottom:10px}
   .toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);
-    opacity:0;pointer-events:none;z-index:60;background:#222;border:1px solid var(--border);color:#f4f6fb;
+    opacity:0;pointer-events:none;z-index:1010;background:#222;border:1px solid var(--border);color:#f4f6fb;
     padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.45);
     transition:opacity .22s,transform .22s;max-width:92vw;text-align:center}
   @media (min-width:1024px){.toast{bottom:28px}}
@@ -303,7 +347,7 @@
 </style>
 </head>
 <body>
-<div class="bg" id="bgLayer"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="bg" id="bgLayer"><div class="fx-layer" id="fxLayer"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
 
 <!-- ============ LANDING / AUTH ============ -->
 <section class="landing" id="landing">
@@ -347,6 +391,7 @@
       Continue with Gmail
     </button>
     <button class="forgot" id="forgotBtn" type="button">Forgot password?</button>
+    <button class="install-btn" data-install type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download this app</button>
   </div>
   <footer>Made by <b>Justin Bardiago</b> • JB Graphics</footer>
 </section>
@@ -386,6 +431,7 @@
           <button type="button" id="copyPageBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy Page Link</button>
           <button type="button" id="sharePageBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share Page</button>
         </div>
+        <button class="install-btn" data-install type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download this app</button>
         <div class="note-box">Your account, profile, links and backgrounds are saved on this device/browser only — there is no server yet. Shop purchases are confirmed manually via GCash.</div>
       </div>
     </main>
@@ -493,6 +539,17 @@
   </div>
 </div>
 
+<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="Install JB Links">
+  <div class="sheet">
+    <h2>Download JB Links</h2>
+    <p class="note" id="installIntro">Install this page as an app on your home screen — free, no app store needed.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="closeInstallBtn" type="button">Got it</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -540,36 +597,42 @@ const PAGE_URL = "https://10thwave-lab.github.io/electrostock/links/";
 
 /* ================= themes ================= */
 const THEMES = [
-  { id:"dark-neon", name:"Dark Neon", price:0, desc:"Charcoal with orange-red glow. The original JB look.",
+  { id:"dark-neon", name:"Dark Neon", price:0, fx:"", desc:"Charcoal with orange-red glow. The original JB look.",
     vars:{bg:"#131313",surface:"#1a1a1a",card:"rgba(255,255,255,.055)",hover:"rgba(255,255,255,.10)",border:"rgba(255,255,255,.10)",text:"#f4f6fb",muted:"#9aa3b8",a1:"#ffb347",a2:"#ff5e3a",btn:"#1b1b1b",input:"#111111"},
     bgCss:"radial-gradient(700px 420px at 15% -5%,rgba(255,120,40,.26),transparent 60%),radial-gradient(700px 460px at 92% 12%,rgba(255,60,60,.20),transparent 60%),radial-gradient(800px 520px at 50% 115%,rgba(255,90,40,.16),transparent 60%),linear-gradient(180deg,#171717,#131313 55%,#0e0e0e)" },
-  { id:"clean-light", name:"Clean Light", price:0, desc:"White and minimal, classic link-in-bio style.",
+  { id:"clean-light", name:"Clean Light", price:0, fx:"", desc:"White and minimal, classic link-in-bio style.",
     vars:{bg:"#f4f5f7",surface:"#ffffff",card:"rgba(20,24,40,.05)",hover:"rgba(20,24,40,.09)",border:"rgba(20,24,40,.12)",text:"#171a26",muted:"#5d6579",a1:"#ff8a3d",a2:"#ff5e3a",btn:"#ffffff",input:"#f0f1f5"},
     bgCss:"radial-gradient(700px 420px at 15% -5%,rgba(255,160,80,.20),transparent 60%),linear-gradient(180deg,#ffffff,#eef0f4)" },
-  { id:"glass-gradient", name:"Glass Gradient", price:49, desc:"Purple-blue-pink gradient with frosted glass feel.",
+  { id:"aurora", name:"Aurora Borealis", price:99, fx:"fx-aurora", desc:"Animated northern lights dancing over a midnight sky.",
+    vars:{bg:"#04120e",surface:"#08201a",card:"rgba(110,255,200,.06)",hover:"rgba(110,255,200,.12)",border:"rgba(110,255,200,.18)",text:"#eafff5",muted:"#8fc9b4",a1:"#3dffb0",a2:"#22b8ff",btn:"#09241c",input:"#03100c"},
+    bgCss:"radial-gradient(2px 2px at 18% 16%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 10%,#fff,transparent),radial-gradient(2px 2px at 86% 34%,#d1fae5,transparent),linear-gradient(180deg,#03140f,#020a08)" },
+  { id:"galaxy", name:"Galaxy Stars", price:149, fx:"fx-stars", desc:"Twinkling animated starfield in deep violet space.",
+    vars:{bg:"#07051a",surface:"#100b2e",card:"rgba(170,150,255,.07)",hover:"rgba(170,150,255,.14)",border:"rgba(170,150,255,.20)",text:"#f1edff",muted:"#a79bd6",a1:"#a78bfa",a2:"#6366f1",btn:"#130d36",input:"#08051c"},
+    bgCss:"radial-gradient(760px 500px at 50% -10%,rgba(139,92,246,.34),transparent 62%),linear-gradient(180deg,#120a33,#05030f)" },
+  { id:"sunset-ember", name:"Sunset Ember", price:49, fx:"fx-sunset", desc:"Animated dusk gradient, oranges melting into plum.",
+    vars:{bg:"#1d0f14",surface:"#2a1620",card:"rgba(255,180,120,.07)",hover:"rgba(255,180,120,.13)",border:"rgba(255,170,110,.18)",text:"#fff3e8",muted:"#cfa79b",a1:"#ffb347",a2:"#ff4e6d",btn:"#2c1822",input:"#1a0d13"},
+    bgCss:"linear-gradient(160deg,#3b1230,#7c1d3f 34%,#e8542f 62%,#ffb347 88%,#3b1230)" },
+  { id:"ocean-depth", name:"Ocean Waves", price:79, fx:"fx-ocean", desc:"Animated deep-sea waves with a bright aqua glow.",
+    vars:{bg:"#06141f",surface:"#0a1f30",card:"rgba(110,220,255,.06)",hover:"rgba(110,220,255,.12)",border:"rgba(110,220,255,.16)",text:"#eaf7ff",muted:"#8fb4c9",a1:"#38e1ff",a2:"#2f7bff",btn:"#0b2236",input:"#051019"},
+    bgCss:"linear-gradient(180deg,#082a42,#04101a)" },
+  { id:"sakura-pink", name:"Sakura Petals", price:79, fx:"fx-sakura", desc:"Cherry-blossom petals gently falling, soft and airy.",
+    vars:{bg:"#fdf1f5",surface:"#ffffff",card:"rgba(219,39,119,.05)",hover:"rgba(219,39,119,.10)",border:"rgba(219,39,119,.16)",text:"#3d1226",muted:"#96617c",a1:"#fb7bb5",a2:"#e91e7c",btn:"#ffffff",input:"#fbe7ef"},
+    bgCss:"radial-gradient(700px 430px at 15% -5%,rgba(251,123,181,.30),transparent 60%),linear-gradient(180deg,#fff7fa,#fde7f0)" },
+  { id:"lava", name:"Lava Flow", price:99, fx:"fx-lava", desc:"Animated molten lava blobs glowing through black rock.",
+    vars:{bg:"#120503",surface:"#200a05",card:"rgba(255,120,50,.07)",hover:"rgba(255,120,50,.13)",border:"rgba(255,120,50,.20)",text:"#fff1e6",muted:"#c99a83",a1:"#ffb347",a2:"#ff3d00",btn:"#240c06",input:"#140604"},
+    bgCss:"linear-gradient(180deg,#1a0603,#0a0201)" },
+  { id:"glass-gradient", name:"Crystal Glass", price:49, fx:"fx-crystal", desc:"Shifting crystal facets, purple-blue-pink glass.",
     vars:{bg:"#241436",surface:"rgba(255,255,255,.10)",card:"rgba(255,255,255,.10)",hover:"rgba(255,255,255,.17)",border:"rgba(255,255,255,.22)",text:"#ffffff",muted:"#d9ccf5",a1:"#c084fc",a2:"#f472b6",btn:"rgba(255,255,255,.13)",input:"rgba(20,10,40,.45)"},
     bgCss:"linear-gradient(150deg,#5b21b6,#2563eb 55%,#db2777)" },
-  { id:"sunset-ember", name:"Sunset Ember", price:49, desc:"Warm dusk oranges melting into deep plum.",
-    vars:{bg:"#1d0f14",surface:"#2a1620",card:"rgba(255,180,120,.07)",hover:"rgba(255,180,120,.13)",border:"rgba(255,170,110,.18)",text:"#fff3e8",muted:"#cfa79b",a1:"#ffb347",a2:"#ff4e6d",btn:"#2c1822",input:"#1a0d13"},
-    bgCss:"radial-gradient(760px 460px at 50% -8%,rgba(255,140,60,.38),transparent 62%),radial-gradient(700px 520px at 90% 110%,rgba(255,78,109,.28),transparent 60%),linear-gradient(180deg,#2b1220,#160a10)" },
-  { id:"ocean-depth", name:"Ocean Depth", price:79, desc:"Deep sea blues with a bright aqua glow.",
-    vars:{bg:"#06141f",surface:"#0a1f30",card:"rgba(110,220,255,.06)",hover:"rgba(110,220,255,.12)",border:"rgba(110,220,255,.16)",text:"#eaf7ff",muted:"#8fb4c9",a1:"#38e1ff",a2:"#2f7bff",btn:"#0b2236",input:"#051019"},
-    bgCss:"radial-gradient(720px 440px at 12% -5%,rgba(56,225,255,.24),transparent 60%),radial-gradient(760px 540px at 95% 108%,rgba(47,123,255,.30),transparent 62%),linear-gradient(180deg,#08202f,#04101a)" },
-  { id:"sakura-pink", name:"Sakura Pink", price:79, desc:"Soft cherry-blossom pinks on a light, airy base.",
-    vars:{bg:"#fdf1f5",surface:"#ffffff",card:"rgba(219,39,119,.05)",hover:"rgba(219,39,119,.10)",border:"rgba(219,39,119,.16)",text:"#3d1226",muted:"#96617c",a1:"#fb7bb5",a2:"#e91e7c",btn:"#ffffff",input:"#fbe7ef"},
-    bgCss:"radial-gradient(700px 430px at 15% -5%,rgba(251,123,181,.30),transparent 60%),radial-gradient(720px 500px at 92% 112%,rgba(233,30,124,.16),transparent 60%),linear-gradient(180deg,#fff7fa,#fde7f0)" },
-  { id:"cyber-grid", name:"Cyber Grid", price:99, desc:"Neon cyan and magenta on near-black, arcade energy.",
+  { id:"neon-tokyo", name:"Neon Tokyo", price:129, fx:"fx-tokyo", desc:"Rainy Tokyo nights — pulsing pink and cyan neon signs.",
+    vars:{bg:"#0a0618",surface:"#140b2e",card:"rgba(255,80,200,.06)",hover:"rgba(80,220,255,.12)",border:"rgba(255,80,200,.22)",text:"#fdf4ff",muted:"#b3a3d9",a1:"#ff4fd8",a2:"#22d3ee",btn:"#170d36",input:"#0a061c"},
+    bgCss:"radial-gradient(680px 440px at 12% -5%,rgba(255,79,216,.30),transparent 60%),radial-gradient(720px 500px at 95% 108%,rgba(34,211,238,.28),transparent 62%),linear-gradient(180deg,#150a33,#070313)" },
+  { id:"cyber-grid", name:"Cyber Grid", price:99, fx:"fx-tokyo", desc:"Neon cyan and magenta grid, arcade energy.",
     vars:{bg:"#050510",surface:"#0b0b1e",card:"rgba(0,255,240,.05)",hover:"rgba(0,255,240,.11)",border:"rgba(0,255,240,.20)",text:"#e8feff",muted:"#8a93c9",a1:"#00fff0",a2:"#ff2fb3",btn:"#0c0c22",input:"#06061a"},
     bgCss:"repeating-linear-gradient(0deg,rgba(0,255,240,.06) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,47,179,.06) 0 1px,transparent 1px 44px),radial-gradient(760px 480px at 50% -10%,rgba(255,47,179,.24),transparent 62%),linear-gradient(180deg,#0a0a24,#04040e)" },
-  { id:"forest-mist", name:"Forest Mist", price:79, desc:"Calm deep greens with morning-mist softness.",
-    vars:{bg:"#0b1710",surface:"#12241a",card:"rgba(140,255,190,.05)",hover:"rgba(140,255,190,.11)",border:"rgba(140,255,190,.15)",text:"#ecfff2",muted:"#93b8a2",a1:"#5ee8a0",a2:"#1fae6b",btn:"#132a1d",input:"#081209"},
-    bgCss:"radial-gradient(720px 440px at 15% -5%,rgba(94,232,160,.20),transparent 60%),radial-gradient(760px 540px at 92% 110%,rgba(31,174,107,.26),transparent 62%),linear-gradient(180deg,#10241a,#060f0a)" },
-  { id:"gold-luxe", name:"Gold Luxe", price:149, desc:"Black and champagne gold. Premium, elegant, bold.",
+  { id:"gold-luxe", name:"Gold Luxe", price:149, fx:"fx-gold", desc:"Black and champagne gold with a moving shimmer.",
     vars:{bg:"#0d0b07",surface:"#171309",card:"rgba(255,215,130,.06)",hover:"rgba(255,215,130,.12)",border:"rgba(255,215,130,.22)",text:"#fff8e7",muted:"#bfae8a",a1:"#ffe29a",a2:"#d4a017",btn:"#1a150a",input:"#0a0805"},
-    bgCss:"radial-gradient(740px 460px at 50% -8%,rgba(255,215,130,.26),transparent 62%),radial-gradient(700px 520px at 95% 112%,rgba(212,160,23,.20),transparent 60%),linear-gradient(180deg,#171208,#090704)" },
-  { id:"galaxy", name:"Galaxy", price:149, desc:"Starfield violet and indigo, deep-space glow.",
-    vars:{bg:"#07051a",surface:"#100b2e",card:"rgba(170,150,255,.07)",hover:"rgba(170,150,255,.14)",border:"rgba(170,150,255,.20)",text:"#f1edff",muted:"#a79bd6",a1:"#a78bfa",a2:"#6366f1",btn:"#130d36",input:"#08051c"},
-    bgCss:"radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff,transparent),radial-gradient(2px 2px at 64% 38%,#dbeafe,transparent),radial-gradient(1.5px 1.5px at 28% 64%,#fff,transparent),radial-gradient(2px 2px at 88% 72%,#ede9fe,transparent),radial-gradient(1.5px 1.5px at 42% 86%,#fff,transparent),radial-gradient(760px 500px at 50% -10%,rgba(139,92,246,.34),transparent 62%),linear-gradient(180deg,#120a33,#05030f)" },
+    bgCss:"radial-gradient(740px 460px at 50% -8%,rgba(255,215,130,.26),transparent 62%),linear-gradient(180deg,#171208,#090704)" },
 ];
 /* unlock code hashes: sha256(themeId + ":" + CODE) — codes are given by Justin after GCash payment */
 const CODE_HASHES = {
@@ -578,7 +641,9 @@ const CODE_HASHES = {
   "ocean-depth": "7cb2fe6503997f9fbd078ec5e73bd83f9d983270001d7027bb09e93dc1caecbc",
   "sakura-pink": "fe2b0ca38c80806d48fe8aba94674751c0c0a4279c6be3cc3e75ff33597516c1",
   "cyber-grid": "3f76b754970dfccad139caab2490557e8b89049435798ab94ae759612ed41799",
-  "forest-mist": "b755937d5b73ae50468f0df66fbfb5323c13a26d1019c327cd54c5b82ccd95b6",
+  "aurora": "7539aa832316ef54046cea63498e19d4c19d49762c34bab46752c588f88d4729",
+  "lava": "c361a967cec94ff598a5657359d89592887d9090f997a8e40f4969edd97086c4",
+  "neon-tokyo": "8fe89e4eeeda319a00646dd00d7b52a67a26ea67f92aacc3de7a76857ef731ab",
   "gold-luxe": "66947298ef9d574926add98fea7fccbe9e940086e23aea9699bb9af311569011",
   "galaxy": "07b6b32a46262252d1c3a495ab6ca2c57e6c5764768fb812d51b608b5ad007cf"
 };
@@ -625,6 +690,8 @@ function applyTheme(id){
   r.setProperty("--muted", v.muted); r.setProperty("--accent1", v.a1);
   r.setProperty("--accent2", v.a2); r.setProperty("--btn", v.btn); r.setProperty("--input", v.input);
   $("bgLayer").style.background = t.bgCss;
+  $("fxLayer").className = "fx-layer " + (t.fx || "");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", v.bg);
 }
 
 /* ================= toast / copy / share ================= */
@@ -854,7 +921,7 @@ function renderShop(){
         ? `<button type="button" class="theme-btn apply" data-apply="${t.id}">Apply</button>`
         : `<button type="button" class="theme-btn buy" data-buy="${t.id}">Buy — ₱${t.price}</button>`;
     return `<div class="theme-card ${applied ? "applied" : ""}">
-      <div class="theme-prev" style="background:${t.bgCss}">
+      <div class="theme-prev" style="background:${t.bgCss}"><div class="fx-layer ${t.fx || ""}"></div>
         <div class="dot" style="background:linear-gradient(135deg,${t.vars.a1},${t.vars.a2})"></div>
         <div class="bar" style="background:${t.vars.btn};border-color:${t.vars.a2}"></div>
         <div class="bar short" style="background:${t.vars.btn};border-color:${t.vars.a1}"></div>
@@ -1067,6 +1134,49 @@ async function signOut(){
 }
 $("signOutBar").addEventListener("click", signOut);
 $("signOutSide").addEventListener("click", signOut);
+
+
+/* ================= PWA install ================= */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
+window.addEventListener("appinstalled", () => { deferredInstall = null; toast("JB Links installed!"); updateInstallButtons(); });
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function updateInstallButtons(){
+  document.querySelectorAll("[data-install]").forEach(b => {
+    b.style.display = isStandalone() ? "none" : "";
+  });
+}
+function installStepsHtml(){
+  const ua = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua)) return [
+    "Tap the <b>Share</b> button in Safari (square with an arrow up).",
+    "Scroll down and tap <b>Add to Home Screen</b>.",
+    "Tap <b>Add</b> — JB Links appears on your home screen like an app."];
+  if (/android/i.test(ua)) return [
+    "Tap the <b>⋮ menu</b> in Chrome (top right).",
+    "Tap <b>Install app</b> or <b>Add to Home screen</b>.",
+    "Tap <b>Install</b> — JB Links appears on your home screen like an app."];
+  return [
+    "Click the <b>install icon</b> in your browser address bar (or open the browser menu).",
+    "Choose <b>Install JB Links</b>.",
+    "The app opens in its own window, just like a downloaded app."];
+}
+document.querySelectorAll("[data-install]").forEach(btn => btn.addEventListener("click", async () => {
+  if (deferredInstall){
+    deferredInstall.prompt();
+    const choice = await deferredInstall.userChoice.catch(() => null);
+    if (choice && choice.outcome === "accepted") deferredInstall = null;
+    return;
+  }
+  $("installSteps").innerHTML = installStepsHtml().map(t => `<li>${t}</li>`).join("");
+  $("installOverlay").classList.add("open");
+}));
+$("closeInstallBtn").addEventListener("click", () => $("installOverlay").classList.remove("open"));
+$("installOverlay").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove("open"); });
+updateInstallButtons();
 
 /* ================= boot ================= */
 applyTheme("dark-neon");
