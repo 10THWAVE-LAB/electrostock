@@ -107,16 +107,19 @@
   main.view{max-width:640px;margin:0 auto;padding:22px 16px calc(104px + env(safe-area-inset-bottom,0px))}
   .view h2.page{font-size:24px;font-weight:800;letter-spacing:-.01em}
   .view .page-sub{color:var(--muted);font-size:14px;margin:5px 0 20px;line-height:1.5}
-  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
-    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);
-    border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
-  .bottomnav button{flex:1;min-height:56px;border:none;background:transparent;color:var(--muted);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    font-size:11.5px;font-weight:700;border-radius:14px;position:relative}
-  .bottomnav button svg{width:22px;height:22px}
-  .bottomnav button.active{color:var(--accent1)}
-  .bottomnav button.active::before{content:"";position:absolute;top:-7px;width:34px;height:3px;border-radius:3px;
-    background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;
+    background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);
+    border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+  .bottomnav button{flex:1;min-height:48px;border:none;background:transparent;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;border-radius:14px;position:relative;
+    transition:transform .15s,color .15s}
+  .bottomnav button svg{width:27px;height:27px;stroke-width:1.8}
+  .bottomnav button:active{transform:scale(.9)}
+  .bottomnav button.active{color:var(--text)}
+  .bottomnav button.active svg{stroke-width:2.5;fill:currentColor;fill-opacity:.16}
+  .nav-avatar{width:27px;height:27px;border-radius:50%;object-fit:cover;display:inline-flex;
+    align-items:center;justify-content:center;font-size:13px;border:2px solid transparent}
+  .bottomnav button.active .nav-avatar{border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--text)}
   .sidebar{display:none}
   @media (min-width:1024px){
     .bottomnav{display:none}
@@ -615,10 +618,16 @@ const NAV = [
 ];
 let currentView = "home";
 function buildNav(){
-  const html = NAV.map(n =>
-    `<button type="button" data-nav="${n.id}" class="${n.id===currentView?'active':''}">
+  const side = NAV.map(n =>
+    `<button type="button" data-nav="${n.id}" class="${n.id===currentView?'active':''}" aria-label="${n.label}">
        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${n.icon}</svg>${n.label}</button>`).join("");
-  $("bottomNav").innerHTML = html; $("sideNav").innerHTML = html;
+  const bottom = NAV.map(n => {
+    const inner = (n.id === "profile" && currentEmail && me())
+      ? avatarHtml("nav-avatar")
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${n.icon}</svg>`;
+    return `<button type="button" data-nav="${n.id}" class="${n.id===currentView?'active':''}" aria-label="${n.label}">${inner}</button>`;
+  }).join("");
+  $("bottomNav").innerHTML = bottom; $("sideNav").innerHTML = side;
   document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => go(b.dataset.nav)));
 }
 function go(view){
@@ -828,12 +837,12 @@ $("profileForm").addEventListener("submit", e => {
   let h = $("pfHandle").value.trim();
   if (h && !h.startsWith("@")) h = "@" + h;
   p.handle = h; p.bio = $("pfBio").value.trim(); p.location = $("pfLocation").value.trim();
-  persist(); renderChrome(); renderProfile(); toast("Profile saved");
+  persist(); renderChrome(); buildNav(); renderProfile(); toast("Profile saved");
 });
 $("uploadBtn").addEventListener("click", () => $("avatarFile").click());
 $("initialBtn").addEventListener("click", () => {
   me().profile.avatarMode = "initial"; persist();
-  renderProfile(); renderChrome(); toast("Letter avatar set");
+  renderProfile(); renderChrome(); buildNav(); toast("Letter avatar set");
 });
 $("avatarFile").addEventListener("change", e => {
   const file = e.target.files[0]; if (!file) return;
@@ -846,7 +855,7 @@ $("avatarFile").addEventListener("change", e => {
     me().profile.avatar = c.toDataURL("image/jpeg", 0.85);
     me().profile.avatarMode = "photo"; persist();
     URL.revokeObjectURL(img.src);
-    renderProfile(); renderChrome(); toast("Photo updated");
+    renderProfile(); renderChrome(); buildNav(); toast("Photo updated");
   };
   img.src = URL.createObjectURL(file);
   e.target.value = "";
