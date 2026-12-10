@@ -1,5 +1,5 @@
-/* JB Links service worker — offline shell */
-const CACHE = "jb-links-v1";
+/* WaveHub service worker — offline shell */
+const CACHE = "wavehub-v1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

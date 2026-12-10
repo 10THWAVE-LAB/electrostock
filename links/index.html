@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Justin Bardiago — Links</title>
+<title>WaveHub — Justin Bardiago</title>
 <meta name="description" content="Justin Bardiago • JB Graphics — Layout Artist & Creator from Ormoc City. Portfolio, gigs, store, tools and channels in one place.">
-<meta property="og:title" content="Justin Bardiago — Links">
+<meta property="og:title" content="WaveHub — Justin Bardiago">
 <meta property="og:description" content="JB Graphics • Layout Artist & Creator — all my links in one place.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#131313">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="JB Links">
+<meta name="apple-mobile-web-app-title" content="WaveHub">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb347'/%3E%3Cstop offset='1' stop-color='%23ff5e3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23131313'/%3E%3Cpath d='M26 38a8 8 0 0 0 11 0l6-6a8 8 0 1 0-11-11l-3 3' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M38 26a8 8 0 0 0-11 0l-6 6a8 8 0 1 0 11 11l3-3' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -261,6 +261,7 @@
     background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .p-head .location{margin-top:6px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
   .p-head .location svg{width:14px;height:14px}
+  .empty-state{border:1.5px dashed var(--border);border-radius:16px;padding:18px 16px;text-align:center;color:var(--muted);font-size:14px;font-weight:600;background:var(--card)}
   .section-label{margin:28px 4px 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .link{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;margin-bottom:12px;border-radius:16px;
     background:linear-gradient(var(--btn),var(--btn)) padding-box,linear-gradient(135deg,var(--accent1),var(--accent2)) border-box;
@@ -376,7 +377,7 @@
     <form id="authForm">
       <div id="nameField" class="hidden">
         <label class="f" for="authName">Your name</label>
-        <input id="authName" type="text" placeholder="e.g. Justin Bardiago" maxlength="60" autocomplete="name">
+        <input id="authName" type="text" placeholder="Your name" maxlength="60" autocomplete="name">
       </div>
       <label class="f" for="authEmail">Email</label>
       <input id="authEmail" type="email" placeholder="you@email.com" maxlength="120" autocomplete="email" required>
@@ -399,7 +400,7 @@
 <!-- ============ APP SHELL ============ -->
 <div class="shell" id="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l1.7-1.7"/></svg></div><b>JB Links</b></div>
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l1.7-1.7"/></svg></div><b>WaveHub</b></div>
     <nav id="sideNav"></nav>
     <div class="foot">
       <div class="who"><span id="sideAvatar"></span><div style="min-width:0"><div class="nm" id="sideName"></div><div class="em" id="sideEmail"></div></div></div>
@@ -410,7 +411,7 @@
   <div>
     <div class="appbar">
       <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l1.7-1.7"/></svg></div>
-      <span class="word">JB Links</span><span class="sp"></span>
+      <span class="word">WaveHub</span><span class="sp"></span>
       <span class="who"><span id="barAvatar"></span></span>
       <button class="signout" id="signOutBar" type="button">Sign Out</button>
     </div>
@@ -474,9 +475,9 @@
           <form id="profileForm">
             <div class="row2">
               <div><label class="f" for="pfName">Display name</label>
-              <input id="pfName" type="text" maxlength="60" placeholder="Justin Bardiago"></div>
+              <input id="pfName" type="text" maxlength="60" placeholder="Your name"></div>
               <div><label class="f" for="pfHandle">Username / handle</label>
-              <input id="pfHandle" type="text" maxlength="40" placeholder="@jbgraphics"></div>
+              <input id="pfHandle" type="text" maxlength="40" placeholder="@yourhandle"></div>
             </div>
             <label class="f" for="pfBio">Bio</label>
             <textarea id="pfBio" maxlength="140" placeholder="JB Graphics • Layout Artist &amp; Creator"></textarea>
@@ -511,7 +512,7 @@
       <button class="btn-primary" type="submit">Add Link</button>
     </form>
     <div class="sheet-actions" style="margin-top:16px">
-      <button class="btn-ghost danger" id="resetBtn" type="button">Reset to default</button>
+      <button class="btn-ghost danger" id="resetBtn" type="button">Clear all links</button>
       <button class="btn-ghost" id="closeEditorBtn" type="button">Done</button>
     </div>
   </div>
@@ -539,9 +540,9 @@
   </div>
 </div>
 
-<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="Install JB Links">
+<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="Install WaveHub">
   <div class="sheet">
-    <h2>Download JB Links</h2>
+    <h2>Download WaveHub</h2>
     <p class="note" id="installIntro">Install this page as an app on your home screen — free, no app store needed.</p>
     <ol class="install-steps" id="installSteps"></ol>
     <div class="sheet-actions">
@@ -553,7 +554,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ================= default links (verified) ================= */
+/* Justin's own links (reference only — new accounts start blank, see freshAccount) */
 const DEFAULT_SECTIONS = [
   { label: "Work & Services", links: [
     { title:"JB Graphics Portfolio", desc:"Tarpaulin, poster, invitation & logo layouts", url:"https://10thwave-lab.github.io/", icon:"palette" },
@@ -593,7 +594,7 @@ const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const iconSvg = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[n] || ICONS.link) + '</svg>';
 const DEFAULT_AVATAR = "data:image/jpeg;base64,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";
 const GCASH_NUMBER = "09513696236";
-const PAGE_URL = "https://10thwave-lab.github.io/electrostock/links/";
+const PAGE_URL = "https://10thwave-lab.github.io/wavehub/";
 
 /* ================= themes ================= */
 const THEMES = [
@@ -658,17 +659,31 @@ async function sha256Hex(text){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
 }
+const SECTION_LABELS = ["Work & Services","My Websites & Tools","Channels","Contact & Support"];
+const emptySections = () => SECTION_LABELS.map(label => ({ label, links: [] }));
 function defaultProfile(name){
+  /* Justin's own profile — only for the one-time jb_links_v1 migration account */
   return { displayName: name || "Justin Bardiago", handle:"@jbgraphics",
     bio:"JB Graphics • Layout Artist & Creator", location:"Ormoc City, Philippines",
     avatar: DEFAULT_AVATAR, avatarMode:"photo" };
 }
+function blankProfile(name){
+  return { displayName: name || "New User", handle:"", bio:"", location:"",
+    avatar:"", avatarMode:"initial" };
+}
 function freshAccount(name){
-  let links = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
-  try{ const old = JSON.parse(localStorage.getItem(LS_OLD_LINKS));
-    if (Array.isArray(old) && old.length) links = old; }catch(e){}
-  return { name: name || "Justin Bardiago", salt:"", hash:"", provider:"local",
-    profile: defaultProfile(name), links, owned:["dark-neon","clean-light"], theme:"dark-neon" };
+  /* New accounts start BLANK: 4 empty categories, no links.
+     Exception: the very first account on a device that still has Justin's
+     pre-account jb_links_v1 customizations inherits them (migration). */
+  let links = null, profile = null;
+  try{
+    const old = JSON.parse(localStorage.getItem(LS_OLD_LINKS));
+    const noAccountsYet = Object.keys(loadUsers()).length === 0;
+    if (noAccountsYet && Array.isArray(old) && old.length){ links = old; profile = defaultProfile(name); }
+  }catch(e){}
+  return { name: name || "New User", salt:"", hash:"", provider:"local",
+    profile: profile || blankProfile(name), links: links || emptySections(),
+    owned:["dark-neon","clean-light"], theme:"dark-neon" };
 }
 let users = loadUsers();
 let currentEmail = null;
@@ -709,7 +724,7 @@ async function copyText(text, okMsg){
   }
 }
 async function sharePage(){
-  const data = { title:"Justin Bardiago — Links", text:"All my links in one place:", url: PAGE_URL };
+  const data = { title:"WaveHub — Justin Bardiago", text:"All my links in one place:", url: PAGE_URL };
   if (navigator.share){ try{ await navigator.share(data); return; }catch(e){ if (e.name === "AbortError") return; } }
   copyText(PAGE_URL, "Page link copied!");
 }
@@ -752,7 +767,7 @@ function avatarHtml(sizeCls){
   const p = me().profile;
   if (p.avatarMode === "photo" && p.avatar)
     return `<img class="${sizeCls}" src="${p.avatar}" alt="${esc(p.displayName)}">`;
-  const letter = (p.displayName || "J").trim().charAt(0).toUpperCase() || "J";
+  const letter = (p.displayName || "?").trim().charAt(0).toUpperCase() || "?";
   return `<span class="${sizeCls} avatar-init" style="display:inline-flex">${esc(letter)}</span>`;
 }
 function renderChrome(){
@@ -814,8 +829,10 @@ function renderHome(){
   const count = a.links.reduce((n,s) => n + s.links.length, 0);
   $("statLinks").textContent = count;
   $("statTheme").textContent = t.name;
-  const mini = a.links.flatMap(s => s.links).slice(0,3)
-    .map(l => `<div class="mini-link">${esc(l.title)}</div>`).join("");
+  const miniLinks = a.links.flatMap(s => s.links).slice(0,3);
+  const mini = miniLinks.length
+    ? miniLinks.map(l => `<div class="mini-link">${esc(l.title)}</div>`).join("")
+    : `<div class="mini-link">No links yet — tap Edit Links to add your first</div>`;
   $("homePreview").style.background = t.bgCss;
   $("homePreview").innerHTML =
     avatarHtml("avatar-lg") +
@@ -838,7 +855,9 @@ function renderLinks(){
     (p.bio ? `<p class="bio">${esc(p.bio)}</p>` : "") +
     (p.location ? `<p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${esc(p.location)}</p>` : "");
   $("linksList").innerHTML = a.links.map(sec =>
-    `<div class="section-label">${esc(sec.label)}</div>` + sec.links.map(l => {
+    `<div class="section-label">${esc(sec.label)}</div>` +
+    (sec.links.length ? "" : `<div class="empty-state">No links yet — tap Customize to add</div>`) +
+    sec.links.map(l => {
       const inner = `<span class="icon">${iconSvg(l.icon)}</span>
         <span class="texts"><span class="title">${esc(l.title)}</span>
         ${l.desc ? `<span class="desc">${esc(l.desc)}</span>` : ""}</span>
@@ -860,7 +879,9 @@ function renderLinks(){
 function renderEditor(){
   const a = me();
   $("editorList").innerHTML = a.links.map((sec, si) =>
-    `<div class="ed-section">${esc(sec.label)}</div>` + sec.links.map((l, li) =>
+    `<div class="ed-section">${esc(sec.label)}</div>` +
+    (sec.links.length ? "" : `<div class="empty-state" style="margin-bottom:10px">No links yet — add one below</div>`) +
+    sec.links.map((l, li) =>
       `<div class="ed-row"><div class="ed-fields">
          <input data-ed="title" data-s="${si}" data-l="${li}" value="${esc(l.title)}" maxlength="60" aria-label="Link title">
          <input data-ed="url" data-s="${si}" data-l="${li}" value="${esc(l.action === "copy" ? (l.copyText || "") : (l.url || ""))}" maxlength="300" aria-label="Link URL" ${l.action === "copy" ? "readonly" : ""}>
@@ -905,8 +926,8 @@ $("addForm").addEventListener("submit", e => {
   renderEditor(); renderLinks(); toast("Link added");
 });
 $("resetBtn").addEventListener("click", () => {
-  me().links = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
-  persist(); renderEditor(); renderLinks(); toast("Links reset to default");
+  me().links = emptySections();
+  persist(); renderEditor(); renderLinks(); toast("All links cleared");
 });
 
 /* ================= shop ================= */
@@ -1038,7 +1059,7 @@ $("authForm").addEventListener("submit", async e => {
   users = loadUsers();
   if (authMode === "signup"){
     if (users[email]){ authMsg("An account with this email already exists on this device. Sign in instead."); return; }
-    const name = $("authName").value.trim() || "Justin Bardiago";
+    const name = $("authName").value.trim() || email.split("@")[0];
     const acct = freshAccount(name);
     acct.salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
     acct.hash = await sha256Hex(acct.salt + ":" + pass);
@@ -1096,7 +1117,7 @@ $("googleBtn").addEventListener("click", async () => {
     if (!email){ authMsg("Gmail did not return an email. Try email + password instead."); return; }
     users = loadUsers();
     if (!users[email]){
-      const acct = freshAccount(cred.user.displayName || "Justin Bardiago");
+      const acct = freshAccount(cred.user.displayName || email.split("@")[0]);
       acct.provider = "google";
       if (cred.user.photoURL){ acct.profile.avatar = cred.user.photoURL; acct.profile.avatarMode = "photo"; }
       users[email] = acct; persist();
@@ -1112,8 +1133,8 @@ function enterApp(email, keep){
   currentEmail = email;
   setSession(email, keep);
   const a = me();
-  if (!a.profile) a.profile = defaultProfile(a.name);
-  if (!Array.isArray(a.links) || !a.links.length) a.links = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+  if (!a.profile) a.profile = blankProfile(a.name);
+  if (!Array.isArray(a.links) || !a.links.length) a.links = emptySections();
   if (!Array.isArray(a.owned)) a.owned = ["dark-neon","clean-light"];
   if (!a.theme) a.theme = "dark-neon";
   persist();
@@ -1142,7 +1163,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
 }
 let deferredInstall = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
-window.addEventListener("appinstalled", () => { deferredInstall = null; toast("JB Links installed!"); updateInstallButtons(); });
+window.addEventListener("appinstalled", () => { deferredInstall = null; toast("WaveHub installed!"); updateInstallButtons(); });
 const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 function updateInstallButtons(){
   document.querySelectorAll("[data-install]").forEach(b => {
@@ -1154,14 +1175,14 @@ function installStepsHtml(){
   if (/iphone|ipad|ipod/i.test(ua)) return [
     "Tap the <b>Share</b> button in Safari (square with an arrow up).",
     "Scroll down and tap <b>Add to Home Screen</b>.",
-    "Tap <b>Add</b> — JB Links appears on your home screen like an app."];
+    "Tap <b>Add</b> — WaveHub appears on your home screen like an app."];
   if (/android/i.test(ua)) return [
     "Tap the <b>⋮ menu</b> in Chrome (top right).",
     "Tap <b>Install app</b> or <b>Add to Home screen</b>.",
-    "Tap <b>Install</b> — JB Links appears on your home screen like an app."];
+    "Tap <b>Install</b> — WaveHub appears on your home screen like an app."];
   return [
     "Click the <b>install icon</b> in your browser address bar (or open the browser menu).",
-    "Choose <b>Install JB Links</b>.",
+    "Choose <b>Install WaveHub</b>.",
     "The app opens in its own window, just like a downloaded app."];
 }
 document.querySelectorAll("[data-install]").forEach(btn => btn.addEventListener("click", async () => {
