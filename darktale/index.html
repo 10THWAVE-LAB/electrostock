@@ -669,22 +669,47 @@ async function fetchTextAI(prompt){
   throw lastErr;
 }
 
-async function genImageBlob(prompt, style, aspect){
+async function genImageBlob(prompt, style, aspect, onWait){
   const [w, h] = ASPECTS[aspect];
   const full = prompt + ", " + STYLES[style];
-  let lastErr;
-  for(let attempt = 1; attempt <= 4; attempt++){
+  let lastErr, waits = 0;
+  for(let attempt = 1; attempt <= 5; attempt++){
     const seed = Math.floor(Math.random() * 1000000);
     const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(full) +
-      "?width=" + w + "&height=" + h + "&seed=" + seed + "&model=flux&nologo=true";
+      "?width=" + w + "&height=" + h + "&seed=" + seed + "&model=flux&nologo=true&referrer=darktale";
     try{
       const res = await fetchWithTimeout(url, 120000);
-      if(!res.ok) throw new Error("Image service busy (HTTP " + res.status + ")");
+      if(!res.ok){
+        let msg = ""; try{ msg = await res.text(); }catch(e){}
+        if(res.status === 402 || /free limit/i.test(msg)){
+          const m = msg.match(/retry after (\d+)\s*s/i);
+          const waitSec = Math.min(65, (m ? parseInt(m[1], 10) : 45) + 3);
+          if(waits < 2 && attempt < 5){
+            waits++;
+            for(let s = waitSec; s > 0; s--){
+              if(onWait) onWait(s);
+              await sleep(1000);
+            }
+            if(onWait) onWait(0);
+            continue;
+          }
+          const e = new Error("free-limit"); e.kind = "limit"; throw e;
+        }
+        if(res.status === 400 || res.status === 403 ||
+           /filter|blocked|nsfw|not allowed|content policy/i.test(msg)){
+          const e = new Error("filtered"); e.kind = "filtered"; throw e;
+        }
+        throw new Error("Image service busy (HTTP " + res.status + ")");
+      }
       const blob = await res.blob();
       if(!blob.type.startsWith("image/") || blob.size < 3000)
         throw new Error("Image service returned no image");
       return {blob, url};
-    }catch(e){ lastErr = e; if(attempt < 4) await sleep(6000 * attempt); }
+    }catch(e){
+      if(e.kind) throw e;
+      lastErr = e;
+      if(attempt < 5) await sleep(6000 * attempt);
+    }
   }
   throw lastErr;
 }
@@ -936,17 +961,28 @@ async function runImage(){
   const prompt = $("imgPrompt").value.trim();
   if(!prompt){ toast("Describe your image first"); $("imgPrompt").focus(); return; }
   const btn = $("imgGen"); btn.disabled = true;
+  const stTxt = $("imgStatus").querySelector("span");
+  const stDefault = stTxt.textContent;
   $("imgStatus").classList.add("show"); hideErr($("imgErr"));
   try{
-    const {blob, url} = await genImageBlob(prompt, state.imgStyle, state.imgAspect);
+    const {blob, url} = await genImageBlob(prompt, state.imgStyle, state.imgAspect,
+      s => { stTxt.textContent = s > 0
+        ? "Free service limit reached — automatically retrying in " + s + "s…"
+        : "Painting your image… this can take up to a minute."; });
     state.lastImage = {blob, url, prompt};
     $("imgResult").src = URL.createObjectURL(blob);
     $("imgOut").classList.add("show");
     $("imgOut").scrollIntoView({behavior:"smooth", block:"start"});
     saveHistory({kind:"image", title:prompt, imgUrl:url, meta:state.imgStyle + " image", ts:Date.now()});
   }catch(e){
-    showErr($("imgErr"), "Image generation failed — the free AI service is busy right now. Wait a few seconds and tap Generate again. (" + e.message + ")");
-  }finally{ btn.disabled = false; $("imgStatus").classList.remove("show"); }
+    showErr($("imgErr"),
+      e.kind === "filtered"
+        ? "The free AI service refused that prompt — its content filter blocks explicit or graphic requests. Try describing the scene differently."
+        : e.kind === "limit"
+        ? "The free AI service limit for your connection is used up right now (about 1 image every 45 seconds). Wait a minute and tap Generate again."
+        : "Image generation failed — the free AI service is busy right now. Wait a few seconds and tap Generate again. (" + e.message + ")");
+  }finally{ btn.disabled = false; $("imgStatus").classList.remove("show");
+    stTxt.textContent = stDefault; }
 }
 $("imgGen").onclick = runImage;
 $("imgAgain").onclick = runImage;
@@ -965,7 +1001,10 @@ async function runCombo(){
     const style = state.comboCat === "War" ? "Cinematic War"
       : state.comboCat === "Horror" ? "Horror"
       : state.comboCat === "Dark Fantasy" ? "Dark Fantasy" : "Realistic";
-    const imgP = genImageBlob(imgPrompt, style, "portrait");
+    const cstTxt = $("comboStatus").querySelector("span");
+    const imgP = genImageBlob(imgPrompt, style, "portrait",
+      s => { if(s > 0) cstTxt.textContent =
+        "Free service limit reached — cover image retrying in " + s + "s…"; });
     const [story, image] = await Promise.allSettled([storyP, imgP]);
     if(story.status === "rejected" && image.status === "rejected")
       throw new Error(story.reason.message);
@@ -993,7 +1032,9 @@ async function runCombo(){
       showErr($("comboErr"), "One part failed because the free AI service is busy — the other part is shown above. Regenerate to retry both.");
   }catch(e){
     showErr($("comboErr"), "Generation failed — the free AI service may be busy or at its daily limit for your connection. Wait a bit and try again. (" + e.message + ")");
-  }finally{ btn.disabled = false; $("comboStatus").classList.remove("show"); }
+  }finally{ btn.disabled = false; $("comboStatus").classList.remove("show");
+    $("comboStatus").querySelector("span").textContent =
+      "Creating story and cover image… this can take a minute or two."; }
 }
 $("comboGen").onclick = runCombo;
 $("comboAgain").onclick = runCombo;
