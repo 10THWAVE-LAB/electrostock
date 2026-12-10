@@ -101,6 +101,60 @@
     box-shadow:0 12px 32px rgba(0,0,0,.45);transition:opacity .22s,transform .22s;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .customize-btn{
+    position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;
+    min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer;font:inherit;
+    font-size:14px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));border:none;
+    box-shadow:0 8px 26px rgba(255,110,50,.45);
+  }
+  .customize-btn:active{transform:scale(.96)}
+  .editor-overlay{
+    position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.66);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .editor-overlay.open{display:flex}
+  .editor{
+    width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;
+    background:#1a1a1a;border:1px solid rgba(255,140,60,.4);border-bottom:none;
+    border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -12px 44px rgba(255,110,50,.25);
+  }
+  @media (min-width:640px){.editor-overlay{align-items:center}.editor{border-radius:22px;border-bottom:1px solid rgba(255,140,60,.4)}}
+  .editor h2{font-size:19px;font-weight:800}
+  .editor .note{font-size:13px;color:var(--muted);margin:8px 0 16px;line-height:1.45}
+  .ed-section{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent1);margin:16px 0 8px}
+  .ed-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .ed-fields{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .ed-row input,.add-form input,.add-form select{
+    width:100%;min-height:42px;padding:9px 12px;border-radius:10px;font:inherit;font-size:14px;
+    background:#111;border:1px solid var(--border);color:var(--text);
+  }
+  .ed-row input:focus,.add-form input:focus,.add-form select:focus{outline:2px solid var(--accent1);outline-offset:1px}
+  .ed-btns{display:flex;flex-direction:column;gap:4px}
+  .ed-btn{
+    width:40px;height:32px;border-radius:9px;cursor:pointer;font-size:14px;
+    background:#262626;border:1px solid var(--border);color:var(--text);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ed-btn:active{background:#333}
+  .ed-btn.del{color:#ff7a6b}
+  .ed-btn:disabled{opacity:.3}
+  .add-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+  .add-form h3{font-size:15px;font-weight:700}
+  .btn-primary{
+    min-height:48px;border-radius:12px;border:none;cursor:pointer;font:inherit;
+    font-size:15px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  }
+  .editor-actions{display:flex;gap:10px;margin-top:16px}
+  .btn-ghost{
+    flex:1;min-height:48px;border-radius:12px;cursor:pointer;font:inherit;
+    font-size:14.5px;font-weight:700;color:var(--text);
+    background:#262626;border:1px solid var(--border);
+  }
+  .btn-ghost.danger{color:#ff7a6b}
 </style>
 </head>
 <body>
@@ -125,6 +179,28 @@
 
   <footer>Made by <span class="brand">Justin Bardiago</span></footer>
 </main>
+
+
+<button class="customize-btn" id="customizeBtn" type="button">Customize</button>
+
+<div class="editor-overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-label="Customize links">
+  <div class="editor">
+    <h2>Customize Links</h2>
+    <p class="note">Saved on this device. To make changes visible to everyone, send them to Muse.</p>
+    <div id="editorList"></div>
+    <form class="add-form" id="addForm">
+      <h3>Add a link</h3>
+      <input id="addTitle" type="text" placeholder="Title (e.g. My TikTok)" maxlength="60" required>
+      <input id="addUrl" type="text" placeholder="URL (e.g. tiktok.com/@you)" maxlength="300" required>
+      <select id="addSection" aria-label="Section"></select>
+      <button class="btn-primary" type="submit">Add Link</button>
+    </form>
+    <div class="editor-actions">
+      <button class="btn-ghost danger" id="resetBtn" type="button">Reset to default</button>
+      <button class="btn-ghost" id="closeEditorBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -172,32 +248,152 @@ const ICONS = {
 };
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
 
-const container = document.getElementById('links');
-SECTIONS.forEach(section => {
-  const label = document.createElement('p');
-  label.className = 'section-label';
-  label.textContent = section.label;
-  container.appendChild(label);
+const STORE_KEY = 'jb_links_v1';
+function loadSections(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch(e){}
+  return JSON.parse(JSON.stringify(SECTIONS));
+}
+let sections = loadSections();
+function saveSections(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(sections)); } catch(e){}
+}
 
-  section.links.forEach(link => {
-    const el = document.createElement(link.action === 'copy' ? 'button' : 'a');
-    el.className = 'link';
-    if (link.action === 'copy') {
-      el.type = 'button';
-      el.addEventListener('click', () => copyText(link.copyText, el));
-    } else {
-      el.href = link.url;
-      if (!link.url.startsWith('mailto:')) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
-    }
-    el.innerHTML =
-      '<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
-        (ICONS[link.icon] || ICONS.cube) + '</svg></span>' +
-      '<span class="texts"><span class="title"></span><span class="desc"></span></span>' +
-      '<span class="chev">' + CHEV + '</span>';
-    el.querySelector('.title').textContent = link.title;
-    el.querySelector('.desc').textContent = link.desc || '';
-    container.appendChild(el);
+const container = document.getElementById('links');
+function renderLinks(){
+  container.innerHTML = '';
+  sections.forEach(section => {
+    if (!section.links.length) return;
+    const label = document.createElement('p');
+    label.className = 'section-label';
+    label.textContent = section.label;
+    container.appendChild(label);
+    section.links.forEach(link => {
+      const el = document.createElement(link.action === 'copy' ? 'button' : 'a');
+      el.className = 'link';
+      if (link.action === 'copy') {
+        el.type = 'button';
+        el.addEventListener('click', () => copyText(link.copyText, el));
+      } else {
+        el.href = link.url;
+        if (!link.url.startsWith('mailto:')) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+      }
+      el.innerHTML =
+        '<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+          (ICONS[link.icon] || ICONS.cube) + '</svg></span>' +
+        '<span class="texts"><span class="title"></span><span class="desc"></span></span>' +
+        '<span class="chev">' + CHEV + '</span>';
+      el.querySelector('.title').textContent = link.title;
+      el.querySelector('.desc').textContent = link.desc || '';
+      container.appendChild(el);
+    });
   });
+}
+renderLinks();
+
+/* ---------- Customize editor ---------- */
+const overlay = document.getElementById('editorOverlay');
+const editorList = document.getElementById('editorList');
+const addSectionSel = document.getElementById('addSection');
+
+function normalizeUrl(u){
+  u = (u || '').trim();
+  if (!u) return u;
+  if (/^(https?:\/\/|mailto:)/i.test(u)) return u;
+  return 'https://' + u;
+}
+
+function renderEditor(){
+  editorList.innerHTML = '';
+  sections.forEach((section, si) => {
+    const label = document.createElement('p');
+    label.className = 'ed-section';
+    label.textContent = section.label;
+    editorList.appendChild(label);
+    section.links.forEach((link, li) => {
+      const row = document.createElement('div');
+      row.className = 'ed-row';
+      const fields = document.createElement('div');
+      fields.className = 'ed-fields';
+      const titleInput = document.createElement('input');
+      titleInput.type = 'text'; titleInput.value = link.title; titleInput.maxLength = 60;
+      titleInput.setAttribute('aria-label', 'Link title');
+      titleInput.addEventListener('input', () => {
+        link.title = titleInput.value; saveSections(); renderLinks();
+      });
+      fields.appendChild(titleInput);
+      if (link.action !== 'copy') {
+        const urlInput = document.createElement('input');
+        urlInput.type = 'text'; urlInput.value = link.url; urlInput.maxLength = 300;
+        urlInput.setAttribute('aria-label', 'Link URL');
+        urlInput.addEventListener('change', () => {
+          link.url = normalizeUrl(urlInput.value); urlInput.value = link.url;
+          saveSections(); renderLinks();
+        });
+        fields.appendChild(urlInput);
+      }
+      row.appendChild(fields);
+
+      const btns = document.createElement('div');
+      btns.className = 'ed-btns';
+      const mkBtn = (text, cls, labelText, fn, disabled) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'ed-btn ' + cls; b.textContent = text;
+        b.setAttribute('aria-label', labelText); b.disabled = !!disabled;
+        b.addEventListener('click', fn);
+        return b;
+      };
+      btns.appendChild(mkBtn('↑', '', 'Move up', () => {
+        [section.links[li-1], section.links[li]] = [section.links[li], section.links[li-1]];
+        saveSections(); renderLinks(); renderEditor();
+      }, li === 0));
+      btns.appendChild(mkBtn('↓', '', 'Move down', () => {
+        [section.links[li+1], section.links[li]] = [section.links[li], section.links[li+1]];
+        saveSections(); renderLinks(); renderEditor();
+      }, li === section.links.length - 1));
+      btns.appendChild(mkBtn('✕', 'del', 'Delete link', () => {
+        section.links.splice(li, 1);
+        saveSections(); renderLinks(); renderEditor();
+      }, false));
+      row.appendChild(btns);
+      editorList.appendChild(row);
+    });
+  });
+  addSectionSel.innerHTML = '';
+  sections.forEach((section, si) => {
+    const opt = document.createElement('option');
+    opt.value = si; opt.textContent = section.label;
+    addSectionSel.appendChild(opt);
+  });
+}
+
+document.getElementById('customizeBtn').addEventListener('click', () => {
+  renderEditor();
+  overlay.classList.add('open');
+});
+document.getElementById('closeEditorBtn').addEventListener('click', () => overlay.classList.remove('open'));
+overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+document.getElementById('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('addTitle').value.trim();
+  const url = normalizeUrl(document.getElementById('addUrl').value);
+  if (!title || !url) return;
+  const si = parseInt(addSectionSel.value, 10) || 0;
+  sections[si].links.push({ title, desc:'', url, icon:'cube' });
+  saveSections(); renderLinks(); renderEditor();
+  document.getElementById('addTitle').value = '';
+  document.getElementById('addUrl').value = '';
+  showToast('Link added');
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  sections = JSON.parse(JSON.stringify(SECTIONS));
+  try { localStorage.removeItem(STORE_KEY); } catch(e){}
+  renderLinks(); renderEditor();
+  showToast('Reset to default links');
 });
 
 const toast = document.getElementById('toast');
