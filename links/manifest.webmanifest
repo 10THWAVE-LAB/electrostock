@@ -1,7 +1,7 @@
 {
-  "name": "WaveHub \u2014 Justin Bardiago",
+  "name": "WaveHub \u2014 Your Links, One Hub",
   "short_name": "WaveHub",
-  "description": "All my links in one place \u2014 JB Graphics portfolio, gigs, store, tools and channels.",
+  "description": "Your links, profile and themes in one hub.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
