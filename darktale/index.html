@@ -145,6 +145,26 @@
   .msg.typing span:nth-child(2){animation-delay:.2s;}
   .msg.typing span:nth-child(3){animation-delay:.4s;}
   @keyframes tblink{0%,60%,100%{opacity:.25; transform:translateY(0)} 30%{opacity:1; transform:translateY(-3px)}}
+  .msg.user{position:relative;}
+  .msg.user.has-edit{padding-right:58px; min-height:56px;}
+  .msg-edit{position:absolute; top:6px; right:6px; width:44px; height:44px; border:none;
+    border-radius:11px; background:rgba(255,255,255,.16); color:#fff; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;}
+  .msg-edit .ic{width:16px; height:16px;}
+  .msg-edit:hover{background:rgba(255,255,255,.28);}
+  .msg-edit:disabled{opacity:.45; cursor:wait;}
+  .msg.user.editing{width:88%; padding:12px;}
+  .msg-edit-box{width:100%; min-height:78px; resize:vertical; background:rgba(0,0,0,.28);
+    border:1px solid rgba(255,255,255,.4); border-radius:11px; color:#fff; padding:11px 12px;
+    font:inherit; font-size:15px; line-height:1.5;}
+  .msg-edit-box:focus{outline:2px solid rgba(255,255,255,.75); border-color:transparent;}
+  .msg-edit-hint{font-size:12px; font-weight:600; color:rgba(255,255,255,.85); margin-top:8px;}
+  .msg-edit-row{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .msg-edit-save,.msg-edit-cancel{min-height:44px; padding:10px 15px; border-radius:11px;
+    font:inherit; font-size:14px; font-weight:800; cursor:pointer;}
+  .msg-edit-save{border:none; background:#fff; color:#a61e1e;}
+  .msg-edit-cancel{border:1px solid rgba(255,255,255,.55); background:transparent; color:#fff;}
+  .msg-edit-save:disabled,.msg-edit-cancel:disabled{opacity:.5; cursor:wait;}
   .chat-quick{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
   .chat-quick .chip{padding:8px 13px; font-size:13.5px;}
   .chat-quick .chip:disabled{opacity:.5; cursor:wait;}
@@ -731,14 +751,67 @@ const QUICK = {
   "Ending":"Write the final chapter and bring the story to a powerful, satisfying ending."
 };
 function chatScroll(){ const box = $("chatMsgs"); box.scrollTop = box.scrollHeight; }
-function addMsg(cls, text, title, chapterNo){
+function addMsg(cls, text, title, chapterNo, editable){
   const d = document.createElement("div"); d.className = "msg " + cls;
   if(title){ const t = document.createElement("div"); t.className = "msg-title";
     t.textContent = title; d.appendChild(t); }
   if(chapterNo){ const c = document.createElement("div"); c.className = "msg-ch";
     c.textContent = "Chapter " + chapterNo; d.appendChild(c); }
-  const b = document.createElement("div"); b.textContent = text; d.appendChild(b);
+  if(editable){ fillUserBubble(d, text); }
+  else { const b = document.createElement("div"); b.textContent = text; d.appendChild(b); }
   $("chatMsgs").appendChild(d); chatScroll(); return d;
+}
+const PENCIL_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
+let editingEl = null;
+function fillUserBubble(el, text){
+  el.classList.remove("editing"); el.classList.add("has-edit");
+  el.dataset.text = text; el.innerHTML = "";
+  const b = document.createElement("div"); b.textContent = text; el.appendChild(b);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "msg-edit";
+  btn.innerHTML = PENCIL_ICON; btn.title = "Edit this message";
+  btn.setAttribute("aria-label", "Edit this message");
+  btn.disabled = chat.busy;
+  btn.onclick = () => openEditor(el);
+  el.appendChild(btn);
+}
+function closeEditor(restore){
+  if(!editingEl) return;
+  const el = editingEl; editingEl = null;
+  if(restore && el.isConnected) fillUserBubble(el, el.dataset.text || "");
+}
+function openEditor(el){
+  if(chat.busy || el.dataset.chapter === undefined) return;
+  if(editingEl && editingEl !== el) closeEditor(true);
+  if(editingEl === el) return;
+  editingEl = el;
+  const original = el.dataset.text || "";
+  el.classList.add("editing"); el.classList.remove("has-edit"); el.innerHTML = "";
+  const box = document.createElement("textarea"); box.className = "msg-edit-box";
+  box.value = original; box.setAttribute("aria-label", "Edit your message");
+  const hint = document.createElement("div"); hint.className = "msg-edit-hint";
+  hint.textContent = "Saving removes the chapters after this message and writes a new one.";
+  const row = document.createElement("div"); row.className = "msg-edit-row";
+  const save = document.createElement("button"); save.type = "button";
+  save.className = "msg-edit-save"; save.textContent = "Save & regenerate";
+  const cancel = document.createElement("button"); cancel.type = "button";
+  cancel.className = "msg-edit-cancel"; cancel.textContent = "Cancel";
+  cancel.onclick = () => closeEditor(true);
+  save.onclick = () => {
+    const val = box.value.trim();
+    if(!val){ closeEditor(true); return; }
+    const chapterIdx = parseInt(el.dataset.chapter, 10);
+    editingEl = null;
+    chat.chapters = chat.chapters.slice(0, chapterIdx);
+    chat.ended = false;
+    let n = el;
+    while(n){ const next = n.nextElementSibling; n.remove(); n = next; }
+    saveChatHistory();
+    sendChat(val);
+  };
+  row.appendChild(save); row.appendChild(cancel);
+  el.appendChild(box); el.appendChild(hint); el.appendChild(row);
+  box.focus(); box.setSelectionRange(box.value.length, box.value.length);
+  el.scrollIntoView({behavior:"smooth", block:"center"});
 }
 function addTyping(){
   const d = document.createElement("div"); d.className = "msg ai typing"; d.id = "chatTyping";
@@ -750,6 +823,8 @@ function setChatBusy(busy){
   $("chatSend").disabled = busy;
   $("chatStart").disabled = busy;
   document.querySelectorAll("#chatQuick .chip").forEach(c => c.disabled = busy);
+  document.querySelectorAll(".msg-edit,.msg-edit-save,.msg-edit-cancel")
+    .forEach(c => c.disabled = busy);
 }
 function saveChatHistory(){
   const body = chat.chapters.join("\n\n");
@@ -766,7 +841,7 @@ async function startChat(){
   if(chat.busy) return;
   const idea = $("storyIdea").value.trim();
   chat.cat = state.storyCat; chat.title = ""; chat.chapters = [];
-  chat.histTs = null; chat.ended = false;
+  chat.histTs = null; chat.ended = false; editingEl = null;
   $("chatMsgs").innerHTML = "";
   $("chatSetup").style.display = "none";
   $("chatCard").style.display = "block";
@@ -795,7 +870,7 @@ async function sendChat(instruction){
   const text = (instruction || "").trim();
   if(!text) return;
   hideErr($("chatErr"));
-  addMsg("user", text);
+  const userEl = addMsg("user", text, null, null, true);
   setChatBusy(true);
   const typing = addTyping();
   try{
@@ -816,11 +891,14 @@ async function sendChat(instruction){
     body = body.replace(/^#+\s*chapter\s*\d+[^\n]*\n+/i, "").trim();
     typing.remove();
     chat.chapters.push(body);
+    userEl.dataset.chapter = chat.chapters.length - 1;
     if(text === "Ending") chat.ended = true;
     addMsg("ai", body, null, chat.chapters.length);
     saveChatHistory();
   }catch(e){
     typing.remove();
+    const eb = userEl.querySelector(".msg-edit"); if(eb) eb.remove();
+    userEl.classList.remove("has-edit");
     showErr($("chatErr"), "The AI could not write that chapter — the free service may be busy or at its daily limit for your connection. Wait a bit and send again. (" + e.message + ")");
     if(!QUICK[text]) $("chatInput").value = text;
   }finally{ setChatBusy(false); }
@@ -841,7 +919,7 @@ document.querySelectorAll("#chatQuick .chip").forEach(c =>
   c.onclick = () => sendChat(c.dataset.q));
 $("chatNew").onclick = () => {
   if(chat.busy) return;
-  chat.title = ""; chat.chapters = []; chat.histTs = null; chat.ended = false;
+  chat.title = ""; chat.chapters = []; chat.histTs = null; chat.ended = false; editingEl = null;
   $("chatMsgs").innerHTML = ""; $("chatInput").value = "";
   hideErr($("chatErr"));
   $("chatCard").style.display = "none";
