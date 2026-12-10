@@ -12,7 +12,7 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
-    --bg:#0b1020; --card:rgba(255,255,255,.055); --card-hover:rgba(255,255,255,.10);
+    --bg:#131313; --card:rgba(255,255,255,.055); --card-hover:rgba(255,255,255,.10);
     --border:rgba(255,255,255,.10); --text:#f4f6fb; --muted:#9aa3b8;
     --accent1:#ffb347; --accent2:#ff5e3a;
   }
@@ -24,13 +24,13 @@
   }
   /* animated background */
   .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
-    radial-gradient(700px 420px at 15% -5%,rgba(255,140,60,.20),transparent 60%),
-    radial-gradient(700px 460px at 90% 10%,rgba(90,110,255,.18),transparent 60%),
-    radial-gradient(800px 520px at 50% 115%,rgba(255,80,90,.13),transparent 60%),
-    linear-gradient(180deg,#0d1328,#0b1020 55%,#090d1a)}
+    radial-gradient(700px 420px at 15% -5%,rgba(255,120,40,.26),transparent 60%),
+    radial-gradient(700px 460px at 92% 12%,rgba(255,60,60,.20),transparent 60%),
+    radial-gradient(800px 520px at 50% 115%,rgba(255,90,40,.16),transparent 60%),
+    linear-gradient(180deg,#171717,#131313 55%,#0e0e0e)}
   .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;animation:drift 16s ease-in-out infinite alternate}
   .orb.a{width:260px;height:260px;left:-80px;top:6%;background:rgba(255,140,60,.35)}
-  .orb.b{width:300px;height:300px;right:-110px;top:34%;background:rgba(90,110,255,.30);animation-delay:-6s}
+  .orb.b{width:300px;height:300px;right:-110px;top:34%;background:rgba(255,60,60,.32);animation-delay:-6s}
   .orb.c{width:220px;height:220px;left:22%;bottom:-90px;background:rgba(255,80,90,.26);animation-delay:-11s}
   @keyframes drift{from{transform:translateY(0) translateX(0)}to{transform:translateY(-36px) translateX(24px)}}
   @media (prefers-reduced-motion:reduce){.orb{animation:none}.link,.share-btn{transition:none}}
@@ -51,7 +51,7 @@
     width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;
     border:3px solid transparent;
     background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,var(--accent1),var(--accent2)) border-box;
-    box-shadow:0 10px 34px rgba(255,110,60,.28);
+    box-shadow:0 0 0 2px rgba(255,140,60,.35),0 0 34px rgba(255,110,50,.55);
   }
   h1{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
   .subtitle{margin-top:6px;font-size:15px;font-weight:600;
@@ -67,12 +67,14 @@
   .link{
     display:flex;align-items:center;gap:14px;min-height:60px;
     padding:12px 16px;margin-bottom:12px;border-radius:16px;
-    background:var(--card);border:1px solid var(--border);
+    background:linear-gradient(#1b1b1b,#1b1b1b) padding-box,linear-gradient(135deg,rgba(255,179,71,.75),rgba(255,94,58,.75)) border-box;
+    border:1.5px solid transparent;
+    box-shadow:0 0 14px rgba(255,110,50,.16),inset 0 0 18px rgba(255,110,50,.05);
     color:var(--text);text-decoration:none;cursor:pointer;width:100%;
     font:inherit;text-align:left;backdrop-filter:blur(8px);
     transition:background .18s,transform .18s,border-color .18s;
   }
-  .link:hover{background:var(--card-hover);border-color:rgba(255,179,71,.45);transform:translateY(-1px)}
+  .link:hover{background:linear-gradient(#222,#222) padding-box,linear-gradient(135deg,var(--accent1),var(--accent2)) border-box;box-shadow:0 0 22px rgba(255,110,50,.34),inset 0 0 22px rgba(255,110,50,.08);transform:translateY(-1px)}
   .link:active{transform:scale(.985)}
   .link:focus-visible,.share-btn:focus-visible{outline:2px solid var(--accent1);outline-offset:2px}
   .icon{
@@ -94,7 +96,7 @@
   .toast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));
     transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:10;
-    background:#1c2438;border:1px solid var(--border);color:var(--text);
+    background:#222;border:1px solid var(--border);color:var(--text);
     padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
     box-shadow:0 12px 32px rgba(0,0,0,.45);transition:opacity .22s,transform .22s;
   }
